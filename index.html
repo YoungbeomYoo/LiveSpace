@@ -107,7 +107,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .brand img { width: 26px; height: 26px; border-radius: 6px; display: block }
 .nav { margin-left: auto; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px }
 .nav a { color: var(--muted); text-decoration: none } .nav a:hover, .nav a:focus-visible { color: var(--fg) }
-.wrap { max-width: 1000px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
 .hero { text-align: center; padding-block: 48px 40px; color: #13294e; background: #ffffff; border-bottom: 1px solid #dbe3ee }
 .title-row { margin: 18px auto 14px; max-width: 1000px; text-align: center }
 .title-row h1 { margin: 0 auto; max-width: 1000px }
@@ -440,6 +440,27 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 .qp, .live, .dv { grid-template-columns: minmax(0, 1fr) }
 @media (min-width: 900px) { .h2o-t .mk { white-space: nowrap } }
 @media (max-width: 620px) { .nav { display: none } .thm { margin-left: auto } }
+.pp { padding-block: 72px } .pp.soft { background: var(--bg-soft) }
+.narrow { max-width: 760px }
+.abs { max-width: none; text-align: justify; hyphens: auto; font-size: 15.5px; line-height: 1.75; color: var(--fg) }
+.pfig { margin: 24px 0 0; gap: 10px } .pfig .fig { padding: 10px; box-shadow: var(--shadow) } .pfig figcaption { font-size: 13.5px; max-width: none }
+.pfig figcaption b, .tcap b { color: var(--fg) }
+.mcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 28px }
+@media (max-width: 820px) { .mcols { grid-template-columns: minmax(0, 1fr) } }
+.mcol { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); min-width: 0 }
+.mcol h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 18px; font-weight: 700 }
+.mcol p { margin: 0 0 12px; color: var(--muted); font-size: 14.5px; max-width: none }
+.mlist, .slist { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted) }
+.mlist li, .slist li { background: var(--bg-soft); border-radius: 10px; padding: 9px 12px }
+.mlist b, .slist b { display: block; margin-bottom: 2px } .slist b { color: var(--fg) }
+.slist code { font-family: var(--f-mono); font-size: 12.5px; color: var(--fg) }
+.rtab table { font-size: 13px } .rtab th, .rtab td { padding: 8px 9px }
+.rgrid { display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: 22px; align-items: start; margin-top: 8px }
+@media (max-width: 900px) { .rgrid { grid-template-columns: minmax(0, 1fr) } }
+.rtab { margin-top: 24px; min-width: 0 } .rtab .tw { margin-top: 0 }
+.tcap { color: var(--muted); font-size: 13px; margin: 10px 0 0; max-width: none }
+tr.ours td { background: var(--teal-soft); color: var(--fg) }
+.ctr2 { text-align: center; margin-top: 56px }
 .thm { margin-left: 4px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: inline-grid; place-items: center; cursor: pointer; padding: 0 }
 </style>
 </head>
@@ -447,7 +468,7 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#streams">Streams</a><a href="#construct">1 Online memory construction</a><a href="#dict">Dictionary</a><a href="#reason">2 Query-aware reasoning</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -460,7 +481,7 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
     <span class="btn" aria-disabled="true">arXiv <small>soon</small></span>
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
-    <a class="btn" href="#streams">Interactive demo</a>
+    <a class="btn" href="#demo">Interactive demo</a>
   </div>
   <div class="tldr2"><b class="tag">TL;DR</b><p>Spatial questions about a live video need <b class="hl">where things are and where the camera has been</b>, using only the frames seen so far. LiveSpace builds a <b class="hl">spatial memory online, every second</b>, and a frozen MLLM answers each question by <b class="hl">reading only the memory components the question needs</b>, within a 12k-token input.</p></div>
   <figure class="teaser">
@@ -485,7 +506,68 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
   <p class="fine">Numbers of the released code. The interactive views below show the submitted version of the method (46.84 on UCS-Bench, 53.88 on OVO-S-Bench), which grouped places with a floor level (see the README).</p>
 </div></section>
 
-<div class="wrap" style="padding-top:64px">
+<section id="abstract" class="pp"><div class="wrap narrow">
+  <p class="kicker">Abstract</p>
+  <h2>Spatial questions on a live stream need persistent spatial memory</h2>
+  <p class="abs">Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present <b>LiveSpace</b>, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan–retrieve–answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.</p>
+</div></section>
+
+<section id="method" class="pp soft"><div class="wrap">
+  <p class="kicker">Method</p>
+  <h2>Build the memory online, read only what the question needs</h2>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
+    <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
+  <div class="mcols">
+    <div class="mcol">
+      <h3><span class="pn">1</span>Online spatial memory construction</h3>
+      <p>Parallel modules process every incoming frame. DA3 estimates depth and camera poses, YOLOE-26 detects objects, CLIP encodes their crops, Qwen3.5-2B writes a caption every second and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
+      <ul class="mlist">
+        <li><b class="c-obj">Object dictionary</b> persistent instances with label distributions, timestamped 3D positions, stays and moves, kept even when out of view</li>
+        <li><b class="c-traj">Trajectory &amp; places</b> per-second camera poses and the places visited, named from the captions</li>
+        <li><b class="c-tidx">Temporal index</b> per-second captions with caption and frame embeddings</li>
+      </ul>
+    </div>
+    <div class="mcol">
+      <h3><span class="pn">2</span>Query-aware reasoning</h3>
+      <p>Different questions need different evidence. At t<sub>q</sub>, a frozen Qwen3.5-9B follows a plan–retrieve–answer procedure.</p>
+      <ol class="slist">
+        <li><b>Plan</b> From the question alone, the MLLM writes <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>, which picks up to four of 3 temporal sources and 7 spatial readouts.</li>
+        <li><b>Retrieve</b> Embedding scores over [0, t<sub>q</sub>] propose candidate windows and the MLLM keeps up to three. Spatial readouts turn the memory into text or a bird's-eye map, with directions and distances relative to the camera at t<sub>q</sub>.</li>
+        <li><b>Answer</b> Frames, captions and readouts form one context within the answering-input budget B = 12k tokens, and the MLLM answers without further retrieval.</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section id="results" class="pp"><div class="wrap">
+  <p class="kicker">Results</p>
+  <h2>Higher accuracy with the same frozen MLLM, within the token budget</h2>
+  <div class="rgrid">
+    <figure class="pfig"><div class="fig"><img src="assets/paper/teaser_plot_1116p.png" alt="Accuracy against answering-input tokens per query: more uniform frames barely help, LiveSpace is higher within the 12k budget" loading="lazy"></div>
+      <figcaption><b>Accuracy vs. input tokens per query.</b> With the same frozen Qwen3.5-9B, more uniform frames barely help and soon exceed the 12k-token budget, while LiveSpace answers from a causally built memory within the budget.</figcaption></figure>
+    <div class="rtab">
+      <div class="tw"><table>
+        <thead><tr><th>Method</th><th class="r">Size</th><th class="r">UCS</th><th class="r">OVO-S</th><th class="r">Tokens</th><th class="r">Time (s)</th></tr></thead>
+        <tbody>
+          <tr class="dim"><td>Qwen3.5, 64 / 128 frames</td><td class="r">9B</td><td class="r">41.8</td><td class="r">45.91</td><td class="r">11.8k / 20.0k</td><td class="r">0.87 / 1.39</td></tr>
+          <tr class="dim"><td>Cambrian-S</td><td class="r">7B</td><td class="r">42.4</td><td class="r">36.76</td><td class="r">3.8k / 5.4k</td><td class="r">1.17 / 2.35</td></tr>
+          <tr class="dim"><td>Stream3D-VLM</td><td class="r">4B</td><td class="r">34.7</td><td class="r">39.34</td><td class="r">7.8k / 6.6k</td><td class="r">2.79 / 2.30</td></tr>
+          <tr class="dim"><td>DirectMe (Qwen3.5-9B)</td><td class="r">9B</td><td class="r">37.6</td><td class="r">38.57</td><td class="r">5.5k / 3.2k</td><td class="r">0.76 / 0.48</td></tr>
+          <tr><td>Qwen3.5-9B-online, 32 frames</td><td class="r">9B</td><td class="r">41.3</td><td class="r">46.00</td><td class="r">6.3k / 5.2k</td><td class="r">0.47 / 0.35</td></tr>
+          <tr><td>&nbsp;&nbsp;+ DAAAM</td><td class="r">9B</td><td class="r">41.5</td><td class="r">45.98</td><td class="r">12.8k / 11.3k</td><td class="r">0.62 / 0.54</td></tr>
+          <tr><td>&nbsp;&nbsp;+ ReMEmbR</td><td class="r">9B</td><td class="r">41.5</td><td class="r">47.32</td><td class="r">9.8k / 8.1k</td><td class="r">12.08 / 9.64</td></tr>
+          <tr class="ours"><td>&nbsp;&nbsp;+ LiveSpace (ours)</td><td class="r">9B</td><td class="r">46.8</td><td class="r">53.88</td><td class="r">7.1k / 3.8k</td><td class="r">1.25 / 0.98</td></tr>
+        </tbody></table></div>
+      <p class="tcap"><b>Main results (excerpt).</b> Overall accuracy (%) on UCS-Bench (8,114 questions) and OVO-S-Bench (1,722 questions, mean of 12 subtasks). Tokens and time are means over a fixed pool of 1,199 questions, UCS / OVO-S, on one H200. DAAAM and ReMEmbR add their memory to the same 32 uniform frames. Numbers are those of the submitted paper. The released code scores 46.88 and 53.93.</p>
+    </div>
+  </div>
+  <h3 class="h3x ctr2">Qualitative results</h3>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/qual3.jpg" alt="Three questions from the same kitchen stream with the evidence windows and memory sources LiveSpace selected" loading="lazy"></div>
+    <figcaption><b>Qualitative results on UCS-Bench.</b> Three questions from the same kitchen stream illustrate question-aware temporal and spatial evidence retrieval. Each panel shows the evidence windows selected by LiveSpace and the requested memory sources. LiveSpace answers all three questions correctly, whereas the 32-frame uniform baseline gives incorrect answers.</figcaption></figure>
+</div></section>
+
+<div class="wrap" id="demo" style="padding-top:72px">
+  <p class="kicker">Interactive demo</p>
   <h2 class="ctr">Follow the method on five real streams</h2>
   <p class="sub ctr">Part 1 shows what the parallel modules produce every second and how their outputs are combined into the <span class="c-obj">object dictionary</span>, the <span class="c-traj">trajectory and places</span> and the <span class="c-tidx">temporal index</span>. Part 2 shows, for every question, how each source in the plan's <code>use</code> reads one of these components and what reaches the answering MLLM.</p>
 </div>
