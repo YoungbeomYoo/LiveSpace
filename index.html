@@ -479,13 +479,17 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 tr.ours td { background: var(--teal-soft); color: var(--fg) }
 .ctr2 { text-align: center; margin-top: 56px }
 .thm { margin-left: 4px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: inline-grid; place-items: center; cursor: pointer; padding: 0 }
+.vsum figure { margin: 0 auto; max-width: 1040px }
+.vsum .vbox { border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); aspect-ratio: 16 / 9; max-width: 100% }
+.vsum video { display: block; width: 100%; height: 100%; object-fit: contain }
+.vsum figure > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#video">Video</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -496,6 +500,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
   <p class="h2o-au"><span><a href="https://sites.google.com/view/youngbeomyoo/">Youngbeom Yoo</a><sup>1</sup></span><span><a href="https://sites.google.com/view/seoungwugoh/">Seoung Wug Oh</a><sup>2</sup></span><span><a href="https://www.ciplab.kr/">Seon Joo Kim</a><sup>1</sup></span></p>
   <p class="h2o-af"><span><sup>1</sup>Yonsei University</span><span><sup>2</sup>Adobe Research</span></p>
   <div class="buttons">
+    <a class="btn" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M6.3 5v6l4.9-3z"/></svg>Video</a>
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
     <span class="btn" aria-disabled="true">arXiv <small>soon</small></span>
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
@@ -505,6 +510,13 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
   <figure class="teaser">
     <div class="tcard"><video src="assets/teaser.mp4" autoplay muted loop playsinline controls aria-label="The memory grows every second on an egocentric stream, then a question is answered from it"></video></div>
     <figcaption>The memory grows every second from the frames seen so far (left: frame and linked detections, right: top-down memory). When a question arrives at t<sub>q</sub>, the plan picks which memory components to read, and only those reach the answering MLLM. OVO-S-Bench stream ego4d_0e7620e8, 6× speed.</figcaption>
+  </figure>
+</div></section>
+
+<section id="video" class="pp soft vsum"><div class="wrap">
+  <figure>
+    <div class="vbox"><video src="assets/video_summary.mp4" poster="assets/video_summary_poster.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
+    <figcaption>LiveSpace, its pipeline step by step, and the results in 3:07 (no sound).</figcaption>
   </figure>
 </div></section>
 
