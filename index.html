@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiveSpace</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="description" content="LiveSpace: online spatial memory and real-time reasoning for streaming spatial intelligence.">
 <style>
 @font-face {
@@ -411,6 +412,12 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 .h2o-t { font-family: var(--f-head); font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 18px auto 0; max-width: 980px; color: var(--fg); text-wrap: balance }
 .h2o-t .mk { color: var(--teal) }
 .h2o .buttons { margin-top: 26px }
+.h2o-logo { display: block; width: 132px; max-width: 40vw; height: auto; margin: 0 auto 6px }
+.h2o-au { margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; font-size: 17px; font-weight: 600 }
+.h2o-au a { color: var(--fg); text-decoration: none; border-bottom: 1px solid transparent }
+.h2o-au a:hover, .h2o-au a:focus-visible { color: var(--teal); border-bottom-color: var(--teal) }
+.h2o-au sup, .h2o-af sup { font-size: .7em; margin-left: 1px; color: var(--muted); font-weight: 500 }
+.h2o-af { margin: 6px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 22px; color: var(--muted); font-size: 15px }
 .btn { box-shadow: var(--shadow) } .btn svg { flex: none }
 .btn[aria-disabled="true"] small { font-size: 11px }
 .tldr2 { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start; text-align: left; max-width: 1000px; margin: 36px auto 0; background: var(--bg-soft); border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 12px; padding: 16px 20px; box-shadow: var(--shadow) }
@@ -475,8 +482,11 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 
 <main id="top">
 <section class="h2o"><div class="wrap">
+  <img class="h2o-logo" src="assets/logo.png" width="512" height="512" alt="LiveSpace logo">
   <p class="eyebrow">Streaming spatial video QA</p>
   <h1 class="h2o-t">LiveSpace:<br><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</h1>
+  <p class="h2o-au"><span><a href="https://sites.google.com/view/youngbeomyoo/">Youngbeom Yoo</a><sup>1</sup></span><span><a href="https://sites.google.com/view/seoungwugoh/">Seoung Wug Oh</a><sup>2</sup></span><span><a href="https://www.ciplab.kr/">Seon Joo Kim</a><sup>1</sup></span></p>
+  <p class="h2o-af"><span><sup>1</sup>Yonsei University</span><span><sup>2</sup>Adobe Research</span></p>
   <div class="buttons">
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
     <span class="btn" aria-disabled="true">arXiv <small>soon</small></span>
