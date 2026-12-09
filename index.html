@@ -416,7 +416,10 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 .eyebrow { display: inline-block; margin: 0 auto; font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 999px; color: var(--teal); background: var(--teal-soft); max-width: none }
 .h2o-t { font-family: var(--f-head); font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 18px auto 0; max-width: 980px; color: var(--fg); text-wrap: balance }
 .h2o-t .mk { color: inherit; background: none; padding: 0 }
-.h2o-name { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.1; color: var(--teal); letter-spacing: -0.03em; margin-bottom: .18em }
+.h2o-name { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.1; color: var(--name); letter-spacing: -0.03em; margin-bottom: .18em }
+:root { --name: #1D356D }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --name: #9DB8E6 } }
+:root[data-theme="dark"] { --name: #9DB8E6 }
 .h2o-sub { display: block; font-size: clamp(20px, 2.5vw, 28px); line-height: 1.25; color: var(--fg); letter-spacing: -0.015em }
 .h2o .buttons { margin-top: 26px }
 .h2o-ic { width: 1.05em; height: 1.05em; border-radius: 22%; flex: none }
@@ -489,7 +492,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 
 <main id="top">
 <section class="h2o"><div class="wrap">
-  <h1 class="h2o-t"><span class="h2o-name"><img class="h2o-ic" src="assets/logo.png" width="512" height="512" alt="">LiveSpace:</span><span class="h2o-sub"><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</span></h1>
+  <h1 class="h2o-t"><span class="h2o-name"><img class="h2o-ic" src="assets/logo.png" width="512" height="512" alt="">LiveSpace</span><span class="h2o-sub"><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</span></h1>
   <p class="h2o-au"><span><a href="https://sites.google.com/view/youngbeomyoo/">Youngbeom Yoo</a><sup>1</sup></span><span><a href="https://sites.google.com/view/seoungwugoh/">Seoung Wug Oh</a><sup>2</sup></span><span><a href="https://www.ciplab.kr/">Seon Joo Kim</a><sup>1</sup></span></p>
   <p class="h2o-af"><span><sup>1</sup>Yonsei University</span><span><sup>2</sup>Adobe Research</span></p>
   <div class="buttons">
