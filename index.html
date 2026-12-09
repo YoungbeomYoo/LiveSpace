@@ -479,10 +479,11 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 tr.ours td { background: var(--teal-soft); color: var(--fg) }
 .ctr2 { text-align: center; margin-top: 56px }
 .thm { margin-left: 4px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: inline-grid; place-items: center; cursor: pointer; padding: 0 }
-.vsum figure { margin: 0 auto; max-width: 1040px }
 .vsum .vbox { border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); aspect-ratio: 16 / 9; max-width: 100% }
 .vsum video { display: block; width: 100%; height: 100%; object-fit: contain }
-.vsum figure > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
+.vsum > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
+.mteaser { margin: 36px auto 8px }
+main [id="video"] { scroll-margin-top: 64px }
 </style>
 </head>
 <body>
@@ -507,14 +508,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
     <a class="btn" href="#demo">Interactive demo</a>
   </div>
   <div class="tldr2"><b class="tag">TL;DR</b><p>Spatial questions about a live video need <b class="hl">where things are and where the camera has been</b>, using only the frames seen so far. LiveSpace builds a <b class="hl">spatial memory online, every second</b>, and a frozen MLLM answers each question by <b class="hl">reading only the memory components the question needs</b>, within a 12k-token input.</p></div>
-  <figure class="teaser">
-    <div class="tcard"><video src="assets/teaser.mp4" autoplay muted loop playsinline controls aria-label="The memory grows every second on an egocentric stream, then a question is answered from it"></video></div>
-    <figcaption>The memory grows every second from the frames seen so far (left: frame and linked detections, right: top-down memory). When a question arrives at t<sub>q</sub>, the plan picks which memory components to read, and only those reach the answering MLLM. OVO-S-Bench stream ego4d_0e7620e8, 6× speed.</figcaption>
-  </figure>
-</div></section>
-
-<section id="video" class="pp soft vsum"><div class="wrap">
-  <figure>
+  <figure class="teaser vsum" id="video">
     <div class="vbox"><video src="assets/video_summary.mp4" poster="assets/video_summary_poster.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
     <figcaption>LiveSpace, its pipeline step by step, and the results in 3:10 (no sound).</figcaption>
   </figure>
@@ -547,6 +541,10 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
   <h2>Build the memory online, read only what the question needs</h2>
   <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
     <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
+  <figure class="teaser mteaser">
+    <div class="tcard"><video src="assets/teaser.mp4" autoplay muted loop playsinline controls aria-label="The memory grows every second on an egocentric stream, then a question is answered from it"></video></div>
+    <figcaption>The memory grows every second from the frames seen so far (left: frame and linked detections, right: top-down memory). When a question arrives at t<sub>q</sub>, the plan picks which memory components to read, and only those reach the answering MLLM. OVO-S-Bench stream ego4d_0e7620e8, 6× speed.</figcaption>
+  </figure>
   <div class="mcols">
     <div class="mcol">
       <h3><span class="pn">1</span>Online spatial memory construction</h3>
