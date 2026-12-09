@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiveSpace</title>
-<meta name="description" content="LiveSpace: online spatial memory and query-aware reasoning for streaming spatial video question answering.">
+<meta name="description" content="LiveSpace: online spatial memory and real-time reasoning for streaming spatial intelligence.">
 <style>
 @font-face {
   font-family: 'Inter';
@@ -476,7 +476,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 <main id="top">
 <section class="h2o"><div class="wrap">
   <p class="eyebrow">Streaming spatial video QA</p>
-  <h1 class="h2o-t">LiveSpace:<br><span class="mk">Online Spatial Memory and Query-Aware Reasoning</span><br>for Streaming Spatial Video QA</h1>
+  <h1 class="h2o-t">LiveSpace:<br><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</h1>
   <div class="buttons">
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
     <span class="btn" aria-disabled="true">arXiv <small>soon</small></span>
@@ -498,12 +498,12 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
     <div class="pillar"><span class="pn">3</span><h3>A small answering input</h3><p>Every answer fits a <b>12k-token budget</b>, and the mean response time stays <b>around one second</b> on one H200.</p></div>
   </div>
   <div class="stats">
-    <div class="stat"><div class="v">46.88</div><div class="l">UCS-Bench accuracy</div><div class="d">8,114 questions</div></div>
-    <div class="stat"><div class="v">53.93</div><div class="l">OVO-S-Bench accuracy</div><div class="d">1,722 questions</div></div>
+    <div class="stat"><div class="v">46.84</div><div class="l">UCS-Bench accuracy</div><div class="d">8,114 questions</div></div>
+    <div class="stat"><div class="v">53.88</div><div class="l">OVO-S-Bench accuracy</div><div class="d">1,722 questions</div></div>
     <div class="stat"><div class="v">7.1k<small> / 3.8k</small></div><div class="l">Answering input tokens</div><div class="d">mean, UCS / OVO-S</div></div>
     <div class="stat"><div class="v">1.25<small> / 0.98 s</small></div><div class="l">Response time</div><div class="d">mean on one H200, UCS / OVO-S</div></div>
   </div>
-  <p class="fine">Numbers of the released code. The interactive views below show the submitted version of the method (46.84 on UCS-Bench, 53.88 on OVO-S-Bench), which grouped places with a floor level (see the README).</p>
+  <p class="fine">Numbers of the paper. The released code groups places without a floor-level split and scores 46.88 on UCS-Bench and 53.93 on OVO-S-Bench (see the README).</p>
 </div></section>
 
 <section id="abstract" class="pp"><div class="wrap narrow">
@@ -558,7 +558,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
           <tr><td>&nbsp;&nbsp;+ ReMEmbR</td><td class="r">9B</td><td class="r">41.5</td><td class="r">47.32</td><td class="r">9.8k / 8.1k</td><td class="r">12.08 / 9.64</td></tr>
           <tr class="ours"><td>&nbsp;&nbsp;+ LiveSpace (ours)</td><td class="r">9B</td><td class="r">46.8</td><td class="r">53.88</td><td class="r">7.1k / 3.8k</td><td class="r">1.25 / 0.98</td></tr>
         </tbody></table></div>
-      <p class="tcap"><b>Main results (excerpt).</b> Overall accuracy (%) on UCS-Bench (8,114 questions) and OVO-S-Bench (1,722 questions, mean of 12 subtasks). Tokens and time are means over a fixed pool of 1,199 questions, UCS / OVO-S, on one H200. DAAAM and ReMEmbR add their memory to the same 32 uniform frames. Numbers are those of the submitted paper. The released code scores 46.88 and 53.93.</p>
+      <p class="tcap"><b>Main results (excerpt).</b> Overall accuracy (%) on UCS-Bench (8,114 questions) and OVO-S-Bench (1,722 questions, mean of 12 subtasks). Tokens and time are means over a fixed pool of 1,199 questions, UCS / OVO-S, on one H200. DAAAM and ReMEmbR add their memory to the same 32 uniform frames. Numbers are those of the paper. The released code scores 46.88 and 53.93.</p>
     </div>
   </div>
   <h3 class="h3x ctr2">Qualitative results</h3>
