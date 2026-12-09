@@ -410,9 +410,11 @@ section > .wrap > h2 + .sub, .ctr { text-align: center; margin-left: auto; margi
 .h2o { text-align: center; padding-block: 52px 56px }
 .eyebrow { display: inline-block; margin: 0 auto; font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 999px; color: var(--teal); background: var(--teal-soft); max-width: none }
 .h2o-t { font-family: var(--f-head); font-weight: 700; font-size: clamp(26px, 3.6vw, 40px); line-height: 1.16; letter-spacing: -0.025em; margin: 18px auto 0; max-width: 980px; color: var(--fg); text-wrap: balance }
-.h2o-t .mk { color: var(--teal); background: none; padding: 0 }
+.h2o-t .mk { color: inherit; background: none; padding: 0 }
+.h2o-name { display: inline-flex; align-items: center; gap: .3em; font-size: clamp(40px, 5.6vw, 64px); line-height: 1.1; color: var(--teal); letter-spacing: -0.03em; margin-bottom: .18em }
+.h2o-sub { display: block; font-size: clamp(20px, 2.5vw, 28px); line-height: 1.25; color: var(--fg); letter-spacing: -0.015em }
 .h2o .buttons { margin-top: 26px }
-.h2o-ic { width: 1.75em; height: 1.75em; vertical-align: -0.5em; margin: 0 0.1em 0 -0.2em }
+.h2o-ic { width: 1.05em; height: 1.05em; border-radius: 22%; flex: none }
 .h2o-au { margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 26px; font-size: 17px; font-weight: 600 }
 .h2o-au a { color: var(--fg); text-decoration: none; border-bottom: 1px solid transparent }
 .h2o-au a:hover, .h2o-au a:focus-visible { color: var(--teal); border-bottom-color: var(--teal) }
@@ -483,7 +485,7 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 <main id="top">
 <section class="h2o"><div class="wrap">
   <p class="eyebrow">Streaming spatial video QA</p>
-  <h1 class="h2o-t"><img class="h2o-ic" src="assets/logo.png" width="512" height="512" alt="">LiveSpace:<br><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</h1>
+  <h1 class="h2o-t"><span class="h2o-name"><img class="h2o-ic" src="assets/logo.png" width="512" height="512" alt="">LiveSpace:</span><span class="h2o-sub"><span class="mk">Online Spatial Memory and Real-Time Reasoning</span><br>for Streaming Spatial Intelligence</span></h1>
   <p class="h2o-au"><span><a href="https://sites.google.com/view/youngbeomyoo/">Youngbeom Yoo</a><sup>1</sup></span><span><a href="https://sites.google.com/view/seoungwugoh/">Seoung Wug Oh</a><sup>2</sup></span><span><a href="https://www.ciplab.kr/">Seon Joo Kim</a><sup>1</sup></span></p>
   <p class="h2o-af"><span><sup>1</sup>Yonsei University</span><span><sup>2</sup>Adobe Research</span></p>
   <div class="buttons">
