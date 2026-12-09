@@ -510,7 +510,7 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="tldr2"><b class="tag">TL;DR</b><p>Streaming spatial video QA needs a spatial memory, and an answer <b class="hl">the moment a question arrives</b>. LiveSpace <b class="hl">builds its spatial memory online, every second</b>, and answers <b class="hl">in about one second</b>.</p></div>
   <figure class="teaser vsum" id="video">
     <div class="vbox"><video src="assets/video_summary.mp4" poster="assets/video_summary_poster.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
-    <figcaption>LiveSpace, its pipeline step by step, and the results in 3:05 (no sound).</figcaption>
+    <figcaption>LiveSpace, its pipeline step by step, and the results in 3:13 (no sound).</figcaption>
   </figure>
 </div></section>
 
@@ -519,7 +519,7 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="pillars">
     <div class="pillar"><span class="pn">1</span><h3>Online spatial memory</h3><p>Five modules run on the RGB stream every second and fill an <b>object dictionary</b>, a <b>trajectory with places</b> and a <b>temporal index</b>. Only frames up to the question time are used.</p></div>
     <div class="pillar"><span class="pn">2</span><h3>Query-aware reasoning</h3><p>A frozen Qwen3.5-9B <b>plans which components a question needs</b>, retrieves them and answers. Nothing is trained.</p></div>
-    <div class="pillar"><span class="pn">3</span><h3>A small answering input</h3><p>Every answer fits a <b>12k-token budget</b>, and the mean response time stays <b>around one second</b> on one H200.</p></div>
+    <div class="pillar"><span class="pn">3</span><h3>A small answering input</h3><p>Every answer fits a <b>12k-token budget</b>, and the mean response time stays <b>around one second</b> on one H200. Accuracy holds <b>even at 4k</b>.</p></div>
   </div>
   <div class="stats">
     <div class="stat"><div class="v">46.84</div><div class="l">UCS-Bench accuracy</div><div class="d">8,114 questions</div></div>
@@ -528,6 +528,25 @@ main [id="video"] { scroll-margin-top: 64px }
     <div class="stat"><div class="v">1.25<small> / 0.98 s</small></div><div class="l">Response time</div><div class="d">mean on one H200, UCS / OVO-S</div></div>
   </div>
   <p class="fine">Numbers of the paper. The released code groups places without a floor-level split and scores 46.88 on UCS-Bench and 53.93 on OVO-S-Bench (see the README).</p>
+</div></section>
+
+<section id="motivation" class="pp"><div class="wrap">
+  <p class="kicker">Motivation</p>
+  <h2>Why a memory built on the stream, and a 12k-token answer</h2>
+  <div class="pillars">
+    <div class="pillar"><span class="pn">1</span><h3>The answer is needed now</h3><p>A wearable assistant or a robot cannot wait while the stream moves on, and response time grows with the input. Flash-VStream answers in about one second with at most 12k tokens, so LiveSpace bounds <b>every answering input to B = 12k tokens</b>, text included. The benchmark default of 64 / 128 uniform frames reaches 16.7k / 27.0k tokens.</p></div>
+    <div class="pillar"><span class="pn">2</span><h3>So the memory is built before the question</h3><p>Object locations, their histories, the camera path and a searchable index are kept as frames arrive, so at question time the memory is only read. Its readouts are short and informative: <b>memory alone, with no frames, scores 43.1</b> on UCS-Bench, above 32 uniform frames (41.3).</p></div>
+    <div class="pillar"><span class="pn">3</span><h3>And each question reads only what it needs</h3><p>A plan picks the sources, so the input stays small. Lowering B from 12k to 4k keeps accuracy within 0.3 points while the response drops to <b>0.93 / 0.86 s</b>. 12k is the real-time bound, not a tuned setting.</p></div>
+  </div>
+  <div class="tw" style="max-width:760px;margin:22px auto 0"><table>
+    <thead><tr><th>B</th><th class="r">UCS acc.</th><th class="r">Tokens</th><th class="r">Time (s)</th><th class="r">OVO-S acc.</th><th class="r">Tokens</th><th class="r">Time (s)</th></tr></thead>
+    <tbody>
+      <tr class="ours"><td>12k</td><td class="r">46.8</td><td class="r">7.1k</td><td class="r">1.25</td><td class="r">53.88</td><td class="r">3.8k</td><td class="r">0.98</td></tr>
+      <tr><td>8k</td><td class="r">46.7</td><td class="r">6.0k</td><td class="r">1.15</td><td class="r">53.83</td><td class="r">3.8k</td><td class="r">0.96</td></tr>
+      <tr><td>6k</td><td class="r">47.0</td><td class="r">4.7k</td><td class="r">1.05</td><td class="r">54.00</td><td class="r">3.2k</td><td class="r">0.94</td></tr>
+      <tr><td>4k</td><td class="r">47.1</td><td class="r">3.2k</td><td class="r">0.93</td><td class="r">53.84</td><td class="r">2.2k</td><td class="r">0.86</td></tr>
+    </tbody></table></div>
+  <p class="tcap" style="max-width:760px;margin-inline:auto"><b>Sensitivity to the answering-input budget.</b> Plans and selected windows are fixed, and at least four frames are kept per question. Tokens and time are means over 1,199 questions on one H200.</p>
 </div></section>
 
 <section id="abstract" class="pp"><div class="wrap narrow">
