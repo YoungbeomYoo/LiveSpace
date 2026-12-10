@@ -501,6 +501,30 @@ main [id="video"] { scroll-margin-top: 64px }
 .stp-note p { margin: 0; font-size: 15px; max-width: none }
 .stp .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 10px; overflow: hidden }
 .stp .bar i { display: block; height: 100%; width: 0; background: var(--teal) }
+.rflow { display: grid; gap: 12px }
+.rf-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 12px; align-items: center; transition: opacity .45s ease; opacity: .14 }
+.rf-row.vis { opacity: .55 } .rf-row.cur { opacity: 1 }
+.rf-lab { font-weight: 700; font-size: 14px; color: var(--muted) } .rf-lab b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; margin-right: 6px }
+.rf-row.cur .rf-lab { color: var(--fg) }
+.rf-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; min-width: 0 }
+.rf-row.cur .rf-box { background: var(--card); border-color: color-mix(in srgb, var(--navy) 45%, var(--line)) }
+.rf-qbox { font-weight: 700; border-color: color-mix(in srgb, var(--live) 50%, var(--line)) !important } .rf-qbox small { display: block; font-weight: 400; color: var(--muted); margin-top: 4px }
+.rf-line { display: flex; align-items: center; gap: 10px; min-width: 0 } .rf-line > .rf-box:last-child { flex: 1 }
+.rf-in { flex: 0 1 auto } .rf-arr { color: var(--muted); font-weight: 700 }
+.rf-mllm { flex: none; padding: 9px 12px; border-radius: 10px; background: var(--navy); color: #fff; font-weight: 700; font-size: 13px; white-space: nowrap }
+.rf-plan div + div { margin-top: 4px } .rf-plan code, .rf-ctx code { font-size: 12.5px }
+.rf-chip { display: inline-block; padding: 1px 9px; margin: 0 3px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700 }
+.rf-two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 10px }
+.rf-h { font-weight: 700; margin-bottom: 8px }
+.rf-tl { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted) }
+.rf-bar { position: relative; flex: 1; height: 8px; border-radius: 4px; background: var(--line) } .rf-bar i { position: absolute; top: -2px; height: 12px; border-radius: 3px; min-width: 6px } .rf-bar b { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; background: var(--live); border-radius: 2px }
+.w1 i, i.w1 { background: #2f6fdb } i.w2 { background: #8e44ad } i.w3 { background: #e0782a }
+.rf-wins { display: flex; gap: 8px; margin-top: 10px } .rf-win { margin: 0; flex: 1; min-width: 0 } .rf-win img { display: block; width: 100%; border-radius: 6px; border: 3px solid } .rf-win figcaption { text-align: center; font-size: 12px; font-weight: 700; margin-top: 3px }
+.rf-win.w1 img { border-color: #2f6fdb } .rf-win.w2 img { border-color: #8e44ad } .rf-win.w3 img { border-color: #e0782a }
+.rf-s { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); max-width: none } .rf-read { margin: 0 0 6px; font-family: var(--f-mono); font-size: 12px; max-width: none; overflow-wrap: anywhere }
+.rf-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; margin: 6px 0 } .rf-strip img { width: 100%; display: block; border-radius: 3px }
+.rf-ctx { flex: 1 1 0 } .rf-ans { flex: 0 0 auto !important; color: var(--good) } .rf-ans b { font-size: 16px } .rf-ans small { display: block; color: var(--live); margin-top: 4px }
+@media (max-width: 760px) { .rf-row { grid-template-columns: minmax(0, 1fr) } .rf-line { flex-wrap: wrap } .rf-two { grid-template-columns: minmax(0, 1fr) } .rf-strip { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
 </style>
 </head>
 <body>
@@ -588,13 +612,32 @@ main [id="video"] { scroll-margin-top: 64px }
 
   <div class="stp" data-stp="rsn">
     <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3><button type="button" class="btn stp-play" aria-label="Play all steps of query-aware reasoning">▶ Play all</button></div>
-    <div class="stp-fig fig"><img src="assets/method/rsn.jpg" alt="" class="on"><img src="assets/method/rsn_plan.jpg" alt="" loading="lazy"><img src="assets/method/rsn_ret.jpg" alt="" loading="lazy"><img src="assets/method/rsn_ans.jpg" alt="" loading="lazy"></div>
+    <div class="rflow">
+      <div class="rf-row rf-q" data-k="0"><span class="rf-lab">Question at t<sub>q</sub> = 778 s</span><div class="rf-box rf-qbox">"How many bottles of milk did I take out from the fridge?"<small>A. One bottle · B. Three bottles · C. Four bottles … · D. Two bottles · E. Five bottles …</small></div></div>
+      <div class="rf-row" data-k="1"><span class="rf-lab"><b>1</b> Plan</span>
+        <div class="rf-line"><div class="rf-box rf-in">question + options</div><span class="rf-arr">→</span><div class="rf-mllm">Qwen3.5-9B</div><span class="rf-arr">→</span>
+          <div class="rf-box rf-plan"><div><code>target</code> Count total milk bottles removed from fridge minus any put back</div><div><code>when</code> whole · <code>objects</code> bottle, milk, fridge</div><div><code>use</code> <span class="rf-chip">search</span><span class="rf-chip">objects</span><span class="rf-chip">places</span></div></div></div></div>
+      <div class="rf-row" data-k="2"><span class="rf-lab"><b>2</b> Retrieve</span>
+        <div class="rf-two">
+          <div class="rf-box"><div class="rf-h">Temporal evidence retrieval <span class="rf-chip">search</span></div>
+            <div class="rf-tl"><span>0 s</span><div class="rf-bar"><i class="w1" style="left:27.25%;width:1.29%"></i><i class="w3" style="left:52.83%;width:1.16%"></i><i class="w2" style="left:60.93%;width:1.29%"></i><b style="left:100%"></b></div><span>778 s</span></div>
+            <div class="rf-wins"><figure class="rf-win w1"><img src="assets/method/rsn/f_217.jpg" alt="frame at 217 s" loading="lazy"><figcaption>212–222 s</figcaption></figure><figure class="rf-win w3"><img src="assets/method/rsn/f_416.jpg" alt="frame at 416 s" loading="lazy"><figcaption>411–420 s</figcaption></figure><figure class="rf-win w2"><img src="assets/method/rsn/f_479.jpg" alt="frame at 479 s" loading="lazy"><figcaption>474–484 s</figcaption></figure></div>
+            <p class="rf-s">Frame and caption embeddings over [0, t<sub>q</sub>] propose candidate windows. The MLLM checks one frame and caption of each and keeps three.</p></div>
+          <div class="rf-box"><div class="rf-h">Spatial memory readout <span class="rf-chip">objects</span><span class="rf-chip">places</span></div>
+            <p class="rf-read"><b>objects</b> bottle | now 0.8 m to your right, 0.5 m below eye level | seen t=215–504 s | moved at t=225 s … (12 entries)</p>
+            <p class="rf-read"><b>places</b> Places visited so far: 0–778 s kitchen. Now: kitchen.</p>
+            <p class="rf-s">The memory is read as text, with directions and distances relative to the camera at t<sub>q</sub>.</p></div>
+        </div></div>
+      <div class="rf-row" data-k="3"><span class="rf-lab"><b>3</b> Answer</span>
+        <div class="rf-line"><div class="rf-box rf-in rf-ctx"><div>question + options + <code>target</code></div><div class="rf-strip"><img src="assets/method/rsn/f_212.jpg" alt="frame at 212 s" loading="lazy"><img src="assets/method/rsn/f_217.jpg" alt="frame at 217 s" loading="lazy"><img src="assets/method/rsn/f_222.jpg" alt="frame at 222 s" loading="lazy"><img src="assets/method/rsn/f_411.jpg" alt="frame at 411 s" loading="lazy"><img src="assets/method/rsn/f_416.jpg" alt="frame at 416 s" loading="lazy"><img src="assets/method/rsn/f_420.jpg" alt="frame at 420 s" loading="lazy"><img src="assets/method/rsn/f_474.jpg" alt="frame at 474 s" loading="lazy"><img src="assets/method/rsn/f_479.jpg" alt="frame at 479 s" loading="lazy"><img src="assets/method/rsn/f_484.jpg" alt="frame at 484 s" loading="lazy"></div><div>32 frames of the kept windows, their captions, the object and place readouts, within the 12k budget</div></div><span class="rf-arr">→</span><div class="rf-mllm">Qwen3.5-9B</div><span class="rf-arr">→</span>
+          <div class="rf-box rf-ans"><b>D. Two bottles ✓</b><small>32 uniform frames, same MLLM: A. One bottle ✗</small></div></div></div>
+    </div>
     <div class="stp-tabs" role="tablist" aria-label="Reasoning steps"><button type="button" role="tab" class="on"><span>1</span>Question</button><button type="button" role="tab"><span>2</span>Plan</button><button type="button" role="tab"><span>3</span>Retrieve</button><button type="button" role="tab"><span>4</span>Answer</button></div>
     <div class="stp-note" aria-live="polite"></div>
-    <template><p><b>Question.</b> At t<sub>q</sub> = 778 s of a kitchen stream the question arrives: "How many bottles of milk did I take out from the fridge?" A frozen Qwen3.5-9B answers it in three steps, on the memory up to t<sub>q</sub>.</p>
-      <p><b>Plan.</b> From the question alone, the MLLM writes <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>. <code>use</code> picks up to four of 3 temporal sources and 7 spatial readouts, here <code>search</code>, <code>objects</code> and <code>places</code>.</p>
-      <p><b>Retrieve.</b> Embedding scores over [0, t<sub>q</sub>] propose candidate windows and the MLLM keeps up to three, here 212–222, 411–420 and 474–484 s. Spatial readouts turn the memory into text or a bird's-eye map, with directions and distances relative to the camera at t<sub>q</sub>.</p>
-      <p><b>Answer.</b> Frames, captions and readouts form one context within the answering-input budget B = 12k tokens, and the MLLM answers once, without further retrieval: D, two bottles, correct.</p></template>
+    <template><p><b>Question.</b> At t<sub>q</sub> = 778 s of a kitchen stream a question arrives. A frozen Qwen3.5-9B answers it in three steps, on the memory up to t<sub>q</sub>.</p>
+      <p><b>Plan.</b> The question and its options go to the MLLM, which writes a plan: <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>. <code>use</code> picks up to four of 3 temporal sources and 7 spatial readouts, here <code>search</code>, <code>objects</code> and <code>places</code>.</p>
+      <p><b>Retrieve.</b> The sources in <code>use</code> are read. <code>search</code> runs temporal evidence retrieval and keeps three windows, 212–222, 411–420 and 474–484 s. <code>objects</code> and <code>places</code> are spatial memory readouts of the object dictionary and of the places.</p>
+      <p><b>Answer.</b> The question, the <code>target</code>, the frames of the kept windows with their captions, and the readouts form one context within the answering-input budget of 12k tokens. The MLLM answers once, without further retrieval: D, two bottles, correct.</p></template>
   </div>
 </div></section>
 
@@ -653,10 +696,10 @@ var links=[].slice.call(document.querySelectorAll(".nav a[href^='#']")),secs=lin
 <script>(function(){var r=document.documentElement,k="ls-theme";try{var v=localStorage.getItem(k);if(v)r.dataset.theme=v}catch(e){}
 document.getElementById("thm").addEventListener("click",function(){var d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})();</script>
 <script>(function(){document.querySelectorAll(".stp").forEach(function(c){var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
-function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="";note.appendChild(notes[k].cloneNode(true))}
+var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="";note.appendChild(notes[k].cloneNode(true))}
 function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25B6 Play all"}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
-play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=imgs.length-1){stop();return}show(cur+1)},4200)});
+play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=tabs.length-1){stop();return}show(cur+1)},4200)});
 show(0)})})();</script>
 <script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
 </body>
