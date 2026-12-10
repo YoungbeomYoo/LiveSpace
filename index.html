@@ -613,6 +613,19 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf-r { position: absolute; pointer-events: none; border-radius: 10px } .mf-fig { position: relative }
 .mf-live { padding: 14px } .mf-lg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px } .mf-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px } .mp-mods { display: grid; gap: 8px; align-content: start }
 @media (max-width: 900px) { .mf-lg, .mf-2 { grid-template-columns: minmax(0, 1fr) } }
+.mf { height: 600px; padding: 0 } .mf-fig { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%) }
+.mf .mp-zoom { inset: 10px; min-height: 0; overflow: auto; padding: 12px 14px }
+.lv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) 220px; gap: 12px; align-items: center } .lv-top .mp-h { margin: 0; white-space: nowrap } .lv-top .mp-h span { margin-left: 8px }
+.lv-strip { display: flex; gap: 6px } .lv-strip figure { margin: 0; width: 84px } .lv-strip img { width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; display: block } .lv-strip figcaption { font-size: 10.5px; color: var(--muted); font-family: var(--f-mono); white-space: nowrap } .lv-strip .cur img { outline: 3px solid #2b3f6b; outline-offset: 1px } .lv-strip .cur figcaption { color: var(--fg); font-weight: 700 }
+.lv-top .mp-ctl { margin: 0 } .lv-mh { margin: 10px 0 6px }
+.lv-big { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 8px } .lv-big .mp-m b { display: block; margin-bottom: 5px } .lv-big .mp-m b .mp-v { font-weight: 400 }
+.lv-im { background: #fff; border-radius: 6px; height: 236px; display: grid; place-items: center; overflow: hidden } .lv-im img { width: 100%; height: 100%; object-fit: contain; display: block }
+.lv-big .mp-frame { aspect-ratio: auto; height: 236px; background: #000 } .lv-big .mp-frame img { object-fit: fill }
+.lv-small { display: grid; grid-template-columns: 1.4fr 1.3fr .9fr; gap: 8px; margin-top: 8px } .lv-small .mp-m { padding: 6px 9px } .lv-small .mp-crops { min-height: 0; margin-top: 3px } .lv-small .mp-crops figure { width: 34px } .lv-small .mp-crops .mcrop { width: 34px; height: 34px } .lv-small .mp-captxt { font-size: 12px; margin: 3px 0 0 } .lv-small .mp-v { font-size: 11.5px }
+.mf-live .mp-src { margin-top: 6px }
+.zr { padding: 2px 8px; font-size: 12px } .zr .mcrop { width: 34px; height: 34px } .zr { grid-template-columns: 34px minmax(0, .9fr) minmax(0, 2.8fr) auto } .zc span { font-size: 11px; line-height: 1.3 } .zt { gap: 3px } .zst { margin-top: 6px } .zs { padding: 5px 10px } .zs b { font-size: 18px }
+@media (max-width: 900px) { .mf { height: auto; padding: 10px } .mf-fig { position: relative; left: 0; right: 0; top: 0; transform: none } .mf .mp-zoom { inset: 10px 10px auto; overflow: visible } .lv-top, .lv-big, .lv-small { grid-template-columns: minmax(0, 1fr) } .lv-strip figure { width: 60px } .lv-strip img { width: 60px } }
+.lv-big { grid-template-columns: 1.55fr 1fr 1fr; align-items: stretch } .lv-big .mp-frame { aspect-ratio: 16 / 9; height: auto } .lv-big .mp-frame img { object-fit: cover } .lv-im { height: auto; aspect-ratio: 4 / 3.3 }
 </style>
 </head>
 <body>
@@ -695,18 +708,21 @@ main [id="video"] { scroll-margin-top: 64px }
       <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem.jpg" alt="Supplementary Figure 6: the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
       <i class="mf-r" data-hl="0" style="left:2%;top:10.3%;width:61.3%;height:83.2%"></i><i class="mf-r" data-hl="1" style="left:66.25%;top:16.6%;width:30.85%;height:16.9%"></i><i class="mf-r" data-hl="2" style="left:66.25%;top:35.8%;width:30.85%;height:31.5%"></i><i class="mf-r" data-hl="3" style="left:66.25%;top:69.1%;width:30.85%;height:24%"></i></div>
       <div class="mp-zoom mf-live" id="mp-live">
-        <div class="mf-lg">
-          <div class="mp-col"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div>
-            <div class="mp-frame"><img id="mp-img" alt="Current frame of the kitchen stream"></div>
-            <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div>
-            <p class="mp-src">UCS-Bench kitchen P04_119, 168–183 s, one frame per second as the recorded run processed it.</p></div>
-          <div class="mp-col mp-mods"><div class="mp-h">Parallel modules</div>
-            <div class="mf-2"><div class="mp-m"><b>Detection <i>YOLOE-26</i></b><div class="mp-frame sm"><img id="mp-dimg" alt=""><svg id="mp-box" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div><span id="mp-ndet" class="mp-v"></span></div>
-            <div class="mp-m"><b>Depth &amp; pose <i>DA3</i></b><div class="mp-two"><img id="mp-depth" alt=""><img id="mp-pc" alt=""></div><span id="mp-dr" class="mp-v"></span></div></div>
-            <div class="mp-m"><b>Crop features <i>CLIP</i></b><div class="mp-crops" id="mp-crops"></div><span class="mp-v">one 512-d feature per crop</span></div>
-            <div class="mp-m"><b>Caption <i>Qwen3.5-2B</i></b><p id="mp-cap" class="mp-captxt"></p></div>
-            <div class="mp-m"><b>Embedding <i>Qwen3-VL-Embedding</i></b><span class="mp-v" id="mp-emb"></span></div></div>
-        </div></div>
+        <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
+          <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div></div>
+        <div class="mp-h lv-mh">Parallel modules</div>
+        <div class="lv-big">
+          <div class="mp-m"><b>Detection <i>YOLOE-26</i> <span id="mp-ndet" class="mp-v"></span></b><div class="mp-frame"><img id="mp-dimg" alt="Frame with detections"><svg id="mp-box" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
+          <div class="mp-m"><b>Depth <i>DA3</i> <span id="mp-dr" class="mp-v"></span></b><div class="lv-im"><img id="mp-depth" alt="Depth map"></div></div>
+          <div class="mp-m"><b>Pose &amp; trajectory <i>DA3</i></b><div class="lv-im"><img id="mp-pc" alt="Points, camera path and current camera"></div></div>
+        </div>
+        <div class="lv-small">
+          <div class="mp-m"><b>Crop features <i>CLIP · 512-d each</i></b><div class="mp-crops" id="mp-crops"></div></div>
+          <div class="mp-m"><b>Caption <i>Qwen3.5-2B</i></b><p id="mp-cap" class="mp-captxt"></p></div>
+          <div class="mp-m"><b>Embedding <i>Qwen3-VL-Emb</i></b><span class="mp-v" id="mp-emb"></span></div>
+        </div>
+        <p class="mp-src">UCS-Bench kitchen P04_119, 168–183 s, one frame per second as the recorded run processed it.</p>
+      </div>
       <i class="stp-hl"></i><div class="mp-zoom" id="mp-zoom" aria-live="polite"></div>
     </div>
     <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
@@ -830,11 +846,11 @@ function map(el,W,H,big){var t=D.ts,tr=D.tr.filter(function(r){return r[0]<=(big
    h+='<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" class="el" style="fill:'+col(o.e[0])+'">#'+o.e[0]+" "+esc(o.e[1])+"</text>"})}
  var l=tr[tr.length-1];if(l){var p=P(l[1],l[2]),a=l[3]*Math.PI/180,r=big?16:9;h+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+(p[0]+r*Math.cos(a))+'" y2="'+(p[1]-r*Math.sin(a))+'" stroke="#d0342c" stroke-width="'+(big?3:2)+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(big?6:3.5)+'" fill="#d0342c" stroke="#fff" stroke-width="1.5"/>'}
  if(big)h+='<text x="6" y="'+(H-6)+'" class="gl">1 m grid</text>';el.setAttribute("viewBox","0 0 "+W+" "+H);el.innerHTML=h}
-function draw(i,quiet){k=i;seek.value=i;var s=D.sec[i],t=s.t;$("mp-t").textContent="t = "+t+" s";$("mp-img").src=fr(t);dimg.src=fr(t);
+function draw(i,quiet){k=i;seek.value=i;var s=D.sec[i],t=s.t;$("mp-t").textContent="t = "+t+" s";dimg.src=fr(t);var st="";for(var q=Math.max(0,i-4);q<=i;q++)st+='<figure class="'+(q===i?"cur":"")+'"><img src="'+fr(D.sec[q].t)+'" alt=""><figcaption>'+D.sec[q].t+" s"+(q===i?" · processing":"")+"</figcaption></figure>";$("lv-strip").innerHTML=st;
  box.innerHTML="";s.b.forEach(function(b){var r=document.createElementNS(NS,"rect"),q=b[2];r.setAttribute("x",q[0]);r.setAttribute("y",q[1]);r.setAttribute("width",q[2]-q[0]);r.setAttribute("height",q[3]-q[1]);r.setAttribute("fill","none");r.setAttribute("stroke",col(b[3]));r.setAttribute("stroke-width","2");r.setAttribute("vector-effect","non-scaling-stroke");box.appendChild(r)});
  $("mp-ndet").textContent=s.b.length+" detections (score ≥ 0.25)";$("mp-depth").src=M+"depth/"+pad(t)+".jpg";$("mp-pc").src=M+"pc/"+pad(t)+".jpg";$("mp-dr").textContent="depth "+s.d[0]+"–"+s.d[1]+" m · camera pose";
- $("mp-crops").innerHTML=s.b.filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,7).map(function(b){return "<figure>"+crop(t,b[2],44)+"<figcaption>"+esc(b[0])+" "+b[1].toFixed(2)+"</figcaption></figure>"}).join("");
- $("mp-cap").textContent="“"+s.cap+"”";$("mp-emb").textContent="frame of second "+t+" → 1,024-d · its caption → 1,024-d";
+ $("mp-crops").innerHTML=s.b.filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,8).map(function(b){return "<figure>"+crop(t,b[2],34)+"<figcaption>"+esc(b[0])+"</figcaption></figure>"}).join("");
+ $("mp-cap").textContent="“"+s.cap+"”";$("mp-emb").textContent="frame → 1,024-d · caption → 1,024-d";
  if(!quiet)L.querySelectorAll(".mp-m").forEach(function(m,j){setTimeout(function(){fl(m)},j*45)})}
 function cur(){return [].indexOf.call(tabs,C.querySelector(".stp-tabs button.on"))}
 function hlTo(n){var tg=R.querySelector('[data-hl="'+n+'"]');if(!tg)return;var a=tg.getBoundingClientRect(),b=R.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}
@@ -842,7 +858,7 @@ function setTab(n){$("mf-img").src="assets/method/"+IMG[n]+".jpg";tabs.forEach(f
 function clear(){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];Z.className="mp-zoom";Z.style.transform="";L.className="mp-zoom mf-live";L.style.transform="";R.style.minHeight="";pb.textContent="▶"}
 function later(fn,ms){seq.push(setTimeout(fn,ms))}
 var HOLD=6500;
-function pop(el,n,hold,after){el.style.transform="";el.className+=" in";R.style.minHeight=(el.offsetHeight+20)+"px";hlTo(n);
+function pop(el,n,hold,after){el.style.transform="";el.className+=" in";if(innerWidth<=900)R.style.minHeight=(el.offsetHeight+20)+"px";hlTo(n);
  later(function(){var tg=R.querySelector('[data-hl="'+n+'"]'),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+(a.left-b.left)+"px,"+(a.top-b.top)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out"},hold);
  later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";R.style.minHeight="";hlTo(n);after&&after();fl(tg0(n))},hold+900)}
 function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
