@@ -626,6 +626,21 @@ main [id="video"] { scroll-margin-top: 64px }
 .zr { padding: 2px 8px; font-size: 12px } .zr .mcrop { width: 34px; height: 34px } .zr { grid-template-columns: 34px minmax(0, .9fr) minmax(0, 2.8fr) auto } .zc span { font-size: 11px; line-height: 1.3 } .zt { gap: 3px } .zst { margin-top: 6px } .zs { padding: 5px 10px } .zs b { font-size: 18px }
 @media (max-width: 900px) { .mf { height: auto; padding: 10px } .mf-fig { position: relative; left: 0; right: 0; top: 0; transform: none } .mf .mp-zoom { inset: 10px 10px auto; overflow: visible } .lv-top, .lv-big, .lv-small { grid-template-columns: minmax(0, 1fr) } .lv-strip figure { width: 60px } .lv-strip img { width: 60px } }
 .lv-big { grid-template-columns: 1.55fr 1fr 1fr; align-items: stretch } .lv-big .mp-frame { aspect-ratio: 16 / 9; height: auto } .lv-big .mp-frame img { object-fit: cover } .lv-im { height: auto; aspect-ratio: 4 / 3.3 }
+/* 12-10 fit popups inside the figure box */
+.mf { height: auto; padding: 10px } .mf-fig { position: relative; left: 0; right: 0; top: 0; transform: none }
+.mf .mp-zoom { inset: 10px; min-height: 0; overflow: hidden; padding: 8px 12px }
+.mf-live.in { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px } .mf-live { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 6px }
+.lv-top { grid-template-columns: auto minmax(0, 1fr) 200px; gap: 10px } .lv-strip figure { width: 64px; display: flex; gap: 4px; align-items: center; width: auto } .lv-strip img { width: 52px } .lv-strip figcaption { font-size: 10px }
+.lv-big { min-height: 0; grid-template-columns: 1.55fr 1fr 1fr; gap: 6px } .lv-big .mp-m { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; padding: 5px 8px } .lv-big .mp-m b { margin: 0 0 3px; font-size: 12.5px }
+.lv-big .mp-frame { aspect-ratio: 16 / 9; height: 100%; width: auto; max-width: 100%; justify-self: center; border-radius: 5px } .lv-im { aspect-ratio: auto; height: 100%; min-height: 0 }
+.lv-small { margin: 0; grid-template-columns: 1.5fr 1.5fr .8fr; gap: 6px } .lv-small .mp-m { padding: 3px 8px } .lv-small .mp-m b { font-size: 11.5px } .lv-small .mp-crops { flex-wrap: nowrap; overflow: hidden } .lv-small .mp-crops figure { width: 26px } .lv-small .mp-crops .mcrop { width: 26px; height: 26px } .lv-small .mp-crops figcaption { display: none } .lv-small .mp-captxt { font-size: 11px; line-height: 1.3; margin: 1px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden } .lv-small .mp-v { font-size: 10.5px }
+.mf .zh { font-size: 13px; margin-bottom: 4px } .mf .zh span { font-size: 11px; margin: 0 }
+.mf .zt { grid-template-columns: 1fr 1fr; gap: 3px 6px } .mf .zr { grid-template-columns: 26px 84px minmax(0, 1fr) auto; gap: 6px; padding: 1px 6px; font-size: 11px; animation-name: stpIn } .mf .zr .mcrop { width: 26px; height: 26px } .mf .zc span { font-family: var(--f-body, inherit); font-size: 10px; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .mf .zr em { font-size: 10px; padding: 1px 6px; border-width: 1.5px }
+.mf .zst { gap: 6px; margin-top: 4px } .mf .zs { padding: 2px 10px; display: flex; gap: 8px; align-items: baseline } .mf .zs b { font-size: 15px } .mf .zs span { font-size: 11px }
+.mf .zg { gap: 10px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) } .mf .zmap { padding: 4px 8px; gap: 2px } .mf .zmap svg { height: 245px; width: 100% } .mf .zin { gap: 5px } .mf .zb { padding: 5px 9px; gap: 3px; font-size: 11.5px } .mf .zb img { max-height: 90px } .mf .zk { font-size: 10px }
+.mf .zl li { padding: 3px 9px; margin-bottom: 2px; font-size: 11.5px; grid-template-columns: 46px minmax(0, 1fr) auto } .mf .zl li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .mf .zl li em { font-size: 10px } .mf .zf { font-size: 11px; margin-top: 4px }
+@media (max-width: 900px) { .mf .mp-zoom { inset: 10px 10px auto; overflow: visible } .mf-live { grid-template-rows: none } .lv-big .mp-frame { height: auto; width: 100% } .lv-im { height: 200px } .mf .zt { grid-template-columns: minmax(0, 1fr) } .mf .zg { grid-template-columns: minmax(0, 1fr) } }
+.mf .zc { justify-self: stretch; min-width: 0; overflow: hidden } .mf .zr > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 </style>
 </head>
 <body>
@@ -710,8 +725,7 @@ main [id="video"] { scroll-margin-top: 64px }
       <div class="mp-zoom mf-live" id="mp-live">
         <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
           <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div></div>
-        <div class="mp-h lv-mh">Parallel modules</div>
-        <div class="lv-big">
+                <div class="lv-big">
           <div class="mp-m"><b>Detection <i>YOLOE-26</i> <span id="mp-ndet" class="mp-v"></span></b><div class="mp-frame"><img id="mp-dimg" alt="Frame with detections"><svg id="mp-box" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
           <div class="mp-m"><b>Depth <i>DA3</i> <span id="mp-dr" class="mp-v"></span></b><div class="lv-im"><img id="mp-depth" alt="Depth map"></div></div>
           <div class="mp-m"><b>Pose &amp; trajectory <i>DA3</i></b><div class="lv-im"><img id="mp-pc" alt="Points, camera path and current camera"></div></div>
@@ -721,8 +735,7 @@ main [id="video"] { scroll-margin-top: 64px }
           <div class="mp-m"><b>Caption <i>Qwen3.5-2B</i></b><p id="mp-cap" class="mp-captxt"></p></div>
           <div class="mp-m"><b>Embedding <i>Qwen3-VL-Emb</i></b><span class="mp-v" id="mp-emb"></span></div>
         </div>
-        <p class="mp-src">UCS-Bench kitchen P04_119, 168–183 s, one frame per second as the recorded run processed it.</p>
-      </div>
+        </div>
       <i class="stp-hl"></i><div class="mp-zoom" id="mp-zoom" aria-live="polite"></div>
     </div>
     <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
@@ -865,9 +878,9 @@ function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
 function zoom(n,html,after){Z.innerHTML=html;pop(Z,n,HOLD,after)}
 function tile(v,l){return '<div class="zs"><b>'+v+"</b><span>"+l+"</span></div>"}
 function bigDict(){var m=D.m,t=D.ts,s=D.sec[D.sec.length-1],nn=m.rows.filter(function(r){return r[6]==="new"}).length;
- var h='<div class="zh"><b class="c-obj">Object dictionary</b>: matching this second\'s detections to entries <span>t = '+t+" s · "+m.n_before+" entries before this second · "+m.rows.length+' detections · each line: entry · horizontal 3D distance D (m) · CLIP cosine X · class share → gate</span></div><div class="zt">';
- m.rows.forEach(function(r,i){var cs=r[4].map(function(c){var win=c[0]===r[5]&&r[6]!=="new";return '<span class="'+(c[5]?"ok":"")+(win?" win":"")+'"><b style="color:'+col(c[0])+'">#'+c[0]+"</b> "+esc(c[1])+" · "+(c[2]==null?"no 3D":c[2].toFixed(2))+" · "+(c[3]==null?"–":c[3].toFixed(2))+" · "+(c[4]==null?"–":Math.round(c[4]*100)+"%")+(c[6]?" · cont.":"")+" → "+(c[5]?"pass, S "+c[7].toFixed(2):"fail")+"</span>"}).join("")||"<span>no entry close enough</span>";
-  var res=r[6]==="new"?'<em class="nw">new entry #'+r[5]+"</em>":'<em style="border-color:'+col(r[5])+'">→ #'+r[5]+" "+esc(r[7])+"</em>";h+='<div class="zr" style="animation-delay:'+(0.25+i*0.32).toFixed(2)+'s">'+crop(t,r[2],40)+"<span><b>"+esc(r[0])+"</b> "+r[1]+'</span><span class="zc">'+cs+"</span>"+res+"</div>"});
+ var h='<div class="zh"><b class="c-obj">Object dictionary</b>: matching this second\'s detections to entries <span>t = '+t+" s · "+m.n_before+" entries before · "+m.rows.length+' detections · each line: entry · D (m) · CLIP cos X · class share, then ✓ passes the gate with score S or ✗ fails</span></div><div class="zt">';
+ m.rows.forEach(function(r,i){var cs=r[4].map(function(c){var win=c[0]===r[5]&&r[6]!=="new";return '<span class="'+(c[5]?"ok":"")+(win?" win":"")+'"><b style="color:'+col(c[0])+'">#'+c[0]+"</b> "+esc(c[1])+" · "+(c[2]==null?"no 3D":c[2].toFixed(2))+" · "+(c[3]==null?"–":c[3].toFixed(2))+" · "+(c[4]==null?"–":Math.round(c[4]*100)+"%")+(c[6]?" · cont.":"")+(c[5]?" ✓ S "+c[7].toFixed(2):" ✗")+"</span>"}).join("")||"<span>no entry close enough</span>";
+  var res=r[6]==="new"?'<em class="nw">new #'+r[5]+"</em>":'<em style="border-color:'+col(r[5])+'">→ #'+r[5]+"</em>";h+='<div class="zr" style="animation-delay:'+(0.25+i*0.32).toFixed(2)+'s">'+crop(t,r[2],26)+"<span><b>"+esc(r[0])+"</b> "+r[1]+'</span><span class="zc">'+cs+"</span>"+res+"</div>"});
  h+='</div><div class="zst" style="animation-delay:'+(0.4+m.rows.length*0.32).toFixed(2)+'s">'+tile(s.ent,"entries so far")+tile(s.seen,"entries observed this second")+tile(nn,"new entries this second")+tile(s.obs.toLocaleString("en-US"),"linked detections so far")+"</div>";
  zoom(1,h)}
 function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
