@@ -695,6 +695,10 @@ main [id="video"] { scroll-margin-top: 64px }
 .stp[data-stp=rsn] .stp-hl { border-color: var(--rsn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rsn) 18%, transparent) } .stp[data-stp=rsn] .mp-zoom { border-color: var(--rsn) }
 .stp[data-stp=rsn] .cd-b i { background: var(--rsn) } .stp[data-stp=rsn] .pl-c.scan { box-shadow: 0 0 0 2px var(--rsn); border-color: var(--rsn) }
 
+/* 12-12 user: no single word left alone on the last line */
+p, figcaption, .sub, .tcap, li, .items span, .req p, .stat .d { text-wrap: pretty }
+h1, h2, h3, .hook { text-wrap: balance }
+.hook-s, .sub.ctr, section > .wrap > h2 + .sub, .stat-cap, .teaser figcaption, .vsum > figcaption, .cc-note { text-wrap: balance }
 /* 12-12 restructure: hook, two requirements, concept diagram, result tabs */
 :root { --mem: #149a8c; --mem-soft: #e3f4f1; --rsnc: #3b4475; --rsn-soft: #e8eaf4 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f } }
@@ -797,10 +801,8 @@ main [id="video"] { scroll-margin-top: 64px }
   <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Response time on one H200 with the memory ready at the question.</p>
 </div></section>
 
-<section id="video" class="pp soft"><div class="wrap">
-  <p class="kicker">Video</p>
-  <h2>LiveSpace in three minutes</h2>
-  <figure class="teaser vsum"><div class="vbox"><video src="assets/video_summary.mp4?v=12102002" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+<section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102012" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
