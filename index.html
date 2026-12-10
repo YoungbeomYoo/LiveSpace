@@ -823,12 +823,12 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   <p class="lv-s">Watch LiveSpace build spatial memory and answer questions as the video stream unfolds.</p>
   <figure class="teaser vsum" id="live">
     <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs">
-    <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen_v2.mp4" data-poster="assets/live3d_kitchen_v2_poster.jpg"><span>1</span>Video 1 · UCS-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_shop_v2.mp4" data-poster="assets/live3d_shop_v2_poster.jpg"><span>2</span>Video 2 · UCS-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_walk_v2.mp4" data-poster="assets/live3d_walk_v2_poster.jpg"><span>3</span>Video 3 · OVO-S-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_house_v2.mp4" data-poster="assets/live3d_house_v2_poster.jpg"><span>4</span>Video 4 · OVO-S-Bench</button>
+    <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen_v3.mp4" data-poster="assets/live3d_kitchen_v3_poster.jpg"><span>1</span>Video 1 · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_shop_v3.mp4" data-poster="assets/live3d_shop_v3_poster.jpg"><span>2</span>Video 2 · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_walk_v3.mp4" data-poster="assets/live3d_walk_v3_poster.jpg"><span>3</span>Video 3 · OVO-S-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_house_v3.mp4" data-poster="assets/live3d_house_v3_poster.jpg"><span>4</span>Video 4 · OVO-S-Bench</button>
   </div>
-    <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live3d_kitchen_v2.mp4" poster="assets/live3d_kitchen_v2_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory as a 3D point map on the right, and plan, retrieve and answer at each question"></video></div>
+    <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live3d_kitchen_v3.mp4" poster="assets/live3d_kitchen_v3_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory as a 3D point map on the right, and plan, retrieve and answer at each question"></video></div>
     <figcaption><p>Recorded live runs of LiveSpace. Each video is streamed at its original playback rate, with online memory construction on one GPU and question answering by Qwen3.5-9B on another, running concurrently without pausing the stream. Every answer uses only what was observed up to its question. Each video shows correctly answered questions selected from this run (46 of 122). In the videos, playback is accelerated between questions and shown in real time while a question is answered, and the timer shows the measured latency from question to answer.</p><p>The memory panel shows the accumulated 3D point map, the camera trajectory and the current view. Recently detected objects are labeled, and objects referenced in the question are highlighted in red. Below it, each new object entry adds its crop to the object dictionary and every second adds a caption to the temporal index.</p></figcaption>
   </figure>
   <div class="stats s3">
@@ -840,7 +840,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102148" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102203" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
