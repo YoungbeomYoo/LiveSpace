@@ -612,7 +612,6 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf { display: block; padding: 10px } .mf-img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff }
 .mf-r { position: absolute; pointer-events: none; border-radius: 10px } .mf-fig { position: relative }
 .mf-live { padding: 14px } .mf-lg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px } .mf-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px } .mp-mods { display: grid; gap: 8px; align-content: start }
-@media (max-width: 900px) { .mf-lg, .mf-2 { grid-template-columns: minmax(0, 1fr) } }
 .mf { height: 600px; padding: 0 } .mf-fig { position: absolute; left: 10px; right: 10px; top: 50%; transform: translateY(-50%) }
 .mf .mp-zoom { inset: 10px; min-height: 0; overflow: auto; padding: 12px 14px }
 .lv-top { display: grid; grid-template-columns: auto minmax(0, 1fr) 220px; gap: 12px; align-items: center } .lv-top .mp-h { margin: 0; white-space: nowrap } .lv-top .mp-h span { margin-left: 8px }
@@ -624,7 +623,6 @@ main [id="video"] { scroll-margin-top: 64px }
 .lv-small { display: grid; grid-template-columns: 1.4fr 1.3fr .9fr; gap: 8px; margin-top: 8px } .lv-small .mp-m { padding: 6px 9px } .lv-small .mp-crops { min-height: 0; margin-top: 3px } .lv-small .mp-crops figure { width: 34px } .lv-small .mp-crops .mcrop { width: 34px; height: 34px } .lv-small .mp-captxt { font-size: 12px; margin: 3px 0 0 } .lv-small .mp-v { font-size: 11.5px }
 .mf-live .mp-src { margin-top: 6px }
 .zr { padding: 2px 8px; font-size: 12px } .zr .mcrop { width: 34px; height: 34px } .zr { grid-template-columns: 34px minmax(0, .9fr) minmax(0, 2.8fr) auto } .zc span { font-size: 11px; line-height: 1.3 } .zt { gap: 3px } .zst { margin-top: 6px } .zs { padding: 5px 10px } .zs b { font-size: 18px }
-@media (max-width: 900px) { .mf { height: auto; padding: 10px } .mf-fig { position: relative; left: 0; right: 0; top: 0; transform: none } .mf .mp-zoom { inset: 10px 10px auto; overflow: visible } .lv-top, .lv-big, .lv-small { grid-template-columns: minmax(0, 1fr) } .lv-strip figure { width: 60px } .lv-strip img { width: 60px } }
 .lv-big { grid-template-columns: 1.55fr 1fr 1fr; align-items: stretch } .lv-big .mp-frame { aspect-ratio: 16 / 9; height: auto } .lv-big .mp-frame img { object-fit: cover } .lv-im { height: auto; aspect-ratio: 4 / 3.3 }
 /* 12-10 fit popups inside the figure box */
 .mf { height: auto; padding: 10px } .mf-fig { position: relative; left: 0; right: 0; top: 0; transform: none }
@@ -639,8 +637,12 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf .zst { gap: 6px; margin-top: 4px } .mf .zs { padding: 2px 10px; display: flex; gap: 8px; align-items: baseline } .mf .zs b { font-size: 15px } .mf .zs span { font-size: 11px }
 .mf .zg { gap: 10px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) } .mf .zmap { padding: 4px 8px; gap: 2px } .mf .zmap svg { height: 245px; width: 100% } .mf .zin { gap: 5px } .mf .zb { padding: 5px 9px; gap: 3px; font-size: 11.5px } .mf .zb img { max-height: 90px } .mf .zk { font-size: 10px }
 .mf .zl li { padding: 3px 9px; margin-bottom: 2px; font-size: 11.5px; grid-template-columns: 46px minmax(0, 1fr) auto } .mf .zl li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .mf .zl li em { font-size: 10px } .mf .zf { font-size: 11px; margin-top: 4px }
-@media (max-width: 900px) { .mf .mp-zoom { inset: 10px 10px auto; overflow: visible } .mf-live { grid-template-rows: none } .lv-big .mp-frame { height: auto; width: 100% } .lv-im { height: 200px } .mf .zt { grid-template-columns: minmax(0, 1fr) } .mf .zg { grid-template-columns: minmax(0, 1fr) } }
 .mf .zc { justify-self: stretch; min-width: 0; overflow: hidden } .mf .zr > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.mf { padding: 8px } .mf-stage { position: absolute; z-index: 3; left: 0; top: 0; width: 1040px; height: 353px; transform-origin: 0 0; pointer-events: none }
+.mf .mf-stage .mp-zoom { inset: 3px; overflow: hidden; min-height: 0 } .mf-stage .mp-zoom.in { pointer-events: auto }
+.mf-x { position: absolute; top: 4px; right: 6px; z-index: 2; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 6px } .mf-x:hover { color: var(--fg) }
+.mf-live .lv-top { padding-right: 22px } .mf .zh { padding-right: 24px }
+.stp-hl { transition: left .5s ease, top .5s ease, width .5s ease, height .5s ease, opacity .3s ease }
 </style>
 </head>
 <body>
@@ -720,9 +722,9 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="stp" data-stp="mem" data-own>
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
     <div class="mp mf" id="mp">
-      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem.jpg" alt="Supplementary Figure 6: the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
-      <i class="mf-r" data-hl="0" style="left:2%;top:10.3%;width:61.3%;height:83.2%"></i><i class="mf-r" data-hl="1" style="left:66.25%;top:16.6%;width:30.85%;height:16.9%"></i><i class="mf-r" data-hl="2" style="left:66.25%;top:35.8%;width:30.85%;height:31.5%"></i><i class="mf-r" data-hl="3" style="left:66.25%;top:69.1%;width:30.85%;height:24%"></i></div>
-      <div class="mp-zoom mf-live" id="mp-live">
+      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full.jpg" alt="Supplementary Figure 6: the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
+      <i class="mf-r" data-hl="0" style="left:2%;top:10.3%;width:61.3%;height:83.2%"></i><i class="mf-r" data-hl="1" style="left:66.25%;top:16.6%;width:30.85%;height:16.9%"></i><i class="mf-r" data-hl="2" style="left:66.25%;top:35.8%;width:30.85%;height:31.5%"></i><i class="mf-r" data-hl="3" style="left:66.25%;top:69.1%;width:30.85%;height:24%"></i>
+      <div class="mf-stage" id="mf-stage"><div class="mp-zoom mf-live" id="mp-live"><button type="button" class="mf-x" aria-label="Close">×</button>
         <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
           <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div></div>
                 <div class="lv-big">
@@ -736,7 +738,8 @@ main [id="video"] { scroll-margin-top: 64px }
           <div class="mp-m"><b>Embedding <i>Qwen3-VL-Emb</i></b><span class="mp-v" id="mp-emb"></span></div>
         </div>
         </div>
-      <i class="stp-hl"></i><div class="mp-zoom" id="mp-zoom" aria-live="polite"></div>
+      <div class="mp-zoom" id="mp-zoom" aria-live="polite"></div></div></div>
+      <i class="stp-hl"></i>
     </div>
     <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
     <div class="stp-note" aria-live="polite"></div>
@@ -867,15 +870,17 @@ function draw(i,quiet){k=i;seek.value=i;var s=D.sec[i],t=s.t;$("mp-t").textConte
  if(!quiet)L.querySelectorAll(".mp-m").forEach(function(m,j){setTimeout(function(){fl(m)},j*45)})}
 function cur(){return [].indexOf.call(tabs,C.querySelector(".stp-tabs button.on"))}
 function hlTo(n){var tg=R.querySelector('[data-hl="'+n+'"]');if(!tg)return;var a=tg.getBoundingClientRect(),b=R.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}
-function setTab(n){$("mf-img").src="assets/method/"+IMG[n]+".jpg";tabs.forEach(function(b,i){b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});note.innerHTML='<span class="nb">'+(n+1)+"</span>";note.appendChild(notes[n].cloneNode(true));hlTo(n)}
+function setTab(n){hl.style.opacity=1;$("mf-img").src="assets/method/"+IMG[n]+".jpg";tabs.forEach(function(b,i){b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});note.innerHTML='<span class="nb">'+(n+1)+"</span>";note.appendChild(notes[n].cloneNode(true));hlTo(n)}
 function clear(){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];Z.className="mp-zoom";Z.style.transform="";L.className="mp-zoom mf-live";L.style.transform="";R.style.minHeight="";pb.textContent="▶"}
 function later(fn,ms){seq.push(setTimeout(fn,ms))}
 var HOLD=6500;
-function pop(el,n,hold,after){el.style.transform="";el.className+=" in";if(innerWidth<=900)R.style.minHeight=(el.offsetHeight+20)+"px";hlTo(n);
- later(function(){var tg=R.querySelector('[data-hl="'+n+'"]'),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+(a.left-b.left)+"px,"+(a.top-b.top)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out"},hold);
- later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";R.style.minHeight="";hlTo(n);after&&after();fl(tg0(n))},hold+900)}
+var SC=1,ST=$("mf-stage");function fit(){SC=$("mf-img").clientWidth/1040||1;ST.style.transform="scale("+SC+")"}
+function show(el,n){fit();el.style.transform="";if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
+function shrink(el,n,after){var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out";
+ later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg)},900)}
+function pop(el,n,hold,after){show(el,n);later(function(){shrink(el,n,after)},hold)}
 function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
-function zoom(n,html,after){Z.innerHTML=html;pop(Z,n,HOLD,after)}
+function zoom(n,html,after){Z.innerHTML='<button type="button" class="mf-x" aria-label="Close">×</button>'+html;pop(Z,n,HOLD,after)}
 function tile(v,l){return '<div class="zs"><b>'+v+"</b><span>"+l+"</span></div>"}
 function bigDict(){var m=D.m,t=D.ts,s=D.sec[D.sec.length-1],nn=m.rows.filter(function(r){return r[6]==="new"}).length;
  var h='<div class="zh"><b class="c-obj">Object dictionary</b>: matching this second\'s detections to entries <span>t = '+t+" s · "+m.n_before+" entries before · "+m.rows.length+' detections · each line: entry · D (m) · CLIP cos X · class share, then ✓ passes the gate with score S or ✗ fails</span></div><div class="zt">';
@@ -890,15 +895,19 @@ function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
 function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li class="'+(r[0]===t?"nw":"")+'" style="animation-delay:'+(0.2+i*0.12).toFixed(2)+'s"><b>'+r[0]+" s</b><span>"+esc(r[1])+'</span><em>frame + caption embeddings</em></li>'});
  var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
  zoom(3,h)}
-function step(n,auto){clear();setTab(n);if(n===0){var i=0;draw(0,false);pop(L,0,D.sec.length*900+400,null);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";return}draw(i,false)},900);if(auto)later(function(){step(1,true)},D.sec.length*900+1700);return}
+function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},1700);return}draw(i,false)},900)}
+function step(n,auto){clear();setTab(n);if(n===0){show(L,0);runLive(0,auto);return}
  draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1500);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1500)}
-function free(on){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];pb.textContent="▶";if(on){pb.textContent="❚❚";tm=setInterval(function(){draw(k+1>=D.sec.length?0:k+1)},900)}}
+function rest(){clear();$("mf-img").src="assets/method/mem_full.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p>Supplementary Figure 6. Press <b>Play all</b>, or pick a step, to see each part run on 16 seconds of a kitchen stream.</p>';play.textContent="▶ Play all"}
+function free(on){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];pb.textContent="▶";if(on)runLive(k+1>=D.sec.length?0:k+1,false)}
+R.addEventListener("click",function(e){if(e.target.closest(".mf-x"))rest()});
 pb.addEventListener("click",function(){free(!tm)});seek.addEventListener("input",function(){free(false);draw(+seek.value,true)});
 tabs.forEach(function(b,i){b.addEventListener("click",function(){if(D)step(i,false)})});
-play.addEventListener("click",function(){if(!D)return;if(play.textContent.indexOf("Pause")>=0){clear();play.textContent="▶ Play all";return}play.textContent="❚❚ Pause";step(0,true)});
-addEventListener("resize",function(){hlTo(cur())});
+play.addEventListener("click",function(){if(!D){start();return}if(play.textContent.indexOf("Pause")>=0){clear();play.textContent="▶ Play all";return}play.textContent="❚❚ Pause";step(0,true)});
+addEventListener("resize",function(){fit();var c=cur();if(c>=0)hlTo(c)});
 function preload(d){var ps=[];d.sec.forEach(function(s){["frames","depth","pc"].forEach(function(f){ps.push(new Promise(function(ok){var im=new Image();im.onload=im.onerror=ok;im.src=M+f+"/"+pad(s.t)+".jpg"}))})});return Promise.all(ps)}
-var started=false;function start(){if(started)return;started=true;fetch("assets/method/mem_p04w.json").then(function(r){return r.json()}).then(function(d){return preload(d).then(function(){D=d;seek.max=D.sec.length-1;setTab(0);step(0,false)})})}
-if("IntersectionObserver"in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:"200px"}).observe(R)}else start()})();</script>
+var started=false;function start(){if(started)return;started=true;fetch("assets/method/mem_p04w.json").then(function(r){return r.json()}).then(function(d){return preload(d).then(function(){D=d;seek.max=D.sec.length-1;draw(0,true)})})}
+fit();$("mf-img").addEventListener("load",fit);if(window.ResizeObserver)new ResizeObserver(fit).observe($("mf-img"));rest();
+if("IntersectionObserver"in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:"400px"}).observe(R)}else start()})();</script>
 </body>
 </html>
