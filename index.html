@@ -543,6 +543,26 @@ main [id="video"] { scroll-margin-top: 64px }
 .rf-row.cur .rf-bar i { animation: grow .6s ease both } .rf-row.cur .rf-bar i:nth-child(2) { animation-delay: .2s } .rf-row.cur .rf-bar i:nth-child(3) { animation-delay: .4s }
 @keyframes grow { from { transform: scaleY(0) } to { transform: none } }
 @media (prefers-reduced-motion: reduce) { .stp *, .stp-hl { transition: none !important; animation: none !important } }
+.mp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; background: var(--bg-soft); border: 1px solid var(--line); border-radius: 14px; padding: 14px }
+@media (max-width: 900px) { .mp { grid-template-columns: minmax(0, 1fr) } }
+.mp-col { min-width: 0; display: grid; gap: 8px; align-content: start }
+.mp-h { font-weight: 700; font-size: 14px; display: flex; justify-content: space-between; color: var(--fg) } .mp-h span { font-family: var(--f-mono); font-size: 13px; color: var(--muted) }
+.mp-frame { position: relative; border-radius: 10px; overflow: hidden; background: #000; aspect-ratio: 16 / 9 } .mp-frame img { display: block; width: 100%; height: 100%; object-fit: cover } .mp-frame svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.mp-frame.sm { border-radius: 6px }
+.mp-ctl { display: flex; gap: 8px; align-items: center } .mp-ctl .btn { padding: 4px 12px; cursor: pointer; font: inherit; font-size: 13px } .mp-ctl input { flex: 1; min-width: 0 }
+.mp-src { margin: 0; font-size: 12px; color: var(--muted); max-width: none }
+.mp-m, .mp-c { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; min-width: 0; transition: box-shadow .3s ease, border-color .3s ease }
+.mp-m b, .mp-c b { display: block; font-size: 13px; margin-bottom: 5px } .mp-m b i { font-style: normal; font-weight: 400; color: var(--muted) }
+.mp-m.fl { box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 35%, transparent); border-color: var(--teal) }
+.mp-c.fl { box-shadow: 0 0 0 3px color-mix(in srgb, #149a8c 30%, transparent) }
+.mp-mods { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } .mp-mods .mp-h, .mp-mods [data-m="clip"], .mp-mods [data-m="cap"], .mp-mods [data-m="emb"] { grid-column: 1 / -1 }
+.mp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 4px } .mp-two img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; background: #fff }
+.mp-crops { display: flex; gap: 4px; flex-wrap: wrap; min-height: 44px } .mp-crops figure { margin: 0; width: 44px } .mp-crops canvas { width: 44px; height: 44px; border-radius: 4px; display: block; background: #000 } .mp-crops figcaption { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.mp-v { display: block; font-size: 12px; color: var(--muted); margin-top: 4px }
+.mp-captxt { margin: 0; font-style: italic; max-width: none; min-height: 2.6em }
+.mp-big { font-size: 15px; font-weight: 700 } .mp-big span { font-family: var(--f-mono) }
+#mp-map { width: 100%; height: auto; display: block; background: var(--bg-soft); border-radius: 6px }
+.mp-tidx { margin: 0; padding: 0; list-style: none; font-size: 12px } .mp-tidx li { display: flex; gap: 8px; padding: 2px 0; animation: stpIn .4s ease both } .mp-tidx li b { display: inline; margin: 0; flex: none; width: 42px; text-align: right; font-family: var(--f-mono); font-size: 12px } .mp-tidx li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted) }
 </style>
 </head>
 <body>
@@ -621,12 +641,30 @@ main [id="video"] { scroll-margin-top: 64px }
 
   <div class="stp" data-stp="mem">
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
-    <div class="stp-fig fig" style="aspect-ratio:2000/679"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"><i class="stp-hl" data-r="14.21,9.68,49.43,85.26;65.86,15.58,31.71,19.37;65.86,34.53,31.71,33.68;65.86,67.79,31.71,26.11"></i></div>
+    <div class="mp" id="mp">
+      <div class="mp-col mp-in"><div class="mp-h">Input stream <span id="mp-t">t = 0 s</span></div>
+        <div class="mp-frame"><img id="mp-img" alt="Current frame of the kitchen stream"></div>
+        <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="283" value="0" aria-label="Stream time"></div>
+        <p class="mp-src">UCS-Bench kitchen P04_119, every third second, from the recorded run.</p></div>
+      <div class="mp-col mp-mods" data-hl="0"><div class="mp-h">Parallel modules</div>
+        <div class="mp-m" data-m="det"><b>Detection <i>YOLOE-26</i></b><div class="mp-frame sm"><img id="mp-dimg" alt=""><svg id="mp-box" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true"></svg></div><span id="mp-ndet" class="mp-v"></span></div>
+        <div class="mp-m" data-m="geo"><b>Depth &amp; pose <i>DA3</i></b><div class="mp-two"><img id="mp-depth" alt=""><img id="mp-pc" alt=""></div><span id="mp-dr" class="mp-v"></span></div>
+        <div class="mp-m" data-m="clip"><b>Crop features <i>CLIP</i></b><div class="mp-crops" id="mp-crops"></div><span class="mp-v">one 512-d feature per crop</span></div>
+        <div class="mp-m" data-m="cap"><b>Caption <i>Qwen3.5-2B</i></b><p id="mp-cap" class="mp-captxt"></p></div>
+        <div class="mp-m" data-m="emb"><b>Embedding <i>Qwen3-VL-Embedding</i></b><span class="mp-v">frame → 1,024-d · caption → 1,024-d</span></div>
+      </div>
+      <div class="mp-col mp-mem"><div class="mp-h">Memory up to t</div>
+        <div class="mp-c c-obj-bd" data-hl="1"><b class="c-obj">Object dictionary</b><div class="mp-big"><span id="mp-ent">0</span> entries · <span id="mp-obs">0</span> observations</div><div class="mp-v" id="mp-lab"></div></div>
+        <div class="mp-c c-traj-bd" data-hl="2"><b class="c-traj">Trajectory &amp; places</b><svg id="mp-map" viewBox="0 0 200 110" aria-hidden="true"></svg><div class="mp-v" id="mp-place"></div></div>
+        <div class="mp-c c-tidx-bd" data-hl="3"><b class="c-tidx">Temporal index</b><ol id="mp-tidx" class="mp-tidx"></ol></div>
+      </div>
+      <i class="stp-hl"></i>
+    </div>
     <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
     <div class="stp-note" aria-live="polite"></div>
-    <template><p><b>Parallel modules.</b> Every incoming frame (here at t = 41 s of a kitchen stream) goes to the modules in parallel. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
-      <p><b class="c-obj">Object dictionary.</b> Detections, with their crop features and 3D points from depth and pose, are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view. At t = 143 s: 123 entries.</p>
-      <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals. At t = 143 s: 144 poses, and the kitchen visited 0–144 s.</p>
+    <template><p><b>Parallel modules.</b> Every incoming frame goes to the modules in parallel, as the stream above plays. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
+      <p><b class="c-obj">Object dictionary.</b> Detections, with their crop features and 3D points from depth and pose, are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view.</p>
+      <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals.</p>
       <p><b class="c-tidx">Temporal index.</b> The caption of every second, with its caption embedding and frame embedding, so any moment in [0, t] can be searched later.</p></template>
   </div>
 
@@ -716,11 +754,42 @@ var links=[].slice.call(document.querySelectorAll(".nav a[href^='#']")),secs=lin
 <script>(function(){var r=document.documentElement,k="ls-theme";try{var v=localStorage.getItem(k);if(v)r.dataset.theme=v}catch(e){}
 document.getElementById("thm").addEventListener("click",function(){var d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})();</script>
 <script>(function(){document.querySelectorAll(".stp").forEach(function(c){var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
-var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});var hl=c.querySelector(".stp-hl");if(hl){var r=hl.dataset.r.split(";")[k].split(",");hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=r[2]+"%";hl.style.height=r[3]+"%"}tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="<span class=\"nb\">"+(k+1)+"</span>";note.appendChild(notes[k].cloneNode(true))}
+var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});var hl=c.querySelector(".stp-hl");if(hl){if(hl.dataset.r){var r=hl.dataset.r.split(";")[k].split(",");hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=r[2]+"%";hl.style.height=r[3]+"%"}else{var tg=c.querySelector("[data-hl=\""+k+"\"]"),pr=hl.parentNode;if(tg){var a=tg.getBoundingClientRect(),b=pr.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}}}tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="<span class=\"nb\">"+(k+1)+"</span>";note.appendChild(notes[k].cloneNode(true))}
 function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25B6 Play all"}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
 play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=tabs.length-1){stop();return}show(cur+1)},4200)});
-show(0)})})();</script>
+show(0);addEventListener("resize",function(){var hl=c.querySelector(".stp-hl");if(hl&&!hl.dataset.r)show(cur)})})})();</script>
 <script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
+<script>(function(){var R=document.getElementById("mp");if(!R)return;var D=null,k=0,playing=true,tm=null,M="media/ucs_P04_119/";
+var $=function(i){return document.getElementById(i)},img=$("mp-img"),dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),NS="http://www.w3.org/2000/svg",CAP={};
+var COL=["#2f6fdb","#e0782a","#8e44ad","#1d9a5b","#d0342c","#0e8a9a","#b8860b","#6b7194"];
+function pad(t){return ("0000"+t).slice(-5)}
+function fl(el){el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");setTimeout(function(){el.classList.remove("fl")},700)}
+function capAt(t){var c=null;for(var i=0;i<D.cap.length&&D.cap[i][0]<=t;i++)c=D.cap[i];return c}
+function draw(i){k=i;seek.value=i;var f=D.f[i],t=f[0],src=M+"frames/"+pad(t)+".jpg";$("mp-t").textContent="t = "+t+" s";img.src=src;
+ var mods=R.querySelectorAll(".mp-m");
+ // modules first
+ dimg.src=src;box.innerHTML="";f[1].forEach(function(b,j){var r=document.createElementNS(NS,"rect"),q=b[2];r.setAttribute("x",q[0]);r.setAttribute("y",q[1]);r.setAttribute("width",q[2]-q[0]);r.setAttribute("height",q[3]-q[1]);r.setAttribute("fill","none");r.setAttribute("stroke",COL[j%COL.length]);r.setAttribute("stroke-width","0.008");box.appendChild(r)});
+ $("mp-ndet").textContent=f[1].length+" detections";
+ $("mp-depth").src=M+"depth/"+pad(t)+".jpg";$("mp-pc").src=M+"pc/"+pad(t)+".jpg";var d=D.d[t];$("mp-dr").textContent=d?("depth "+d[0]+"–"+d[1]+" m · camera pose"):"camera pose";
+ var cr=$("mp-crops");cr.innerHTML="";var im=new Image();im.onload=function(){f[1].filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,7).forEach(function(b){var c=document.createElement("canvas");c.width=88;c.height=88;var q=b[2],w=im.naturalWidth,h=im.naturalHeight;c.getContext("2d").drawImage(im,q[0]*w,q[1]*h,Math.max(2,(q[2]-q[0])*w),Math.max(2,(q[3]-q[1])*h),0,0,88,88);var fg=document.createElement("figure");fg.appendChild(c);var fc=document.createElement("figcaption");fc.textContent=b[0];fg.appendChild(fc);cr.appendChild(fg)})};im.src=src;
+ var c=capAt(t);$("mp-cap").textContent=c?"“"+c[1]+"”":"";
+ mods.forEach(function(m,j){setTimeout(function(){fl(m)},j*60)});
+ // then the memory
+ setTimeout(function(){if(!c)return;$("mp-ent").textContent=c[2];$("mp-obs").textContent=c[3].toLocaleString("en-US");
+  var labs={};f[1].forEach(function(b){labs[b[0]]=1});$("mp-lab").textContent="this second: "+Object.keys(labs).slice(0,5).join(", ");
+  var tr=D.tr.filter(function(r){return r[0]<=t}),all=tr.length>1?tr:D.tr.slice(0,2),xs=all.map(function(r){return r[1]}),ys=all.map(function(r){return r[2]}),cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,hw=Math.max(.5,(Math.max.apply(0,xs)-Math.min.apply(0,xs))/2+.3),hh=Math.max(.3,(Math.max.apply(0,ys)-Math.min.apply(0,ys))/2+.3),x0=cx-hw,x1=cx+hw,y0=cy-hh,y1=cy+hh,sc=Math.min(196/(x1-x0),106/(y1-y0)),ox=(200-sc*(x1-x0))/2,oy=(110-sc*(y1-y0))/2;
+  var P=function(x,y){return (ox+(x-x0)*sc).toFixed(1)+","+(oy+(y1-y)*sc).toFixed(1)},mp=$("mp-map");mp.innerHTML='<polyline fill="none" stroke="#e0782a" stroke-width="1.2" points="'+tr.map(function(r){return P(r[1],r[2])}).join(" ")+'"/>';
+  var l=tr[tr.length-1];if(l){var p=P(l[1],l[2]).split(",");mp.innerHTML+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#d0342c" stroke="#fff" stroke-width="1"/>'}
+  $("mp-place").textContent=tr.length+" poses, one per second · place: "+(c[4]||"kitchen")+", visited 0–"+t+" s";
+  var ol=$("mp-tidx"),li=document.createElement("li");li.innerHTML="<b>"+t+" s</b><span></span>";li.lastChild.textContent=c[1];ol.insertBefore(li,ol.firstChild);while(ol.children.length>4)ol.removeChild(ol.lastChild);
+  R.querySelectorAll(".mp-c").forEach(function(m,j){setTimeout(function(){fl(m)},j*90)})},380)}
+function rebuild(i){$("mp-tidx").innerHTML="";var s0=Math.max(0,i-3);for(var j=s0;j<=i;j++)draw(j)}
+function tick(){draw(k+1>=D.f.length?0:k+1)}
+function play(on){playing=on;pb.textContent=on?"❚❚":"▶";clearInterval(tm);if(on)tm=setInterval(tick,1100)}
+pb.addEventListener("click",function(){play(!playing)});seek.addEventListener("input",function(){play(false);rebuild(+seek.value)});
+var started=false;function start(){if(started)return;started=true;fetch("assets/method/mem_p04.json").then(function(r){return r.json()}).then(function(d){D=d;seek.max=D.f.length-1;rebuild(0);play(true)})}
+if("IntersectionObserver"in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:"200px"}).observe(R)}else start();
+R.addEventListener("mp-play",function(){start();play(true)})})();</script>
 </body>
 </html>
