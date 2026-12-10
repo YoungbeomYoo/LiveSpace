@@ -563,6 +563,18 @@ main [id="video"] { scroll-margin-top: 64px }
 .mp-big { font-size: 15px; font-weight: 700 } .mp-big span { font-family: var(--f-mono) }
 #mp-map { width: 100%; height: auto; display: block; background: var(--bg-soft); border-radius: 6px }
 .mp-tidx { margin: 0; padding: 0; list-style: none; font-size: 12px } .mp-tidx li { display: flex; gap: 8px; padding: 2px 0; animation: stpIn .4s ease both } .mp-tidx li b { display: inline; margin: 0; flex: none; width: 42px; text-align: right; font-family: var(--f-mono); font-size: 12px } .mp-tidx li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted) }
+.mp-zoom { position: absolute; inset: 10px; z-index: 3; background: var(--card); border: 2px solid #149a8c; border-radius: 14px; padding: 16px 18px; box-shadow: 0 18px 50px rgba(19,41,78,.22); overflow: auto; opacity: 0; transform: scale(.94); pointer-events: none; transition: opacity .45s ease, transform .45s ease }
+.mp-zoom.in { opacity: 1; transform: scale(1); pointer-events: auto } .mp-zoom.in.out { opacity: 0; transition: transform .85s cubic-bezier(.6,0,.2,1), opacity .85s ease .1s }
+.zh { font-size: 15px; margin-bottom: 10px } .zh span { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px }
+.zt { display: grid; gap: 5px } .zr { display: grid; grid-template-columns: 48px minmax(0, 1fr) minmax(0, 2.6fr) auto; gap: 10px; align-items: center; background: var(--bg-soft); border-radius: 8px; padding: 4px 8px; font-size: 12.5px; animation: stpIn .4s ease both }
+.zr i canvas { width: 44px; height: 44px; border-radius: 4px; display: block } .zc span { display: block; font-family: var(--f-mono); font-size: 11.5px; color: var(--muted) } .zc span.ok { color: var(--fg) }
+.zr em { font-style: normal; font-weight: 700; font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 2px solid var(--good); white-space: nowrap } .zr em.nw { border: 2px dashed #e0782a }
+.zf { margin: 10px 0 0; font-size: 12px; color: var(--muted); max-width: none }
+.zg { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr); gap: 14px; align-items: center } .zin { display: grid; gap: 10px } .zarr { font-size: 26px; color: var(--muted); font-weight: 700 }
+.zb { min-width: 0; background: var(--bg-soft); border-radius: 10px; padding: 10px 12px; display: grid; gap: 6px; font-size: 13px; animation: stpIn .5s ease both } .zb img { width: 100%; max-height: 150px; object-fit: contain; border-radius: 6px; background: #fff } .zb > span { color: var(--muted) }
+.zout { animation-delay: .6s } .zout svg { width: 100%; height: auto; background: var(--card); border-radius: 8px } .zb .ptag { justify-self: start; color: #c0611c; border: 1px solid #e0782a; border-radius: 999px; padding: 0 8px; font-size: 12px }
+.zl { list-style: none; margin: 0; padding: 0; font-size: 12.5px } .zl li { display: flex; gap: 8px; padding: 3px 0; border-bottom: 1px solid var(--line) } .zl li b { flex: none; width: 46px; text-align: right; font-family: var(--f-mono) } .zl li span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap } .zl li.nw { animation: stpIn .5s ease 1s both } .zl li.nw span { color: var(--fg); font-weight: 600 }
+@media (max-width: 900px) { .zg { grid-template-columns: minmax(0, 1fr) } .zarr { transform: rotate(90deg); justify-self: center } .zr { grid-template-columns: 48px minmax(0, 1fr) } .zc { grid-column: 1 / -1 } }
 </style>
 </head>
 <body>
@@ -639,7 +651,7 @@ main [id="video"] { scroll-margin-top: 64px }
   <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
     <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
 
-  <div class="stp" data-stp="mem">
+  <div class="stp" data-stp="mem" data-own>
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
     <div class="mp" id="mp">
       <div class="mp-col mp-in"><div class="mp-h">Input stream <span id="mp-t">t = 0 s</span></div>
@@ -658,11 +670,11 @@ main [id="video"] { scroll-margin-top: 64px }
         <div class="mp-c c-traj-bd" data-hl="2"><b class="c-traj">Trajectory &amp; places</b><svg id="mp-map" viewBox="0 0 200 110" aria-hidden="true"></svg><div class="mp-v" id="mp-place"></div></div>
         <div class="mp-c c-tidx-bd" data-hl="3"><b class="c-tidx">Temporal index</b><ol id="mp-tidx" class="mp-tidx"></ol></div>
       </div>
-      <i class="stp-hl"></i>
+      <i class="stp-hl"></i><div class="mp-zoom" id="mp-zoom" aria-live="polite"></div>
     </div>
     <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
     <div class="stp-note" aria-live="polite"></div>
-    <template><p><b>Parallel modules.</b> Every incoming frame goes to the modules in parallel, as the stream above plays. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
+    <template><p><b>Parallel modules.</b> The stream plays up to t = 183 s, and every incoming frame goes to the modules in parallel. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
       <p><b class="c-obj">Object dictionary.</b> Detections, with their crop features and 3D points from depth and pose, are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view.</p>
       <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals.</p>
       <p><b class="c-tidx">Temporal index.</b> The caption of every second, with its caption embedding and frame embedding, so any moment in [0, t] can be searched later.</p></template>
@@ -753,43 +765,64 @@ main [id="video"] { scroll-margin-top: 64px }
 var links=[].slice.call(document.querySelectorAll(".nav a[href^='#']")),secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});function spy(){var y=innerHeight*0.35,cur=-1;secs.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=y)cur=i});links.forEach(function(a,i){a.classList.toggle("on",i===cur)})}addEventListener("scroll",spy,{passive:true});spy()})();</script>
 <script>(function(){var r=document.documentElement,k="ls-theme";try{var v=localStorage.getItem(k);if(v)r.dataset.theme=v}catch(e){}
 document.getElementById("thm").addEventListener("click",function(){var d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})();</script>
-<script>(function(){document.querySelectorAll(".stp").forEach(function(c){var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
+<script>(function(){document.querySelectorAll(".stp").forEach(function(c){if(c.hasAttribute("data-own"))return;var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
 var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});var hl=c.querySelector(".stp-hl");if(hl){if(hl.dataset.r){var r=hl.dataset.r.split(";")[k].split(",");hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=r[2]+"%";hl.style.height=r[3]+"%"}else{var tg=c.querySelector("[data-hl=\""+k+"\"]"),pr=hl.parentNode;if(tg){var a=tg.getBoundingClientRect(),b=pr.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}}}tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="<span class=\"nb\">"+(k+1)+"</span>";note.appendChild(notes[k].cloneNode(true))}
 function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25B6 Play all"}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
 play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=tabs.length-1){stop();return}show(cur+1)},4200)});
 show(0);addEventListener("resize",function(){var hl=c.querySelector(".stp-hl");if(hl&&!hl.dataset.r)show(cur)})})})();</script>
 <script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
-<script>(function(){var R=document.getElementById("mp");if(!R)return;var D=null,k=0,playing=true,tm=null,M="media/ucs_P04_119/";
-var $=function(i){return document.getElementById(i)},img=$("mp-img"),dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),NS="http://www.w3.org/2000/svg",CAP={};
+<script>(function(){var R=document.getElementById("mp");if(!R)return;var C=R.closest(".stp"),D=null,k=0,tm=null,seq=null,M="media/ucs_P04_119/",NS="http://www.w3.org/2000/svg";
+var $=function(i){return document.getElementById(i)},img=$("mp-img"),dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play");
 var COL=["#2f6fdb","#e0782a","#8e44ad","#1d9a5b","#d0342c","#0e8a9a","#b8860b","#6b7194"];
+var tabs=C.querySelectorAll(".stp-tabs button"),note=C.querySelector(".stp-note"),notes=C.querySelector("template").content.querySelectorAll("p"),play=C.querySelector(".stp-play"),hl=R.querySelector(".stp-hl"),Z=$("mp-zoom");
 function pad(t){return ("0000"+t).slice(-5)}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
 function fl(el){el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl");setTimeout(function(){el.classList.remove("fl")},700)}
 function capAt(t){var c=null;for(var i=0;i<D.cap.length&&D.cap[i][0]<=t;i++)c=D.cap[i];return c}
-function draw(i){k=i;seek.value=i;var f=D.f[i],t=f[0],src=M+"frames/"+pad(t)+".jpg";$("mp-t").textContent="t = "+t+" s";img.src=src;
- var mods=R.querySelectorAll(".mp-m");
- // modules first
- dimg.src=src;box.innerHTML="";f[1].forEach(function(b,j){var r=document.createElementNS(NS,"rect"),q=b[2];r.setAttribute("x",q[0]);r.setAttribute("y",q[1]);r.setAttribute("width",q[2]-q[0]);r.setAttribute("height",q[3]-q[1]);r.setAttribute("fill","none");r.setAttribute("stroke",COL[j%COL.length]);r.setAttribute("stroke-width","0.008");box.appendChild(r)});
- $("mp-ndet").textContent=f[1].length+" detections";
- $("mp-depth").src=M+"depth/"+pad(t)+".jpg";$("mp-pc").src=M+"pc/"+pad(t)+".jpg";var d=D.d[t];$("mp-dr").textContent=d?("depth "+d[0]+"–"+d[1]+" m · camera pose"):"camera pose";
- var cr=$("mp-crops");cr.innerHTML="";var im=new Image();im.onload=function(){f[1].filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,7).forEach(function(b){var c=document.createElement("canvas");c.width=88;c.height=88;var q=b[2],w=im.naturalWidth,h=im.naturalHeight;c.getContext("2d").drawImage(im,q[0]*w,q[1]*h,Math.max(2,(q[2]-q[0])*w),Math.max(2,(q[3]-q[1])*h),0,0,88,88);var fg=document.createElement("figure");fg.appendChild(c);var fc=document.createElement("figcaption");fc.textContent=b[0];fg.appendChild(fc);cr.appendChild(fg)})};im.src=src;
+function idxOf(t){for(var i=0;i<D.f.length;i++)if(D.f[i][0]>=t)return i;return D.f.length-1}
+function crop(src,q,n,cb){var c=document.createElement("canvas");c.width=c.height=n*2;var im=new Image();im.onload=function(){var w=im.naturalWidth,h=im.naturalHeight;c.getContext("2d").drawImage(im,q[0]*w,q[1]*h,Math.max(2,(q[2]-q[0])*w),Math.max(2,(q[3]-q[1])*h),0,0,n*2,n*2)};im.src=src;return c}
+function mapSVG(el,t,W,H,big){var tr=D.tr.filter(function(r){return r[0]<=t}),all=tr.length>1?tr:D.tr.slice(0,2),xs=all.map(function(r){return r[1]}),ys=all.map(function(r){return r[2]}),cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,hw=Math.max(.5,(Math.max.apply(0,xs)-Math.min.apply(0,xs))/2+.3),hh=Math.max(.3,(Math.max.apply(0,ys)-Math.min.apply(0,ys))/2+.3),sc=Math.min((W-8)/(2*hw),(H-8)/(2*hh)),P=function(x,y){return (W/2+(x-cx)*sc).toFixed(1)+","+(H/2+(cy-y)*sc).toFixed(1)};
+ var h='<polyline fill="none" stroke="#e0782a" stroke-width="'+(big?2:1.2)+'" points="'+tr.map(function(r){return P(r[1],r[2])}).join(" ")+'"/>',l=tr[tr.length-1];
+ if(l){var p=P(l[1],l[2]).split(","),a=l[3]*Math.PI/180;h+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+(+p[0]+(big?16:9)*Math.cos(a)).toFixed(1)+'" y2="'+(+p[1]-(big?16:9)*Math.sin(a)).toFixed(1)+'" stroke="#d0342c" stroke-width="'+(big?3:2)+'"/><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(big?6:3.5)+'" fill="#d0342c" stroke="#fff" stroke-width="1.5"/>'}
+ el.setAttribute("viewBox","0 0 "+W+" "+H);el.innerHTML=h;return tr}
+function draw(i,quiet){k=i;seek.value=i;var f=D.f[i],t=f[0],src=M+"frames/"+pad(t)+".jpg";$("mp-t").textContent="t = "+t+" s";img.src=src;dimg.src=src;
+ box.innerHTML="";f[1].forEach(function(b,j){var r=document.createElementNS(NS,"rect"),q=b[2];r.setAttribute("x",q[0]);r.setAttribute("y",q[1]);r.setAttribute("width",q[2]-q[0]);r.setAttribute("height",q[3]-q[1]);r.setAttribute("fill","none");r.setAttribute("stroke",COL[j%COL.length]);r.setAttribute("stroke-width","0.008");box.appendChild(r)});
+ $("mp-ndet").textContent=f[1].length+" detections";$("mp-depth").src=M+"depth/"+pad(t)+".jpg";$("mp-pc").src=M+"pc/"+pad(t)+".jpg";var d=D.d[t];$("mp-dr").textContent=d?("depth "+d[0]+"–"+d[1]+" m · camera pose"):"camera pose";
+ var cr=$("mp-crops");cr.innerHTML="";f[1].filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,7).forEach(function(b){var fg=document.createElement("figure");fg.appendChild(crop(src,b[2],44));var fc=document.createElement("figcaption");fc.textContent=b[0];fg.appendChild(fc);cr.appendChild(fg)});
  var c=capAt(t);$("mp-cap").textContent=c?"“"+c[1]+"”":"";
- mods.forEach(function(m,j){setTimeout(function(){fl(m)},j*60)});
- // then the memory
- setTimeout(function(){if(!c)return;$("mp-ent").textContent=c[2];$("mp-obs").textContent=c[3].toLocaleString("en-US");
-  var labs={};f[1].forEach(function(b){labs[b[0]]=1});$("mp-lab").textContent="this second: "+Object.keys(labs).slice(0,5).join(", ");
-  var tr=D.tr.filter(function(r){return r[0]<=t}),all=tr.length>1?tr:D.tr.slice(0,2),xs=all.map(function(r){return r[1]}),ys=all.map(function(r){return r[2]}),cx=(Math.min.apply(0,xs)+Math.max.apply(0,xs))/2,cy=(Math.min.apply(0,ys)+Math.max.apply(0,ys))/2,hw=Math.max(.5,(Math.max.apply(0,xs)-Math.min.apply(0,xs))/2+.3),hh=Math.max(.3,(Math.max.apply(0,ys)-Math.min.apply(0,ys))/2+.3),x0=cx-hw,x1=cx+hw,y0=cy-hh,y1=cy+hh,sc=Math.min(196/(x1-x0),106/(y1-y0)),ox=(200-sc*(x1-x0))/2,oy=(110-sc*(y1-y0))/2;
-  var P=function(x,y){return (ox+(x-x0)*sc).toFixed(1)+","+(oy+(y1-y)*sc).toFixed(1)},mp=$("mp-map");mp.innerHTML='<polyline fill="none" stroke="#e0782a" stroke-width="1.2" points="'+tr.map(function(r){return P(r[1],r[2])}).join(" ")+'"/>';
-  var l=tr[tr.length-1];if(l){var p=P(l[1],l[2]).split(",");mp.innerHTML+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.5" fill="#d0342c" stroke="#fff" stroke-width="1"/>'}
-  $("mp-place").textContent=tr.length+" poses, one per second · place: "+(c[4]||"kitchen")+", visited 0–"+t+" s";
-  var ol=$("mp-tidx"),li=document.createElement("li");li.innerHTML="<b>"+t+" s</b><span></span>";li.lastChild.textContent=c[1];ol.insertBefore(li,ol.firstChild);while(ol.children.length>4)ol.removeChild(ol.lastChild);
-  R.querySelectorAll(".mp-c").forEach(function(m,j){setTimeout(function(){fl(m)},j*90)})},380)}
-function rebuild(i){$("mp-tidx").innerHTML="";var s0=Math.max(0,i-3);for(var j=s0;j<=i;j++)draw(j)}
-function tick(){draw(k+1>=D.f.length?0:k+1)}
-function play(on){playing=on;pb.textContent=on?"❚❚":"▶";clearInterval(tm);if(on)tm=setInterval(tick,1100)}
-pb.addEventListener("click",function(){play(!playing)});seek.addEventListener("input",function(){play(false);rebuild(+seek.value)});
-var started=false;function start(){if(started)return;started=true;fetch("assets/method/mem_p04.json").then(function(r){return r.json()}).then(function(d){D=d;seek.max=D.f.length-1;rebuild(0);play(true)})}
-if("IntersectionObserver"in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:"200px"}).observe(R)}else start();
-R.addEventListener("mp-play",function(){start();play(true)})})();</script>
+ if(!quiet)R.querySelectorAll(".mp-m").forEach(function(m,j){setTimeout(function(){fl(m)},j*50)});
+ if(!c)return;$("mp-ent").textContent=c[2];$("mp-obs").textContent=c[3].toLocaleString("en-US");var labs={};f[1].forEach(function(b){labs[b[0]]=1});$("mp-lab").textContent="this second: "+Object.keys(labs).slice(0,5).join(", ");
+ var tr=mapSVG($("mp-map"),t,200,110);$("mp-place").textContent=tr.length+" poses, one per second · place: "+(c[4]||"kitchen")+", visited 0–"+t+" s";
+ var ol=$("mp-tidx");ol.innerHTML="";for(var q=i;q>=0&&q>i-4;q--){var cc=capAt(D.f[q][0]);if(!cc)continue;var li=document.createElement("li");li.innerHTML="<b>"+D.f[q][0]+" s</b><span></span>";li.lastChild.textContent=cc[1];ol.appendChild(li)}}
+function hlTo(n){var tg=R.querySelector('[data-hl="'+n+'"]');if(!tg)return;var a=tg.getBoundingClientRect(),b=R.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}
+function setTab(n){tabs.forEach(function(b,i){b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});note.innerHTML='<span class="nb">'+(n+1)+"</span>";note.appendChild(notes[n].cloneNode(true));hlTo(n)}
+function clear(){clearInterval(tm);tm=null;(seq||[]).forEach(clearTimeout);seq=[];Z.className="mp-zoom";Z.style.transform="";pb.textContent="▶"}
+function later(fn,ms){seq.push(setTimeout(fn,ms))}
+// overlay: open big, then shrink into the target card
+function zoom(n,html,after){Z.innerHTML=html;Z.style.transform="";Z.className="mp-zoom in";
+ later(function(){var tg=R.querySelector('[data-hl="'+n+'"]'),a=tg.getBoundingClientRect(),b=Z.getBoundingClientRect();Z.style.transformOrigin="0 0";Z.style.transform="translate("+(a.left-b.left)+"px,"+(a.top-b.top)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";Z.className="mp-zoom in out"},4300);
+ later(function(){Z.className="mp-zoom";Z.style.transform="";after&&after();fl(R.querySelector('[data-hl="'+n+'"]'))},5200)}
+function bigDict(){var m=D.m,t=D.ts,src=M+"frames/"+pad(t)+".jpg",h='<div class="zh"><b class="c-obj">Object dictionary</b> at t = '+t+' s · matching this second\'s detections to entries <span>'+m.n_before+' entries before this second · '+m.rows.length+' detections</span></div><div class="zt">';
+ m.rows.forEach(function(r,i){var cs=r[4].map(function(c){return '<span class="'+(c[5]?"ok":"")+'">#'+c[0]+" "+esc(c[1])+" · D "+(c[2]==null?"–":c[2].toFixed(2))+" m · X "+(c[3]==null?"–":c[3].toFixed(2))+" · "+(c[4]==null?"–":Math.round(c[4]*100)+"%")+" → "+(c[5]?"pass":"fail")+"</span>"}).join("");
+  var res=r[6]==="new"?'<em class="nw">new entry #'+r[5]+"</em>":'<em>→ #'+r[5]+" "+esc(r[7])+"</em>";h+='<div class="zr" style="animation-delay:'+(i*0.18).toFixed(2)+'s"><i data-c="'+i+'"></i><span><b>'+esc(r[0])+"</b> "+r[1]+'</span><span class="zc">'+cs+"</span>"+res+"</div>"});
+ h+='</div><p class="zf">Pass: horizontal 3D distance D ≤ 1.0 m and CLIP cosine X to the entry prototype ≥ 0.85 with a matching class (or the other gates of the paper). Hungarian assignment picks one entry per detection, any other detection starts a new entry.</p>';
+ zoom(1,h,function(){var nn=m.rows.filter(function(r){return r[6]==="new"}).map(function(r){return r[0]});$("mp-lab").textContent="new at "+t+" s: "+nn.join(", ")});
+ Z.querySelectorAll("i[data-c]").forEach(function(el){el.appendChild(crop(src,m.rows[+el.dataset.c][2],22))})}
+function bigTraj(){var t=D.ts,c=capAt(t),l=D.tr.filter(function(r){return r[0]<=t}).slice(-1)[0];
+ var h='<div class="zh"><b class="c-traj">Trajectory &amp; places</b> at t = '+t+' s · built from depth &amp; pose and the caption</div><div class="zg"><div class="zin"><div class="zb"><b>DA3 pose</b><img src="'+M+"pc/"+pad(t)+'.jpg" alt=""><span>camera at ('+l[1]+", "+l[2]+") m, heading "+l[3]+'°</span></div><div class="zb"><b>Caption</b><span>“'+esc(c[1])+'”</span><span class="ptag">place: '+esc(c[4]||"kitchen")+'</span></div></div><div class="zarr">→</div><div class="zb zout"><b>one pose per second, and the places</b><svg id="zmap" aria-hidden="true"></svg><span>'+(t+1)+" poses · P1 "+esc(c[4]||"kitchen")+", visited 0–"+t+" s</span></div></div>";
+ zoom(2,h);mapSVG($("zmap"),t,360,200,true)}
+function bigTidx(){var t=D.ts,c=capAt(t),i0=idxOf(t),rows="";for(var q=i0;q>=0&&q>i0-6;q--){var cc=capAt(D.f[q][0]);rows+='<li'+(q===i0?' class="nw"':"")+"><b>"+D.f[q][0]+" s</b><span>"+esc(cc?cc[1]:"")+"</span></li>"}
+ var h='<div class="zh"><b class="c-tidx">Temporal index</b> at t = '+t+' s · one entry per second</div><div class="zg"><div class="zin"><div class="zb"><b>Frame</b><img src="'+M+"frames/"+pad(t)+'.jpg" alt=""><span>frame embedding · 1,024-d</span></div><div class="zb"><b>Caption</b><span>“'+esc(c[1])+'”</span><span>caption embedding · 1,024-d</span></div></div><div class="zarr">→</div><div class="zb zout"><b>caption, caption embedding and frame embedding of every second</b><ol class="zl">'+rows+"</ol></div></div>";
+ zoom(3,h)}
+function step(n,auto){clear();setTab(n);if(n===0){var i=0;pb.textContent="❚❚";tm=setInterval(function(){draw(i,false);i++;if(i>idxOf(D.ts)){clearInterval(tm);tm=null;pb.textContent="▶";if(auto)later(function(){step(1,true)},900)}},150);return}
+ draw(idxOf(D.ts),true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},5900);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},5900)}
+function free(on){clear();if(on){pb.textContent="❚❚";tm=setInterval(function(){draw(k+1>=D.f.length?0:k+1)},1100)}}
+pb.addEventListener("click",function(){free(!tm)});seek.addEventListener("input",function(){free(false);draw(+seek.value)});
+tabs.forEach(function(b,i){b.addEventListener("click",function(){if(D)step(i,false)})});
+play.addEventListener("click",function(){if(!D)return;if(seq.length||tm){clear();play.textContent="▶ Play all";return}play.textContent="❚❚ Pause";step(0,true)});
+addEventListener("resize",function(){hlTo([].indexOf.call(tabs,C.querySelector(".stp-tabs button.on")))});
+var started=false;function start(){if(started)return;started=true;fetch("assets/method/mem_p04.json").then(function(r){return r.json()}).then(function(d){D=d;seek.max=D.f.length-1;setTab(0);step(0,false)})}
+if("IntersectionObserver"in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)start()},{rootMargin:"100px"}).observe(R)}else start()})();</script>
 </body>
 </html>
