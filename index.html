@@ -690,6 +690,9 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf .mf-stage .mp-zoom.mf-live { inset: 3px 3px auto 3px; height: 530px }
 .mf #mp-zoom .zt { grid-template-columns: minmax(0, 1fr) !important }
 .mf #mp-zoom .zt { width: auto } .mf #mp-zoom .zr { grid-template-columns: 26px 170px minmax(0, 1fr) auto !important }
+/* 12-10 query-aware reasoning card uses its own figure colour (Figure 2 PLC = navy #3B4475) */
+.stp[data-stp=rsn] { --rsn: #3b4475 } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stp[data-stp=rsn] { --rsn: #8e9ad8 } } :root[data-theme="dark"] .stp[data-stp=rsn] { --rsn: #8e9ad8 }
+.stp[data-stp=rsn] .stp-hl { border-color: var(--rsn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rsn) 18%, transparent) } .stp[data-stp=rsn] .mp-zoom { border-color: var(--rsn) }
 </style>
 </head>
 <body>
