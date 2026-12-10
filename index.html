@@ -848,7 +848,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102224" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102228" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -860,10 +860,10 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <div class="mq-c r"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><h3>Beyond uniform sampling</h3><p class="mq-s">Selective evidence retrieval</p><p>Processing the entire history for every question becomes impractical as the stream grows. Uniform sampling may miss brief relevant moments, and more frames give limited gains while the input grows.</p></div>
     <div class="mq-c t"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Toward real-time interaction</h3><p class="mq-s">Bounded input, low latency</p><p>Interactive use also demands low response latency. Memory construction has to keep pace with the stream, and the answering input is bounded regardless of video length.</p></div>
   </div>
-  <figure class="pfig mfig"><div class="fig"><img src="assets/paper/teaser_plot_1116p.png" alt="Accuracy against answering-input tokens per query: more uniform frames barely help, LiveSpace is higher within the 12k budget" loading="lazy"></div>
-      <figcaption><b>Accuracy vs. input tokens per query.</b> With the same frozen Qwen3.5-9B, more uniform frames barely help and soon exceed the 12k-token budget, while LiveSpace answers from a causally built memory within the budget.</figcaption></figure>
   <div class="mq-arr" aria-hidden="true">↓</div>
   <div class="mq-ls"><b>LiveSpace</b><span>combines online spatial memory construction with query-aware reasoning under a 12k-token answering-input budget.</span></div>
+  <figure class="pfig mfig"><div class="fig"><img src="assets/paper/teaser_plot_1116p.png" alt="Accuracy against answering-input tokens per query: more uniform frames barely help, LiveSpace is higher within the 12k budget" loading="lazy"></div>
+      <figcaption><b>Accuracy vs. input tokens per query.</b> With the same frozen Qwen3.5-9B, more uniform frames barely help and soon exceed the 12k-token budget, while LiveSpace answers from a causally built memory within the budget.</figcaption></figure>
 </div></section>
 
 <section id="method" class="pp soft"><div class="wrap">
