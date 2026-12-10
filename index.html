@@ -688,6 +688,8 @@ main [id="video"] { scroll-margin-top: 64px }
 .pl > .pl-r { opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease } .pl > .pl-r.sh { opacity: 1; transform: none } .pl-c.on { transition: background .5s ease, color .5s ease, border-color .5s ease }
 /* 12-10 taller page figure: module popup covers the top tier only */
 .mf .mf-stage .mp-zoom.mf-live { inset: 3px 3px auto 3px; height: 530px }
+.mf #mp-zoom .zt { grid-template-columns: minmax(0, 1fr) !important }
+.mf #mp-zoom .zt { width: auto } .mf #mp-zoom .zr { grid-template-columns: 26px 170px minmax(0, 1fr) auto !important }
 </style>
 </head>
 <body>
@@ -707,7 +709,6 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="buttons">
     <a class="btn" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M6.3 5v6l4.9-3z"/></svg>Video</a>
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
-    <span class="btn" aria-disabled="true">arXiv <small>soon</small></span>
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
     <a class="btn" href="demo.html">Interactive demo</a>
   </div>
@@ -921,8 +922,9 @@ function clear(){R.classList.remove("dim");clearInterval(tm);tm=null;seq.forEach
 function later(fn,ms){seq.push(setTimeout(fn,ms))}
 var HOLD=6500,GAP=2500,LEAD=1100;
 var SC=1,ST=$("mf-stage");function fit(){SC=$("mf-img").clientWidth/1040||1;ST.style.transform="scale("+SC+")"}
-function show(el,n){fit();el.style.transform="";ctr(el,R);if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
-function shrink(el,n,after){R.classList.remove("dim");var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out";
+function zfit(el){if(el.classList.contains("mf-live")){el.dataset.zm=1;return}el.style.transformOrigin="0 0";el.style.transform="";var st=el.parentNode,w=el.offsetWidth,h=el.offsetHeight,z=Math.min((st.offsetWidth-8)/w,(st.offsetHeight-8)/h,1.6);el.dataset.zm=z;el.style.left=(st.offsetWidth-w*z)/2+"px";el.style.top=(st.offsetHeight-h*z)/2+"px";el.style.transform="scale("+z+")"}
+function show(el,n){fit();el.style.transform="";ctr(el,R);zfit(el);if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
+function shrink(el,n,after){R.classList.remove("dim");var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width*(+el.dataset.zm||1))+","+(a.height/b.height*(+el.dataset.zm||1))+")";el.className+=" out";
  later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg);if(!AUTO||n===3)later(rest,1800)},1300)}
 function pop(el,n,hold,after){show(el,n);later(function(){shrink(el,n,after)},hold)}
 function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
