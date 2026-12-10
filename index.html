@@ -802,6 +802,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 .tldr .tl-chip { display: inline-block; margin-top: 2px; padding: 3px 12px; border-radius: 999px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .02em; white-space: nowrap }
 .tldr .hook-s { margin: 0 !important; max-width: none !important; color: var(--fg); font-size: 16px; line-height: 1.6 }
 @media (max-width: 560px) { .tldr { grid-template-columns: minmax(0, 1fr); gap: 8px } .tldr .tl-chip { justify-self: start } }
+.nw { white-space: nowrap }
 </style>
 </head>
 <body>
@@ -836,18 +837,16 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <button type="button" role="tab" data-src="assets/live3d_house_v3.mp4" data-poster="assets/live3d_house_v3_poster.jpg"><span>4</span>Video 4 · OVO-S-Bench</button>
   </div>
     <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live3d_kitchen_v3.mp4" poster="assets/live3d_kitchen_v3_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory as a 3D point map on the right, and plan, retrieve and answer at each question"></video></div>
-    <figcaption><p>Recorded live runs of LiveSpace. Each video is streamed at its original playback rate, with online memory construction on one GPU and question answering by Qwen3.5-9B on another, running concurrently without pausing the stream. Every answer uses only what was observed up to its question. Each video shows correctly answered questions selected from this run (46 of 122). In the videos, playback is accelerated between questions and shown in real time while a question is answered, and the timer shows the measured latency from question to answer.</p><p>The memory panel shows the accumulated 3D point map, the camera trajectory and the current view. Recently detected objects are labeled, and objects referenced in the question are highlighted in red. Below it, each new object entry adds its crop to the object dictionary and every second adds a caption to the temporal index.</p></figcaption>
   </figure>
   <div class="stats s3">
     <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">Each module processes one second of video in under one second.</div></div>
-    <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25&nbsp;/&nbsp;0.98&nbsp;s mean response latency on UCS&nbsp;/&nbsp;OVO-S.</div></div>
-    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 percentage points over 32 uniform frames.</div></div>
+    <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25&nbsp;/&nbsp;0.98&nbsp;s mean response latency on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
+    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 percentage points over 32 uniform frames on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
   </div>
-  <p class="stat-cap">Evaluated with the same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Benchmark latency measures the complete response time on one H200 GPU with memory available at query arrival. In recorded live runs with memory construction running concurrently, the mean complete-response latency is 1.73 s over 190 questions that arrived while no other question was being processed.</p>
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102218" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102221" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
