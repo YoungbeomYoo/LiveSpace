@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LiveSpace · Interactive demo</title>
+<title>LiveSpace · Memory visualizer</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <meta name="description" content="LiveSpace: online spatial memory and real-time reasoning for streaming spatial intelligence.">
 <style>
@@ -484,21 +484,29 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 .vsum > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
 .mteaser { margin: 36px auto 8px }
 main [id="video"] { scroll-margin-top: 64px }
+/* 12-12 tone of the project page: headings centered, prose left across the full width, no lone last word */
+p, li, figcaption, .sub, .tcap { text-wrap: pretty }
+h1, h2, h3, h4 { text-wrap: balance }
+.sub, .sub.ctr, section > .wrap > h2 + .sub, .wrap > .sub { text-align: left !important; max-width: none !important }
+.kicker, h2, .h3x, .h4x { text-align: center }
+.streams { justify-content: center }
+main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
+.note-end { color: var(--muted); font-size: 14px; margin: 0; padding-block: 8px 24px }
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="brand" href="index.html">LiveSpace</a>
-  <nav class="nav" aria-label="Sections"><a href="index.html">Project page</a><a href="index.html#video">Video</a><a href="index.html#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="index.html">Project page</a><a href="index.html#video">Video</a><a href="index.html#method">Method</a><a href="index.html#results">Results</a><a href="#demo">Visualizer</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a></nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
 
 <main id="top">
 <p class="wrap" style="padding-top:28px;margin-bottom:0"><a href="index.html">← Back to the project page</a></p>
 <div class="wrap" id="demo" style="padding-top:72px">
-  <p class="kicker">Interactive demo</p>
-  <h2 class="ctr">Follow the method on five real streams</h2>
-  <p class="sub ctr">Part 1 shows what the parallel modules produce every second and how their outputs are combined into the <span class="c-obj">object dictionary</span>, the <span class="c-traj">trajectory and places</span> and the <span class="c-tidx">temporal index</span>. Part 2 shows, for every question, how each source in the plan's <code>use</code> reads one of these components and what reaches the answering MLLM.</p>
+  <p class="kicker">Memory visualizer · supplementary</p>
+  <h2 class="ctr">Memory construction in detail, on five real streams</h2>
+  <p class="sub ctr">This visualizer was prepared for the supplementary material. It replays the recorded logs second by second. Part 1 shows what the parallel modules produce every second and how their outputs are combined into the <span class="c-obj">object dictionary</span>, the <span class="c-traj">trajectory and places</span> and the <span class="c-tidx">temporal index</span>. Part 2 shows, for every question, how each source in the plan's <code>use</code> reads one of these components and what reaches the answering MLLM.</p>
 </div>
 <section id="streams" style="padding-block:24px 30px"><div class="wrap">
   <div class="streams" role="tablist" aria-label="Streams" id="stabs"></div>
@@ -565,7 +573,7 @@ main [id="video"] { scroll-margin-top: 64px }
 
     <h3 class="h4x"><span class="c-tidx">1.4 Temporal index</span> around this second</h3>
     <div class="tlist" id="m-tidx"></div>
-    <p class="sub" style="font-size:13.5px;margin:8px 0 0">Each second stores its caption and two 1,024-d embeddings (frame and caption). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (Part 2).</p>
+    <p class="sub" style="font-size:13.5px;margin:8px 0 0">Each second stores its caption and two embeddings (frame and caption). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (Part 2).</p>
   </div>
 
   <h3 class="h3x" id="dict"><span class="c-obj">1.5 The object dictionary</span> at the last question time</h3>
@@ -612,11 +620,10 @@ main [id="video"] { scroll-margin-top: 64px }
 </div></section>
 
 <section id="notes" style="border-bottom:0"><div class="wrap">
-  <ul class="toc">
-    <li>Nothing was re-run for display. For every question, the answering input was re-assembled from the logs of the final configuration without the MLLM, and its frame list equals the one recorded with the scored answer (139 of 139 questions). Answers are the scored answers.</li>
-  </ul>
+  <p class="note-end">Nothing was re-run for display. For every question, the answering input was re-assembled from the logs of the final configuration without the MLLM, and its frame list equals the one recorded with the scored answer (139 of 139 questions). Answers are the scored answers.</p>
 </div></section>
 </main>
+<script>(function(){function tie(root){root.querySelectorAll("main p, main figcaption, main li").forEach(function(el){if(el.dataset.tied)return;var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode())if(/\S/.test(n.nodeValue))last=n;if(!last)return;var v=last.nodeValue,m=v.match(/^([\s\S]*\S)\s+(\S+\s*)$/);if(m&&m[2].length<16){last.nodeValue=m[1]+"\u00a0"+m[2];el.dataset.tied=1}})}tie(document);var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(function(){tie(document)},120)}).observe(document.querySelector("main"),{childList:true,subtree:true})})();</script>
 <footer>LiveSpace · <a href="index.html">Project page</a> · <a href="https://github.com/YoungbeomYoo/LiveSpace">github.com/YoungbeomYoo/LiveSpace</a></footer>
 <div id="scripts"></div>
 <script>
@@ -711,7 +718,7 @@ main [id="video"] { scroll-margin-top: 64px }
     document.getElementById("m-crops").innerHTML = f.boxes.slice(0, 18).map(function (b) { return "<figure>" + cropDiv(t, b[3], 54) + "<figcaption>" + esc(b[1]) + "</figcaption></figure>"; }).join("") || "<span class='mfoot'>no detection</span>";
     var cap = (ps.cap || "").trim();
     document.getElementById("m-cap").innerHTML = esc(cap) + (ps.room ? " <span class='ptag'>place: " + esc(ps.room) + "</span>" : "");
-    document.getElementById("m-emb").textContent = "frame embedding and caption embedding of second " + t + " (1,024-d each) are added to the temporal index.";
+    document.getElementById("m-emb").textContent = "frame embedding and caption embedding of second " + t + " are added to the temporal index.";
     // matching table
     var mh = "";
     if (mt) {

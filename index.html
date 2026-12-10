@@ -782,7 +782,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#live">Live demo</a><a href="#video">Video</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#live">Live demo</a><a href="#video">Video</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Visualizer</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -796,7 +796,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <a class="btn" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M6.3 5v6l4.9-3z"/></svg>Video</a>
     <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
-    <a class="btn" href="demo.html">Interactive demo</a>
+    <a class="btn" href="demo.html">Memory visualizer</a>
   </div>
   <p class="hook"><span class="hk-m">Remember as you go.</span> <span class="hk-r">Reason when asked.</span></p>
   <p class="hook-s">For wearable assistants and embodied AI, spatial intelligence must operate as the world unfolds. LiveSpace continuously builds a spatial memory from an incoming video stream and retrieves only the evidence each question needs, answering in about one second on average.</p>
@@ -817,7 +817,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102031" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102035" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -991,10 +991,10 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 </div></section>
 
 <section id="demo" class="pp soft" style="border-bottom:0"><div class="wrap">
-  <p class="kicker">Interactive demo</p>
-  <h2 class="ctr">Explore LiveSpace in action</h2>
-  <p class="sub ctr">Follow how LiveSpace builds spatial memory over time, identifies the evidence each question needs, and reasons over past observations and persistent spatial knowledge. Explore five video streams and inspect the complete reasoning behind each answer.</p>
-  <p class="ctr" style="margin-top:22px"><a class="btn" href="demo.html">Open the interactive demo →</a></p>
+  <p class="kicker">Memory visualizer</p>
+  <h2 class="ctr">See how the memory is built, second by second</h2>
+  <p class="sub ctr">A visualizer prepared for the supplementary material, on five streams of the two benchmarks. Step through any second to see what each parallel module produced, how detections are linked into object dictionary entries, and how the trajectory, places and temporal index grow. For every question it also shows which memory components the plan read and what reached the answering MLLM.</p>
+  <p class="ctr" style="margin-top:22px"><a class="btn" href="demo.html">Open the memory visualizer →</a></p>
 </div></section>
 </main>
 <script>(function(){var bs=document.querySelectorAll(".rtabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);document.getElementById(x.dataset.p).hidden=!on})})});
