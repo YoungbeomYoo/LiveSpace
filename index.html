@@ -698,7 +698,10 @@ main [id="video"] { scroll-margin-top: 64px }
 /* 12-12 user: no single word left alone on the last line */
 p, figcaption, .sub, .tcap, li, .items span, .req p, .stat .d { text-wrap: pretty }
 h1, h2, h3, .hook { text-wrap: balance }
-.hook-s, .sub.ctr, section > .wrap > h2 + .sub, .stat-cap, .teaser figcaption, .vsum > figcaption, .cc-note { text-wrap: balance }
+.stat-cap, .teaser figcaption, .vsum > figcaption, .cc-note { text-wrap: balance }
+/* 12-12 user: running text, not centred — the section intros read as prose across the content width */
+.hook-s, .sub.ctr, section > .wrap > h2 + .sub { text-align: left !important; text-wrap: pretty; max-width: 1000px !important; margin-left: auto; margin-right: auto }
+.sub.ctr, section > .wrap > h2 + .sub { max-width: none !important }
 /* 12-12 restructure: hook, two requirements, concept diagram, result tabs */
 :root { --mem: #149a8c; --mem-soft: #e3f4f1; --rsnc: #3b4475; --rsn-soft: #e8eaf4 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f } }
@@ -716,7 +719,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 .req { padding: 4px 0 0 18px; border-left: 4px solid var(--mem) } .req.r { border-left-color: var(--rsnc) }
 .req .rl { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mem) } .req.r .rl { color: var(--rsnc) }
 .req h3 { margin: 6px 0 8px; font-size: 19px } .req p { margin: 0; color: var(--muted); line-height: 1.6 }
-.concept { display: grid; gap: 12px; max-width: 960px; margin: 8px auto 0 }
+.concept { display: grid; gap: 12px; margin: 8px 0 0 }
 .cc-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--mem-soft) }
 .cc-row.r { background: var(--rsn-soft) }
 @media (max-width: 720px) { .cc-row { grid-template-columns: minmax(0, 1fr) } }
@@ -803,7 +806,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102018" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102019" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
