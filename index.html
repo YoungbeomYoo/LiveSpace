@@ -484,6 +484,23 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 .vsum > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
 .mteaser { margin: 36px auto 8px }
 main [id="video"] { scroll-margin-top: 64px }
+.stp { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px 20px; box-shadow: var(--shadow); margin-top: 24px }
+.stp-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px }
+.stp-h h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 19px; font-weight: 700 }
+.pn2 { background: var(--navy) }
+.stp-play { cursor: pointer; font: inherit; font-weight: 600; font-size: 14px; padding: 7px 14px }
+.stp-fig { position: relative; padding: 0; aspect-ratio: 14 / 6.5 }
+.stp-fig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .55s ease }
+.stp-fig img.on { opacity: 1 }
+.stp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px }
+.stp-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer }
+.stp-tabs button span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--bg-soft); font-size: 12px }
+.stp-tabs button.on { background: var(--fg); color: var(--bg); border-color: var(--fg) }
+.stp-tabs button.on span { background: color-mix(in srgb, var(--bg) 22%, transparent); color: var(--bg) }
+.stp-note { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--bg-soft); border: 1px solid var(--line); min-height: 5.2em }
+.stp-note p { margin: 0; font-size: 15px; max-width: none }
+.stp .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 10px; overflow: hidden }
+.stp .bar i { display: block; height: 100%; width: 0; background: var(--teal) }
 </style>
 </head>
 <body>
@@ -556,31 +573,28 @@ main [id="video"] { scroll-margin-top: 64px }
 <section id="method" class="pp soft"><div class="wrap">
   <p class="kicker">Method</p>
   <h2>Build the memory online, read only what the question needs</h2>
-  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
-    <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
-  <figure class="teaser mteaser">
-    <div class="tcard"><video src="assets/teaser.mp4" autoplay muted loop playsinline controls aria-label="The memory grows every second on an egocentric stream, then a question is answered from it"></video></div>
-    <figcaption>The memory grows every second from the frames seen so far (left: frame and linked detections, right: top-down memory). When a question arrives at t<sub>q</sub>, the plan picks which memory components to read, and only those reach the answering MLLM. OVO-S-Bench stream ego4d_0e7620e8, 6× speed.</figcaption>
-  </figure>
-  <div class="mcols">
-    <div class="mcol">
-      <h3><span class="pn">1</span>Online spatial memory construction</h3>
-      <p>Parallel modules process every incoming frame. DA3 estimates depth and camera poses, YOLOE-26 detects objects, CLIP encodes their crops, Qwen3.5-2B writes a caption every second and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
-      <ul class="mlist">
-        <li><b class="c-obj">Object dictionary</b> persistent instances with label distributions, timestamped 3D positions, stays and moves, kept even when out of view</li>
-        <li><b class="c-traj">Trajectory &amp; places</b> per-second camera poses and the places visited, named from the captions</li>
-        <li><b class="c-tidx">Temporal index</b> per-second captions with caption and frame embeddings</li>
-      </ul>
-    </div>
-    <div class="mcol">
-      <h3><span class="pn">2</span>Query-aware reasoning</h3>
-      <p>Different questions need different evidence. At t<sub>q</sub>, a frozen Qwen3.5-9B follows a plan–retrieve–answer procedure.</p>
-      <ol class="slist">
-        <li><b>Plan</b> From the question alone, the MLLM writes <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>, which picks up to four of 3 temporal sources and 7 spatial readouts.</li>
-        <li><b>Retrieve</b> Embedding scores over [0, t<sub>q</sub>] propose candidate windows and the MLLM keeps up to three. Spatial readouts turn the memory into text or a bird's-eye map, with directions and distances relative to the camera at t<sub>q</sub>.</li>
-        <li><b>Answer</b> Frames, captions and readouts form one context within the answering-input budget B = 12k tokens, and the MLLM answers without further retrieval.</li>
-      </ol>
-    </div>
+  <p class="sub">Two parts run on the same stream. The memory is built every second, before any question. Reasoning runs only when a question arrives at t<sub>q</sub>, on the memory up to t<sub>q</sub>. Press play or pick a step.</p>
+
+  <div class="stp" data-stp="mem">
+    <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3><button type="button" class="btn stp-play" aria-label="Play all steps of online spatial memory construction">▶ Play all</button></div>
+    <div class="stp-fig fig" style="aspect-ratio:1100/1025;max-width:640px;margin-inline:auto"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"></div>
+    <div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div>
+    <div class="stp-note" aria-live="polite"></div>
+    <template><p><b>Parallel modules.</b> Every incoming frame goes to five modules in parallel. DA3 estimates depth and camera poses, YOLOE-26 detects objects, CLIP encodes their crops, Qwen3.5-2B writes a caption every second and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
+      <p><b class="c-obj">Object dictionary.</b> Detections are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view.</p>
+      <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals.</p>
+      <p><b class="c-tidx">Temporal index.</b> A caption for every second, with its caption embedding and frame embedding, so any moment in [0, t] can be searched later.</p></template>
+  </div>
+
+  <div class="stp" data-stp="rsn">
+    <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3><button type="button" class="btn stp-play" aria-label="Play all steps of query-aware reasoning">▶ Play all</button></div>
+    <div class="stp-fig fig"><img src="assets/method/rsn.jpg" alt="" class="on"><img src="assets/method/rsn_plan.jpg" alt="" loading="lazy"><img src="assets/method/rsn_ret.jpg" alt="" loading="lazy"><img src="assets/method/rsn_ans.jpg" alt="" loading="lazy"></div>
+    <div class="stp-tabs" role="tablist" aria-label="Reasoning steps"><button type="button" role="tab" class="on"><span>1</span>Question</button><button type="button" role="tab"><span>2</span>Plan</button><button type="button" role="tab"><span>3</span>Retrieve</button><button type="button" role="tab"><span>4</span>Answer</button></div>
+    <div class="stp-note" aria-live="polite"></div>
+    <template><p><b>Question.</b> At t<sub>q</sub> = 778 s of a kitchen stream the question arrives: "How many bottles of milk did I take out from the fridge?" A frozen Qwen3.5-9B answers it in three steps, on the memory up to t<sub>q</sub>.</p>
+      <p><b>Plan.</b> From the question alone, the MLLM writes <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>. <code>use</code> picks up to four of 3 temporal sources and 7 spatial readouts, here <code>search</code>, <code>objects</code> and <code>places</code>.</p>
+      <p><b>Retrieve.</b> Embedding scores over [0, t<sub>q</sub>] propose candidate windows and the MLLM keeps up to three, here 212–222, 411–420 and 474–484 s. Spatial readouts turn the memory into text or a bird's-eye map, with directions and distances relative to the camera at t<sub>q</sub>.</p>
+      <p><b>Answer.</b> Frames, captions and readouts form one context within the answering-input budget B = 12k tokens, and the MLLM answers once, without further retrieval: D, two bottles, correct.</p></template>
   </div>
 </div></section>
 
@@ -614,9 +628,14 @@ main [id="video"] { scroll-margin-top: 64px }
 <section id="live" class="pp soft"><div class="wrap">
   <p class="kicker">Live demo</p>
   <h2 class="ctr">Answered while the stream plays</h2>
-  <p class="sub ctr">A recorded live run on one kitchen stream of UCS-Bench, with the memory modules on one GPU and Qwen3.5-9B on another. The stream is shown at ×20. At each question, the answer appears in real time. The three questions shown are ones the 32-uniform-frame baseline gets wrong.</p>
-  <figure class="teaser vsum" style="margin-top:28px">
-    <div class="vbox"><video src="assets/live_run.mp4" poster="assets/live_run_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream at 20x on the left, the online spatial memory on the right, and plan, retrieve and answer at each question"></video></div>
+  <p class="sub ctr">Recorded live runs, with the memory modules on one GPU and Qwen3.5-9B on another. The stream is sped up until a question arrives. From then on it plays in real time, so the memory keeps growing while the answer is computed, and the clock shows the measured time from question to answer.</p>
+  <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs" style="justify-content:center">
+    <button type="button" role="tab" class="on" data-src="assets/live_run.mp4" data-poster="assets/live_run_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live_run_ovo.mp4" data-poster="assets/live_run_ovo_poster.jpg"><span>2</span>House tour · OVO-S-Bench</button>
+  </div>
+  <figure class="teaser vsum" style="margin-top:18px">
+    <div class="vbox"><video id="lv-video" src="assets/live_run.mp4" poster="assets/live_run_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory on the right, and plan, retrieve and answer at each question"></video></div>
+    <figcaption>All shown answers are correct. Kitchen: three questions the 32-uniform-frame baseline gets wrong. House tour: one fast answer the baseline also gets right, and three it gets wrong.</figcaption>
   </figure>
 </div></section>
 
@@ -633,5 +652,12 @@ main [id="video"] { scroll-margin-top: 64px }
 var links=[].slice.call(document.querySelectorAll(".nav a[href^='#']")),secs=links.map(function(a){return document.getElementById(a.getAttribute("href").slice(1))});function spy(){var y=innerHeight*0.35,cur=-1;secs.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<=y)cur=i});links.forEach(function(a,i){a.classList.toggle("on",i===cur)})}addEventListener("scroll",spy,{passive:true});spy()})();</script>
 <script>(function(){var r=document.documentElement,k="ls-theme";try{var v=localStorage.getItem(k);if(v)r.dataset.theme=v}catch(e){}
 document.getElementById("thm").addEventListener("click",function(){var d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})();</script>
+<script>(function(){document.querySelectorAll(".stp").forEach(function(c){var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
+function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="";note.appendChild(notes[k].cloneNode(true))}
+function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25B6 Play all"}
+tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
+play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=imgs.length-1){stop();return}show(cur+1)},4200)});
+show(0)})})();</script>
+<script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
 </body>
 </html>
