@@ -577,13 +577,13 @@ main [id="video"] { scroll-margin-top: 64px }
 
   <div class="stp" data-stp="mem">
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3><button type="button" class="btn stp-play" aria-label="Play all steps of online spatial memory construction">▶ Play all</button></div>
-    <div class="stp-fig fig" style="aspect-ratio:1100/1025;max-width:640px;margin-inline:auto"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"></div>
+    <div class="stp-fig fig" style="aspect-ratio:2000/679"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"></div>
     <div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div>
     <div class="stp-note" aria-live="polite"></div>
-    <template><p><b>Parallel modules.</b> Every incoming frame goes to five modules in parallel. DA3 estimates depth and camera poses, YOLOE-26 detects objects, CLIP encodes their crops, Qwen3.5-2B writes a caption every second and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
-      <p><b class="c-obj">Object dictionary.</b> Detections are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view.</p>
-      <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals.</p>
-      <p><b class="c-tidx">Temporal index.</b> A caption for every second, with its caption embedding and frame embedding, so any moment in [0, t] can be searched later.</p></template>
+    <template><p><b>Parallel modules.</b> Every incoming frame (here at t = 41 s of a kitchen stream) goes to the modules in parallel. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
+      <p><b class="c-obj">Object dictionary.</b> Detections, with their crop features and 3D points from depth and pose, are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view. At t = 143 s: 123 entries.</p>
+      <p><b class="c-traj">Trajectory &amp; places.</b> The camera pose of every second, and the places visited, named from the captions, with their visit intervals. At t = 143 s: 144 poses, and the kitchen visited 0–144 s.</p>
+      <p><b class="c-tidx">Temporal index.</b> The caption of every second, with its caption embedding and frame embedding, so any moment in [0, t] can be searched later.</p></template>
   </div>
 
   <div class="stp" data-stp="rsn">
