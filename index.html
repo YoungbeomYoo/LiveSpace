@@ -721,7 +721,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 .cc-row.r { background: var(--rsn-soft) }
 @media (max-width: 720px) { .cc-row { grid-template-columns: minmax(0, 1fr) } }
 .cc-lab { font-weight: 700; color: var(--mem) } .cc-row.r .cc-lab { color: var(--rsnc) } .cc-lab small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 2px }
-.cc-flow { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0 } .cc-flow > * { flex: 0 0 auto } .cc-flow > .cc-box { flex: 0 1 auto; min-width: 0; flex-wrap: wrap } .cc-box b { flex-basis: 100% } .cc-box span { white-space: nowrap }
+.cc-flow { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0 } .cc-flow > * { flex: 0 0 auto } .cc-flow > .cc-box { flex: 0 1 auto; min-width: 0; display: grid; justify-items: start; gap: 8px } .cc-chips { display: flex; flex-wrap: wrap; gap: 8px } .cc-box span { white-space: nowrap }
 @media (max-width: 720px) { .cc-flow { flex-wrap: wrap } }
 .cc-box, .cc-step, .cc-in { background: var(--card); border: 1.5px solid var(--mem); border-radius: 10px; padding: 8px 14px; font-weight: 600 }
 .cc-row.r .cc-step, .cc-row.r .cc-in { border-color: var(--rsnc) } .cc-in { font-weight: 500; border-style: dashed }
@@ -802,7 +802,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102012" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102014" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -827,13 +827,13 @@ h1, h2, h3, .hook { text-wrap: balance }
   <p class="sub ctr">LiveSpace separates continuous perception from query-time reasoning. While the stream arrives, it builds a spatial memory of the observed world. When a question arrives, it retrieves the temporal and spatial evidence it needs and answers.</p>
   <div class="concept">
     <div class="cc-row"><div class="cc-lab">Continuous perception<small>every second, as frames arrive</small></div>
-      <div class="cc-flow"><span class="cc-in">Video stream</span><span class="cc-arr">→</span><div class="cc-box"><b>Online spatial memory</b><span>Objects</span><span>Trajectory &amp; places</span><span>Temporal index</span></div></div></div>
+      <div class="cc-flow"><span class="cc-in">Video stream</span><span class="cc-arr">→</span><div class="cc-box"><b>Online spatial memory</b><div class="cc-chips"><span>Objects</span><span>Trajectory &amp; places</span><span>Temporal index</span></div></div></div></div>
     <div class="cc-row r"><div class="cc-lab">Query-time reasoning<small>when a question arrives</small></div>
       <div class="cc-flow"><span class="cc-in">Question at t<sub>q</sub></span><span class="cc-arr">→</span><span class="cc-step">Plan</span><span class="cc-arr">→</span><span class="cc-step">Retrieve</span><span class="cc-arr">→</span><span class="cc-step">Answer</span></div></div>
     <p class="cc-note">Retrieve reads only the evidence the question needs from the memory.</p>
   </div>
   <details class="ovfull"><summary>Full overview figure</summary>
-  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4_site.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4_site2.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
     <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure></details>
 
   <div class="stp" data-stp="mem" data-own>
@@ -873,8 +873,8 @@ h1, h2, h3, .hook { text-wrap: balance }
       <p>Different spatial questions need different evidence. Some can be answered from the current view, others need past observations, persistent object locations or the user's movement history. LiveSpace identifies what each question needs and builds a compact context for a frozen MLLM. No task-specific training is required.</p>
       <div class="items"><div><b>Plan · What do we need to know?</b><span>The reasoning target, the relevant time span, the objects and the evidence sources.</span></div><div><b>Retrieve · Where is the evidence?</b><span>Relevant moments and spatial readouts from the accumulated memory.</span></div><div><b>Answer · Reason with a compact context.</b><span>One answer from the retrieved evidence, without processing the entire video history.</span></div></div></div>
     <div class="mp mf" id="rp">
-      <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full_b.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
-      <i class="mf-r" data-hl="0" style="left:1.25%;top:9.5%;width:68.75%;height:30.1%"></i><i class="mf-r" data-hl="1" style="left:1.25%;top:40.6%;width:68.75%;height:56.1%"></i><i class="mf-r" data-hl="2" style="left:73.1%;top:10.3%;width:24.5%;height:86.4%"></i>
+      <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full_c.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
+      <i class="mf-r" data-hl="0" style="left:1.01%;top:9.43%;width:69.83%;height:31.61%"></i><i class="mf-r" data-hl="1" style="left:1.01%;top:41.72%;width:69.83%;height:56.44%"></i><i class="mf-r" data-hl="2" style="left:73.97%;top:9.43%;width:24.58%;height:88.74%"></i>
       <div class="mf-stage rp-stage" id="rp-stage"><div class="mp-zoom rp-pop rflow"><button type="button" class="mf-x" aria-label="Close">×</button><div class="rf-row vis rf-q" data-k="0"><span class="rf-lab">Question at t<sub>q</sub> = 778 s</span><div class="rf-box rf-qbox">"How many bottles of milk did I take out from the fridge?"<small>A. One bottle · B. Three bottles · C. Four bottles … · D. Two bottles · E. Five bottles …</small></div></div>
 <div class="rf-row vis" data-k="1"><span class="rf-lab"><b>1</b> Plan</span>
         <div class="rf-line"><div class="rf-box rf-in">question + options</div><span class="rf-arr">→</span><div class="rf-mllm">Qwen3.5-9B</div><span class="rf-arr">→</span>
@@ -996,6 +996,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 <script>(function(){var bs=document.querySelectorAll(".rtabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);document.getElementById(x.dataset.p).hidden=!on})})});
 var D={"4k":[47.1,0.93,"3.2k",53.84,0.86,"2.2k"],"6k":[47.0,1.05,"4.7k",54.00,0.94,"3.2k"],"8k":[46.7,1.15,"6.0k",53.83,0.96,"3.8k"],"12k":[46.8,1.25,"7.1k",53.88,0.98,"3.8k"]},P=document.getElementById("r-time");if(!P)return;var bb=P.querySelectorAll(".bud button");function set(k){var d=D[k];bb.forEach(function(x){x.classList.toggle("on",x.dataset.b===k)});P.querySelectorAll(".v[data-k]").forEach(function(e){var i=+e.dataset.k,v=d[i];e.textContent=typeof v==="number"?(i===1||i===4?v.toFixed(2)+" s":(i===3?v.toFixed(2):v.toFixed(1))):v});P.querySelectorAll(".tbar i").forEach(function(e){e.style.width=(d[+e.dataset.k]/1.5*100)+"%"})}
 bb.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.b)})});set("12k")})();</script>
+<script>(function(){document.querySelectorAll("main p, main figcaption, main .items span").forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,last=null;while(n=w.nextNode())if(/\S/.test(n.nodeValue))last=n;if(!last)return;var v=last.nodeValue,m=v.match(/^([\s\S]*\S)\s+(\S+\s*)$/);if(m&&m[2].length<16)last.nodeValue=m[1]+"\u00a0"+m[2]})})();</script>
 <footer>LiveSpace · <a href="https://github.com/YoungbeomYoo/LiveSpace">github.com/YoungbeomYoo/LiveSpace</a></footer>
 
 <script>(function(){var top=document.querySelector(".top"),h=document.querySelector(".h2o-t");if(top&&h&&"IntersectionObserver"in window){new IntersectionObserver(function(e){top.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(h)}else if(top){top.classList.add("show")}
