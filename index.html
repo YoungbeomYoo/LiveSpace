@@ -638,7 +638,7 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf .zg { gap: 10px; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) } .mf .zmap { padding: 4px 8px; gap: 2px } .mf .zmap svg { height: 245px; width: 100% } .mf .zin { gap: 5px } .mf .zb { padding: 5px 9px; gap: 3px; font-size: 11.5px } .mf .zb img { max-height: 90px } .mf .zk { font-size: 10px }
 .mf .zl li { padding: 3px 9px; margin-bottom: 2px; font-size: 11.5px; grid-template-columns: 46px minmax(0, 1fr) auto } .mf .zl li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis } .mf .zl li em { font-size: 10px } .mf .zf { font-size: 11px; margin-top: 4px }
 .mf .zc { justify-self: stretch; min-width: 0; overflow: hidden } .mf .zr > span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
-.mf { padding: 8px } .mf-stage { position: absolute; z-index: 3; left: 0; top: 0; width: 1040px; height: 353px; transform-origin: 0 0; pointer-events: none }
+.mf { padding: 8px } .mf-stage { position: absolute; z-index: 3; left: 0; top: 0; width: 1040px; height: 793px; transform-origin: 0 0; pointer-events: none }
 .mf .mf-stage .mp-zoom { inset: 3px; overflow: hidden; min-height: 0 } .mf-stage .mp-zoom.in { pointer-events: auto }
 .mf-x { position: absolute; top: 4px; right: 6px; z-index: 2; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 6px } .mf-x:hover { color: var(--fg) }
 .mf-live .lv-top { padding-right: 22px } .mf .zh { padding-right: 24px }
@@ -686,6 +686,8 @@ main [id="video"] { scroll-margin-top: 64px }
 .rp-pop .rf-line > .rf-box.rf-in.rf-ctx { flex: none; width: 580px }
 .rp-pop .rf-line > .rf-box.rf-in.rf-ctx { width: 530px } .rp-pop .rf-ans { flex: none; width: 190px } .rp-pop .rf-ans small { display: block; white-space: normal }
 .pl > .pl-r { opacity: 0; transform: translateY(6px); transition: opacity .6s ease, transform .6s ease } .pl > .pl-r.sh { opacity: 1; transform: none } .pl-c.on { transition: background .5s ease, color .5s ease, border-color .5s ease }
+/* 12-10 taller page figure: module popup covers the top tier only */
+.mf .mf-stage .mp-zoom.mf-live { inset: 3px 3px auto 3px; height: 530px }
 </style>
 </head>
 <body>
@@ -765,8 +767,8 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="stp" data-stp="mem" data-own>
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
     <div class="mp mf" id="mp">
-      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full.jpg" alt="Supplementary Figure 6: the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
-      <i class="mf-r" data-hl="0" style="left:2%;top:10.3%;width:61.3%;height:83.2%"></i><i class="mf-r" data-hl="1" style="left:66.25%;top:16.6%;width:30.85%;height:16.9%"></i><i class="mf-r" data-hl="2" style="left:66.25%;top:35.8%;width:30.85%;height:31.5%"></i><i class="mf-r" data-hl="3" style="left:66.25%;top:69.1%;width:30.85%;height:24%"></i>
+      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full.jpg" alt="Supplementary Figure 6, re-laid out for this page: the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
+      <i class="mf-r" data-hl="0" style="left:2.22%;top:7.29%;width:94.45%;height:58.02%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:74.05%;width:21.11%;height:21.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:74.05%;width:36.11%;height:21.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:74.05%;width:33.67%;height:21.87%"></i>
       <div class="mf-stage" id="mf-stage"><div class="mp-zoom mf-live" id="mp-live"><button type="button" class="mf-x" aria-label="Close">×</button>
         <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
           <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div></div>
