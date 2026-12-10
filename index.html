@@ -921,7 +921,7 @@ var HOLD=6500,GAP=2500,LEAD=1100;
 var SC=1,ST=$("mf-stage");function fit(){SC=$("mf-img").clientWidth/1040||1;ST.style.transform="scale("+SC+")"}
 function show(el,n){fit();el.style.transform="";ctr(el,R);if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
 function shrink(el,n,after){R.classList.remove("dim");var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out";
- later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg)},1300)}
+ later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg);if(!AUTO||n===3)later(rest,1800)},1300)}
 function pop(el,n,hold,after){show(el,n);later(function(){shrink(el,n,after)},hold)}
 function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
 function zoom(n,html,after){Z.innerHTML='<button type="button" class="mf-x" aria-label="Close">×</button>'+html;pop(Z,n,HOLD,after)}
@@ -940,7 +940,7 @@ function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li cl
  var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
  zoom(3,h)}
 function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},500+1300+GAP);return}draw(i,false)},450)}
-function step(n,auto){clear();setTab(n);later(function(){go(n,auto)},LEAD)}
+var AUTO=false;function step(n,auto){AUTO=!!auto;clear();setTab(n);later(function(){go(n,auto)},LEAD)}
 function go(n,auto){if(n===0){show(L,0);runLive(0,auto);return}
  draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1300+GAP);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1300)}
 function rest(){clear();$("mf-img").src="assets/method/mem_full.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p>Supplementary Figure 6. Press <b>Play all</b>, or pick a step, to see each part run on 16 seconds of a kitchen stream.</p>';play.textContent="▶ Play all"}
@@ -971,7 +971,7 @@ function go(n,auto){var HOLD=n===2?8000:10000;fit();var el=P[n],rs=el.querySelec
  var pr=el.querySelectorAll(".pl > .pl-r");pr.forEach(function(r){r.classList.remove("sh")});pr.forEach(function(r,i){later(function(){r.classList.add("sh")},2300+i*900)});if(ch.length)later(function(){ch.forEach(function(c){if(c.dataset.sel)c.classList.add("on")})},2300+pr.length*900+500);ctr(el,R);el.className+=" in";
  rs.forEach(function(r,i){later(function(){r.classList.add("cur")},300+i*1200)});
  later(function(){R.classList.remove("dim");var a=tg(n).getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out"},HOLD);
- later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";fl(hl)},HOLD+1300);
+ later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";fl(hl);if(!auto||n===2)later(rest,1800)},HOLD+1300);
  if(auto&&n<2)later(function(){step(n+1,true)},HOLD+1300+GAP);if(auto&&n===2)later(function(){play.textContent="▶ Play all"},HOLD+1300)}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){step(i,false)})});
 play.addEventListener("click",function(){if(play.textContent.indexOf("Pause")>=0){rest();return}play.textContent="❚❚ Pause";step(0,true)});
