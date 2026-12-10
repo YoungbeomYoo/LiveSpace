@@ -789,6 +789,9 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 .mex { margin-top: 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px }
 .mex p { margin: 0; flex: 1 1 420px; max-width: none; color: var(--fg); font-size: 15px } .mex .btn { flex: none }
 #bibtex h2 { margin-bottom: 16px }
+.lv-h { text-align: center; font-family: var(--f-head); font-size: 22px; margin: 34px 0 4px }
+.stats.s3 .stat .v { font-size: clamp(20px, 2.2vw, 26px) }
+.bib-soon { text-align: center; color: var(--muted); font-size: 17px; margin: 0 auto; max-width: none }
 </style>
 </head>
 <body>
@@ -811,8 +814,9 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
     <a class="btn" href="demo.html">Method examples</a>
   </div>
-  <p class="hook"><span class="hk-m">Remember as you go.</span> <span class="hk-r">Reason when asked.</span></p>
-  <p class="hook-s">A step toward real-time spatial intelligence for wearable and embodied AI. LiveSpace builds a spatial memory while the video streams in, and when a question arrives it retrieves only the evidence that question needs.</p>
+  <p class="hook"><span class="hk-m">Remember continuously.</span> <span class="hk-r">Reason on demand.</span></p>
+  <p class="hook-s">Spatial intelligence for wearable and embodied AI requires more than understanding what is currently visible. LiveSpace builds spatial memory as video streams arrive and selectively retrieves temporal and spatial evidence for responsive reasoning, even beyond the current field of view.</p>
+  <h3 class="lv-h">LiveSpace in action</h3>
   <figure class="teaser vsum" id="live">
     <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs">
     <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen.mp4" data-poster="assets/live3d_kitchen_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
@@ -824,27 +828,27 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <figcaption>Recorded live runs: the memory is built on one GPU while Qwen3.5-9B answers on another. The stream is sped up until a question arrives, then plays in real time, and the clock shows the measured time from question to answer. The memory panel shows the accumulated point map with the camera path and current view. Objects of the latest detection are named, and objects in the question are marked red.</figcaption>
   </figure>
   <div class="stats s3">
-    <div class="stat"><div class="v m">Every second</div><div class="l">Online memory update</div><div class="d">every module keeps up with the stream</div></div>
-    <div class="stat"><div class="v r">1.7 s</div><div class="l">Live response, question to answer</div><div class="d">mean over 190 questions while the memory is being built</div></div>
-    <div class="stat"><div class="v">+5.5 / +7.9</div><div class="l">Accuracy gain (points)</div><div class="d">UCS / OVO-S, over 32 uniform frames</div></div>
+    <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">every module processes one second of video in under one second</div></div>
+    <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25 / 0.98 s mean response with the memory ready, UCS / OVO-S</div></div>
+    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 points over 32 uniform frames, UCS / OVO-S</div></div>
   </div>
-  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Live response from recorded live runs, with memory construction and the answering MLLM on separate GPUs.</p>
+  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Response time is the mean complete-response latency on one H200 with the memory ready at the question. In the recorded live runs, where the memory is built at the same time on another GPU, it is 1.7 s on average.</p>
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102058" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102059" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
   <p class="kicker">Motivation</p>
-  <h2>What does it take for AI to understand the world as it unfolds?</h2>
-  <p class="sub ctr">Wearable assistants and embodied agents act in a world that keeps changing. They need two abilities at once.</p>
+  <h2>The world does not stop when a question arrives.</h2>
+  <p class="sub ctr">Wearable assistants and embodied agents must continuously understand their surroundings while remaining responsive to user queries.</p>
   <div class="mq">
-    <div class="mq-c m"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Remember continuously</h3><p class="mq-s">Online spatial memory</p><p>Spatial knowledge is accumulated as the video arrives, not rebuilt from the whole video at every question.</p></div>
-    <div class="mq-c r"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Respond in real time</h3><p class="mq-s">Query-aware reasoning</p><p>A question reads only the evidence it needs, without reprocessing everything seen so far.</p></div>
+    <div class="mq-c m"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Keep up with the world.</h3><p class="mq-s">Online spatial memory</p><p>Build and update persistent spatial memory as new observations arrive.</p></div>
+    <div class="mq-c r"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Keep up with the user.</h3><p class="mq-s">Query-aware reasoning</p><p>Access the evidence needed for each question without reprocessing the entire observation history.</p></div>
   </div>
   <div class="mq-arr" aria-hidden="true">↓</div>
-  <div class="mq-ls"><b>LiveSpace</b><span>A step toward real-time spatial intelligence for wearable and embodied AI.</span></div>
+  <div class="mq-ls"><b>LiveSpace</b><span>addresses both requirements in a unified streaming spatial intelligence framework.</span></div>
 </div></section>
 
 <section id="abstract" class="pp"><div class="wrap narrow">
@@ -936,7 +940,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
 <section id="results" class="pp"><div class="wrap">
   <p class="kicker">Results</p>
-  <h2>Better spatial reasoning, with real-time responses</h2>
+  <h2>Better spatial reasoning, with low-latency responses</h2>
   <div class="rtabs" role="tablist" aria-label="Results">
     <button type="button" role="tab" class="on" aria-selected="true" data-p="r-main">Main results</button>
     <button type="button" role="tab" aria-selected="false" data-p="r-mem">Online memory construction</button>
@@ -1010,12 +1014,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
 <section id="bibtex" class="pp soft" style="border-bottom:0"><div class="wrap">
   <h2 class="ctr">BibTeX</h2>
-  <div class="bib"><button type="button" class="copy" id="bib-copy">Copy</button><pre id="bib-t">@article{yoo2026livespace,
-  title   = {LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence},
-  author  = {Yoo, Youngbeom and Oh, Seoung Wug and Kim, Seon Joo},
-  journal = {arXiv preprint},
-  year    = {2026}
-}</pre></div>
+  <p class="bib-soon">Coming soon.</p>
 </div></section>
 </main>
 <script>(function(){var bs=document.querySelectorAll(".rtabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);document.getElementById(x.dataset.p).hidden=!on})})});
