@@ -874,7 +874,7 @@ function hlTo(n){var tg=R.querySelector('[data-hl="'+n+'"]');if(!tg)return;var a
 function setTab(n){hl.style.opacity=1;$("mf-img").src="assets/method/"+IMG[n]+".jpg";tabs.forEach(function(b,i){b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});note.innerHTML='<span class="nb">'+(n+1)+"</span>";note.appendChild(notes[n].cloneNode(true));hlTo(n)}
 function clear(){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];Z.className="mp-zoom";Z.style.transform="";L.className="mp-zoom mf-live";L.style.transform="";R.style.minHeight="";pb.textContent="▶"}
 function later(fn,ms){seq.push(setTimeout(fn,ms))}
-var HOLD=6500;
+var HOLD=6500,GAP=2500;
 var SC=1,ST=$("mf-stage");function fit(){SC=$("mf-img").clientWidth/1040||1;ST.style.transform="scale("+SC+")"}
 function show(el,n){fit();el.style.transform="";if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
 function shrink(el,n,after){var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out";
@@ -896,9 +896,9 @@ function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
 function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li class="'+(r[0]===t?"nw":"")+'" style="animation-delay:'+(0.2+i*0.12).toFixed(2)+'s"><b>'+r[0]+" s</b><span>"+esc(r[1])+'</span><em>frame + caption embeddings</em></li>'});
  var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
  zoom(3,h)}
-function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},1700);return}draw(i,false)},450)}
+function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},500+1300+GAP);return}draw(i,false)},450)}
 function step(n,auto){clear();setTab(n);if(n===0){show(L,0);runLive(0,auto);return}
- draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1500);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1500)}
+ draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1300+GAP);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1300)}
 function rest(){clear();$("mf-img").src="assets/method/mem_full.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p>Supplementary Figure 6. Press <b>Play all</b>, or pick a step, to see each part run on 16 seconds of a kitchen stream.</p>';play.textContent="▶ Play all"}
 function free(on){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];pb.textContent="▶";if(on)runLive(k+1>=D.sec.length?0:k+1,false)}
 R.addEventListener("click",function(e){if(e.target.closest(".mf-x"))rest()});
