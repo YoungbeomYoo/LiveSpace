@@ -568,7 +568,7 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
     <div class="live-grid">
       <div class="lv-map"><canvas id="lv-map" width="560" height="420" aria-label="Bird's-eye view of the camera path coloured by place and the entries"></canvas>
         <div class="lv-legend"><span><i class="dot me"></i>camera now</span><span><i class="dot o"></i>entry (last seen position)</span><span><i class="dot h"></i>observed this second</span><span>path colour = place</span></div></div>
-      <div><div class="placeband" id="m-band"></div><p class="sub" style="font-size:13.5px;margin:10px 0 0">The camera pose comes from the depth-and-pose module every second. A place name is taken from the room word in each per-second caption, and consecutive seconds with the same name form a visit. The <code>places</code>, <code>motion</code> and <code>revisit</code> readouts and the maps read this component.</p></div>
+      <div><div class="placeband" id="m-band"></div><p class="sub" style="font-size:13.5px;margin:10px 0 0">The camera pose comes from the depth-and-pose module every second. Place names are extracted from captions. The first place mention in each caption is mapped to one of 16 place types using keyword rules, the per-second labels are smoothed with a 5 s majority filter, and consecutive intervals lasting at least 3 s form visits. The <code>places</code>, <code>motion</code> and <code>revisit</code> readouts and the maps read this component.</p></div>
     </div>
 
     <h3 class="h4x"><span class="c-tidx">1.4 Temporal index</span> around this second</h3>
@@ -852,7 +852,7 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
     for (var i = 0; i < 8 && ap.length; i++) pick.push(ap[Math.floor(i * (ap.length - 1) / Math.max(1, Math.min(8, ap.length) - 1))]);
     pick = pick.filter(function (p, i) { return pick.indexOf(p) === i; });
     var evs = ev.map(function (e) { return e[1] === "new" ? e[0] + " s created" : e[1] === "reappear" ? e[0] + " s linked again after " + e[2] + " s unseen" : e[0] + " s moved " + e[2] + " m"; });
-    box.innerHTML = "<h4 style='color:" + col(k) + ";margin:0 0 4px'>Entry #" + k + " · " + esc(o.label) + "</h4><div class='meta mfoot'>" + o.n + " linked detections in " + o.nsec + " seconds · " + o.first + "–" + o.last + " s · " + nre(o) + " re-links · " + (o.kind === "static" ? "fixed structure (position kept at its first stay)" : o.kind === "dynamic" ? "moved during the stream" : "stayed in place") + "</div>" +
+    box.innerHTML = "<h4 style='color:" + col(k) + ";margin:0 0 4px'>Entry #" + k + " · " + esc(o.label) + "</h4><div class='meta mfoot'>" + o.n + " linked detections in " + o.nsec + " seconds · " + o.first + "–" + o.last + " s · " + nre(o) + " re-links · " + (o.kind === "static" ? "fixed structure (median position of its first ten observed seconds)" : o.kind === "dynamic" ? "moved during the stream" : "stayed in place") + "</div>" +
       "<div class='labs'>" + o.labels.map(function (l) { return "<span>" + esc(l[0]) + " " + Math.round(l[1] * 100) + "%</span>"; }).join("") + "</div>" + timelineSvg(o, D.T) +
       "<div class='dv-two'><div><div class='mh'><b>Detected in</b><span>frames of this page (every " + L.step + " s)</span></div><div class='crops'>" + (pick.length ? pick.map(function (p) { return "<figure>" + cropDiv(p[0], p[1], 64) + "<figcaption>" + p[0] + " s · " + esc(p[2]) + "</figcaption></figure>"; }).join("") : "<span class='mfoot'>not in the sampled frames</span>") + "</div>" +
       "<div class='mh' style='margin-top:10px'><b>Stays</b><span>position (x, y, z) m · seconds</span></div><div class='mfoot' style='color:var(--fg)'>" + ((o.stays || []).map(function (s) { return s[0] + "–" + s[1] + " s at (" + [s[2], s[3], s[4]].map(function (v) { return v == null ? "–" : (+v).toFixed(2); }).join(", ") + "), " + s[5] + " s"; }).join("<br>") || "no 3D position") + "</div>" +
@@ -934,8 +934,8 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
     } else if (step === 1) {
       h = "<h4>2 · Plan (MLLM call 1): what to determine and which evidence to use</h4><div class='pl'>" +
           "<div class='pl-row'><b>target</b><span>" + esc(pl.target) + " <span style='color:var(--muted)'>(added to the answering input as one line)</span></span></div>" +
-          "<div class='pl-row dim'><b>when</b><span>" + esc(pl.when) + " <span style='color:var(--muted)'>(guides the plan only)</span></span></div>" +
-          "<div class='pl-row'><b>objects</b><span>" + esc((pl.objects || []).join(", ")) + " <span style='color:var(--muted)'>(select dictionary entries and what a map draws)</span></span></div>" +
+          "<div class='pl-row dim'><b>when</b><span>" + esc(pl.when) + " <span style='color:var(--muted)'>(the temporal scope of the required evidence)</span></span></div>" +
+          "<div class='pl-row'><b>objects</b><span>" + esc((pl.objects || []).join(", ")) + " <span style='color:var(--muted)'>(the objects involved in the question, drawn on a map when one is used)</span></span></div>" +
           "<div class='pl-row'><b>use</b><span class='uchips'>" + chips(use) + "</span></div></div>";
     } else if (step === 2) {
       if (q.cands.length) {
