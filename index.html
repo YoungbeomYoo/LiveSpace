@@ -843,7 +843,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102215" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102217" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -857,12 +857,6 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   </div>
   <div class="mq-arr" aria-hidden="true">↓</div>
   <div class="mq-ls"><b>LiveSpace</b><span>combines online spatial memory construction with query-aware reasoning under a 12k-token answering-input budget.</span></div>
-</div></section>
-
-<section id="abstract" class="pp"><div class="wrap narrow">
-  <p class="kicker">Abstract</p>
-  <h2>Spatial intelligence beyond the current view</h2>
-  <p class="abs">Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present <b>LiveSpace</b>, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan–retrieve–answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.</p>
 </div></section>
 
 <section id="method" class="pp soft"><div class="wrap">
