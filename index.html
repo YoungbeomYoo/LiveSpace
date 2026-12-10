@@ -702,6 +702,9 @@ h1, h2, h3, .hook { text-wrap: balance }
 /* 12-12 user: running text, not centred — the section intros read as prose across the content width */
 .hook-s, .sub.ctr, section > .wrap > h2 + .sub { text-align: left !important; text-wrap: pretty; max-width: 1000px !important; margin-left: auto; margin-right: auto }
 .sub.ctr, section > .wrap > h2 + .sub { max-width: none !important }
+/* 12-12 user: headings centred, running text left */
+.part-h .pl, .part-h h3, .rpane > h3, .h3x { text-align: center }
+.stat-cap, .teaser figcaption, .vsum > figcaption, .cc-note, .pfig figcaption, .tcap { text-align: left !important; text-wrap: pretty }
 /* 12-12 restructure: hook, two requirements, concept diagram, result tabs */
 :root { --mem: #149a8c; --mem-soft: #e3f4f1; --rsnc: #3b4475; --rsn-soft: #e8eaf4 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f } }
@@ -735,7 +738,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 .ovfull { max-width: 960px; margin: 14px auto 0 } .ovfull summary { cursor: pointer; color: var(--muted); font-size: 14px; text-align: center }
 .part-h { margin: 44px 0 0 } .stp > .part-h:first-child { margin-top: 4px }   /* 12-12 user: no empty band at the top of the card */
 .part-h .pl { font-size: 16px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mem) }
-.part-h.r .pl { color: var(--rsnc) } .part-h h3 { margin: 4px 0 8px; font-size: 24px; font-family: var(--f-head) } .part-h > p { margin: 0; color: var(--muted); max-width: 78ch; line-height: 1.6 }
+.part-h.r .pl { color: var(--rsnc) } .part-h h3 { margin: 4px 0 8px; font-size: 24px; font-family: var(--f-head) } .part-h > p { margin: 0; color: var(--muted); max-width: none; line-height: 1.6 }
 .items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 6px }
 @media (max-width: 820px) { .items { grid-template-columns: minmax(0, 1fr) } }
 .items > div { border-top: 2px solid var(--mem); padding-top: 10px } .part-h.r .items > div { border-top-color: var(--rsnc) }
