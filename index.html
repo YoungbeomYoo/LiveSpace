@@ -643,6 +643,7 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf-x { position: absolute; top: 4px; right: 6px; z-index: 2; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; padding: 2px 6px } .mf-x:hover { color: var(--fg) }
 .mf-live .lv-top { padding-right: 22px } .mf .zh { padding-right: 24px }
 .stp-hl { transition: left .5s ease, top .5s ease, width .5s ease, height .5s ease, opacity .3s ease }
+.mf .mf-stage .mp-zoom { transition: opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1) } .mf .mf-stage .mp-zoom.in.out { transition: transform 1.2s cubic-bezier(.6,0,.2,1), opacity 1.2s ease .15s }
 </style>
 </head>
 <body>
@@ -877,7 +878,7 @@ var HOLD=6500;
 var SC=1,ST=$("mf-stage");function fit(){SC=$("mf-img").clientWidth/1040||1;ST.style.transform="scale("+SC+")"}
 function show(el,n){fit();el.style.transform="";if(!/ in\b/.test(el.className))el.className+=" in";hlTo(n)}
 function shrink(el,n,after){var tg=tg0(n),a=tg.getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out";
- later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg)},900)}
+ later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";hlTo(n);after&&after();fl(tg)},1300)}
 function pop(el,n,hold,after){show(el,n);later(function(){shrink(el,n,after)},hold)}
 function tg0(n){return R.querySelector('[data-hl="'+n+'"]')}
 function zoom(n,html,after){Z.innerHTML='<button type="button" class="mf-x" aria-label="Close">×</button>'+html;pop(Z,n,HOLD,after)}
@@ -895,7 +896,7 @@ function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
 function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li class="'+(r[0]===t?"nw":"")+'" style="animation-delay:'+(0.2+i*0.12).toFixed(2)+'s"><b>'+r[0]+" s</b><span>"+esc(r[1])+'</span><em>frame + caption embeddings</em></li>'});
  var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
  zoom(3,h)}
-function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},1700);return}draw(i,false)},900)}
+function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},1700);return}draw(i,false)},450)}
 function step(n,auto){clear();setTab(n);if(n===0){show(L,0);runLive(0,auto);return}
  draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1500);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1500)}
 function rest(){clear();$("mf-img").src="assets/method/mem_full.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p>Supplementary Figure 6. Press <b>Play all</b>, or pick a step, to see each part run on 16 seconds of a kitchen stream.</p>';play.textContent="▶ Play all"}
