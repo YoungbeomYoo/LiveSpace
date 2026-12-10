@@ -718,7 +718,7 @@ main [id="video"] { scroll-margin-top: 64px }
   </div>
   <div class="tldr2"><b class="tag">TL;DR</b><p>Streaming spatial video QA needs a spatial memory, and an answer <b class="hl">the moment a question arrives</b>. LiveSpace <b class="hl">builds its spatial memory online, every second</b>, and answers <b class="hl">in about one second</b>.</p></div>
   <figure class="teaser vsum" id="video">
-    <div class="vbox"><video src="assets/video_summary.mp4?v=12101941" poster="assets/video_summary_poster.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
+    <div class="vbox"><video src="assets/video_summary.mp4?v=12101955" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
   </figure>
 </div></section>
 
@@ -766,13 +766,13 @@ main [id="video"] { scroll-margin-top: 64px }
   <p class="kicker">Method</p>
   <h2>Build the memory online, read only what the question needs</h2>
   <p class="sub">Two parts run on the same stream. The memory is built every second, before any question. Reasoning runs only when a question arrives at t<sub>q</sub>, on the memory up to t<sub>q</sub>. Press play or pick a step below.</p>
-  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4_site.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
     <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
 
   <div class="stp" data-stp="mem" data-own>
     <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
     <div class="mp mf" id="mp">
-      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
+      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183b.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
       <i class="mf-r" data-hl="0" style="left:2.22%;top:7.29%;width:94.45%;height:58.02%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:74.05%;width:21.11%;height:21.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:74.05%;width:36.11%;height:21.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:74.05%;width:33.67%;height:21.87%"></i>
       <div class="mf-stage" id="mf-stage"><div class="mp-zoom mf-live" id="mp-live"><button type="button" class="mf-x" aria-label="Close">×</button>
         <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
@@ -783,7 +783,7 @@ main [id="video"] { scroll-margin-top: 64px }
           <div class="mp-m"><b>Pose &amp; trajectory <i>DA3</i></b><div class="lv-im"><img id="mp-pc" alt="Points, camera path and current camera"></div></div>
         </div>
         <div class="lv-small">
-          <div class="mp-m"><b>Crop features <i>CLIP · 512-d each</i></b><div class="mp-crops" id="mp-crops"></div></div>
+          <div class="mp-m"><b>Crop features <i>CLIP</i></b><div class="mp-crops" id="mp-crops"></div></div>
           <div class="mp-m"><b>Caption <i>Qwen3.5-2B</i></b><p id="mp-cap" class="mp-captxt"></p></div>
           <div class="mp-m"><b>Embedding <i>Qwen3-VL-Emb</i></b><span class="mp-v" id="mp-emb"></span></div>
         </div>
@@ -802,7 +802,7 @@ main [id="video"] { scroll-margin-top: 64px }
   <div class="stp" data-stp="rsn" data-own>
     <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3></div>
     <div class="mp mf" id="rp">
-      <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
+      <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full_b.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
       <i class="mf-r" data-hl="0" style="left:1.25%;top:9.5%;width:68.75%;height:30.1%"></i><i class="mf-r" data-hl="1" style="left:1.25%;top:40.6%;width:68.75%;height:56.1%"></i><i class="mf-r" data-hl="2" style="left:73.1%;top:10.3%;width:24.5%;height:86.4%"></i>
       <div class="mf-stage rp-stage" id="rp-stage"><div class="mp-zoom rp-pop rflow"><button type="button" class="mf-x" aria-label="Close">×</button><div class="rf-row vis rf-q" data-k="0"><span class="rf-lab">Question at t<sub>q</sub> = 778 s</span><div class="rf-box rf-qbox">"How many bottles of milk did I take out from the fridge?"<small>A. One bottle · B. Three bottles · C. Four bottles … · D. Two bottles · E. Five bottles …</small></div></div>
 <div class="rf-row vis" data-k="1"><span class="rf-lab"><b>1</b> Plan</span>
@@ -893,7 +893,7 @@ show(0);addEventListener("resize",function(){var hl=c.querySelector(".stp-hl");i
 <script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
 <script>function ctr(el,R){var st=el.parentNode;if(!el.classList.contains("mf-live")){el.style.left=Math.max(3,(st.offsetWidth-el.offsetWidth)/2)+"px";el.style.top=Math.max(3,(st.offsetHeight-el.offsetHeight)/2)+"px"}R.classList.add("dim")}
 (function(){var R=document.getElementById("mp");if(!R)return;var C=R.closest(".stp"),D=null,k=0,tm=null,seq=[],M="assets/method/p04w/",NS="http://www.w3.org/2000/svg";
-var L=document.getElementById("mp-live"),IMG=["mem_full_p04_183","mem_full_p04_183","mem_full_p04_183","mem_full_p04_183"],$=function(i){return document.getElementById(i)},dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),Z=$("mp-zoom");
+var L=document.getElementById("mp-live"),IMG=["mem_full_p04_183b","mem_full_p04_183b","mem_full_p04_183b","mem_full_p04_183b"],$=function(i){return document.getElementById(i)},dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),Z=$("mp-zoom");
 var COL=["#2f6fdb","#e0782a","#8e44ad","#1d9a5b","#d0342c","#0e8a9a","#b8860b","#c2185b","#5d6bd4","#6d8b1f"];function col(id){return COL[id%COL.length]}
 var tabs=C.querySelectorAll(".stp-tabs button"),note=C.querySelector(".stp-note"),notes=C.querySelector("template").content.querySelectorAll("p"),play=C.querySelector(".stp-play"),hl=R.querySelector(".stp-hl");
 function pad(t){return ("0000"+t).slice(-5)}function fr(t){return M+"frames/"+pad(t)+".jpg"}
@@ -917,7 +917,7 @@ function draw(i,quiet){k=i;seek.value=i;var s=D.sec[i],t=s.t;$("mp-t").textConte
  box.innerHTML="";s.b.forEach(function(b){var r=document.createElementNS(NS,"rect"),q=b[2];r.setAttribute("x",q[0]);r.setAttribute("y",q[1]);r.setAttribute("width",q[2]-q[0]);r.setAttribute("height",q[3]-q[1]);r.setAttribute("fill","none");r.setAttribute("stroke",col(b[3]));r.setAttribute("stroke-width","2");r.setAttribute("vector-effect","non-scaling-stroke");box.appendChild(r)});
  $("mp-ndet").textContent=s.b.length+" detections (score ≥ 0.25)";$("mp-depth").src=M+"depth/"+pad(t)+".jpg";$("mp-pc").src=M+"pc/"+pad(t)+".jpg";$("mp-dr").textContent="depth "+s.d[0]+"–"+s.d[1]+" m · camera pose";
  $("mp-crops").innerHTML=s.b.filter(function(b){return (b[2][2]-b[2][0])*(b[2][3]-b[2][1])<0.25}).slice(0,8).map(function(b){return "<figure>"+crop(t,b[2],34)+"<figcaption>"+esc(b[0])+"</figcaption></figure>"}).join("");
- $("mp-cap").textContent="“"+s.cap+"”";$("mp-emb").textContent="frame → 1,024-d · caption → 1,024-d";
+ $("mp-cap").textContent="“"+s.cap+"”";$("mp-emb").textContent="frame and caption, every second";
  }
 function cur(){return [].indexOf.call(tabs,C.querySelector(".stp-tabs button.on"))}
 function hlTo(n){var tg=R.querySelector('[data-hl="'+n+'"]');if(!tg)return;var a=tg.getBoundingClientRect(),b=R.getBoundingClientRect(),p=6;hl.style.left=(a.left-b.left-p)+"px";hl.style.top=(a.top-b.top-p)+"px";hl.style.width=(a.width+2*p)+"px";hl.style.height=(a.height+2*p)+"px"}
@@ -945,13 +945,13 @@ function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
  '<div class="zb zpc"><b>From depth &amp; pose</b><img src="'+M+"pc/"+pad(t)+'.jpg" alt="Points, camera path and the camera at '+t+' s"><span>place: <span class="ptag">'+esc(s.room)+"</span> from the caption, visited 0–"+t+" s</span></div></div>";
  zoom(2,h);map($("zmap"),460,330,true)}
 function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li class="'+(r[0]===t?"nw":"")+'" style="animation-delay:'+(0.2+i*0.12).toFixed(2)+'s"><b>'+r[0]+" s</b><span>"+esc(r[1])+'</span><em>frame + caption embeddings</em></li>'});
- var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
+ var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
  zoom(3,h)}
 function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textContent="❚❚";tm=setInterval(function(){i++;if(i>=D.sec.length){clearInterval(tm);tm=null;pb.textContent="▶";later(function(){shrink(L,0,null)},500);if(auto)later(function(){step(1,true)},500+1300+GAP);return}draw(i,false)},450)}
 var AUTO=false;function step(n,auto){AUTO=!!auto;clear();setTab(n);later(function(){go(n,auto)},LEAD)}
 function go(n,auto){if(n===0){show(L,0);runLive(0,auto);return}
  draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1300+GAP);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1300)}
-function rest(){clear();$("mf-img").src="assets/method/mem_full_p04_183.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p><b>Overview of online spatial memory construction.</b> Every incoming frame goes through parallel perception modules, and their outputs are written into three memory components: an object dictionary, the camera trajectory with the places visited, and a temporal index of every second.</p>';play.textContent="▶ Play all"}
+function rest(){clear();$("mf-img").src="assets/method/mem_full_p04_183b.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p><b>Overview of online spatial memory construction.</b> Every incoming frame goes through parallel perception modules, and their outputs are written into three memory components: an object dictionary, the camera trajectory with the places visited, and a temporal index of every second.</p>';play.textContent="▶ Play all"}
 function free(on){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];pb.textContent="▶";if(on)runLive(k+1>=D.sec.length?0:k+1,false)}
 R.addEventListener("click",function(e){if(e.target.closest(".mf-x"))rest()});
 pb.addEventListener("click",function(){free(!tm)});seek.addEventListener("input",function(){free(false);draw(+seek.value,true)});
