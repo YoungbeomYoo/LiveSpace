@@ -490,7 +490,7 @@ main [id="video"] { scroll-margin-top: 64px }
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#video">Video</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#video">Video</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#live">Live demo</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -609,6 +609,15 @@ main [id="video"] { scroll-margin-top: 64px }
   <h3 class="h3x ctr2">Qualitative results</h3>
   <figure class="pfig"><div class="fig"><img src="assets/paper/qual3.jpg" alt="Three questions from the same kitchen stream with the evidence windows and memory sources LiveSpace selected" loading="lazy"></div>
     <figcaption><b>Qualitative results on UCS-Bench.</b> Three questions from the same kitchen stream illustrate question-aware temporal and spatial evidence retrieval. Each panel shows the evidence windows selected by LiveSpace and the requested memory sources. LiveSpace answers all three questions correctly, whereas the 32-frame uniform baseline gives incorrect answers.</figcaption></figure>
+</div></section>
+
+<section id="live" class="pp soft"><div class="wrap">
+  <p class="kicker">Live demo</p>
+  <h2 class="ctr">Answered while the stream plays</h2>
+  <p class="sub ctr">A recorded live run on one kitchen stream of UCS-Bench, with the memory modules on one GPU and Qwen3.5-9B on another. The stream is shown at ×20. At each question, the answer appears in real time. The three questions shown are ones the 32-uniform-frame baseline gets wrong.</p>
+  <figure class="teaser vsum" style="margin-top:28px">
+    <div class="vbox"><video src="assets/live_run.mp4" poster="assets/live_run_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream at 20x on the left, the online spatial memory on the right, and plan, retrieve and answer at each question"></video></div>
+  </figure>
 </div></section>
 
 <section id="demo" class="pp" style="border-bottom:0"><div class="wrap">
