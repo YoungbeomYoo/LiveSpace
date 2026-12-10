@@ -663,6 +663,14 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf .zr { grid-template-columns: 26px 118px 262px 70px } .mf .zr em { justify-self: end }
 .mf .zmap svg { height: 228px } .mf .zpc img { height: 228px; width: 100%; object-fit: contain }
 .mf .zl li { grid-template-columns: 44px 580px max-content } .mf .zl li span { overflow: hidden; text-overflow: ellipsis }
+.pl { display: grid; gap: 5px; padding: 8px 10px !important; font-size: 13px } .pl-r { display: flex; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 7px; padding: 3px 8px 3px 4px; background: var(--card) } .pl-2 { border: 0; padding: 0; background: none; gap: 6px } .pl-2 > .pl-r { flex: 1 }
+.pl-k { flex: none; background: #2b3a6b; color: #fff; font-weight: 700; font-size: 12px; border-radius: 999px; padding: 1px 11px; min-width: 52px; text-align: center }
+.pl-use { align-items: center } .pl-g { display: grid; grid-template-columns: auto auto; gap: 3px 10px; align-items: center } .pl-g i { color: var(--muted); font-size: 11.5px } .pl-g div { display: flex; flex-wrap: wrap; gap: 3px }
+.pl-c { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 11.5px; color: var(--muted) } .pl-c.on { background: #222; border-color: #222; color: #fff; font-weight: 600 }
+.pl-g div { flex-wrap: nowrap } .rp-pop .rf-plan { flex: none }
+.pl-g i { white-space: nowrap } .rp-pop .rf-line > .rf-box.rf-in { flex: none }
+.rp-pop .rf-line > .rf-box.rf-in { flex: 0 0 92px; text-align: center; padding: 6px } .mf .rp-stage .rp-pop { max-width: 1030px } .rp-pop .rf-row { grid-template-columns: 92px minmax(0, 1fr) } .pl-c { padding: 0 6px; font-size: 11px } .pl-g { gap: 3px 8px }
+.pl-c { transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease } .pl-c.scan { box-shadow: 0 0 0 2px #149a8c; border-color: #149a8c; color: var(--fg) } .pl-c.on { background: #222; border-color: #222; color: #fff; font-weight: 600 }
 </style>
 </head>
 <body>
@@ -777,7 +785,7 @@ main [id="video"] { scroll-margin-top: 64px }
       <div class="mf-stage rp-stage" id="rp-stage"><div class="mp-zoom rp-pop rflow"><button type="button" class="mf-x" aria-label="Close">×</button><div class="rf-row vis rf-q" data-k="0"><span class="rf-lab">Question at t<sub>q</sub> = 778 s</span><div class="rf-box rf-qbox">"How many bottles of milk did I take out from the fridge?"<small>A. One bottle · B. Three bottles · C. Four bottles … · D. Two bottles · E. Five bottles …</small></div></div>
 <div class="rf-row vis" data-k="1"><span class="rf-lab"><b>1</b> Plan</span>
         <div class="rf-line"><div class="rf-box rf-in">question + options</div><span class="rf-arr">→</span><div class="rf-mllm">Qwen3.5-9B</div><span class="rf-arr">→</span>
-          <div class="rf-box rf-plan"><div><code>target</code> Count total milk bottles removed from fridge minus any put back</div><div><code>when</code> whole · <code>objects</code> bottle, milk, fridge</div><div><code>use</code> <span class="rf-chip">search</span><span class="rf-chip">objects</span><span class="rf-chip">places</span></div></div></div></div></div><div class="mp-zoom rp-pop rflow"><button type="button" class="mf-x" aria-label="Close">×</button><div class="rf-row vis" data-k="2"><span class="rf-lab"><b>2</b> Retrieve</span>
+          <div class="rf-box rf-plan pl"><div class="pl-r"><span class="pl-k">target</span><span>Count total milk bottles removed from fridge minus any put back</span></div><div class="pl-r pl-2"><div class="pl-r"><span class="pl-k">when</span><span>whole</span></div><div class="pl-r"><span class="pl-k">objects</span><span>bottle, milk, fridge</span></div></div><div class="pl-r pl-use"><span class="pl-k">use</span><div class="pl-g"><i>(a) temporal evidence</i><div><span class="pl-c">recent</span><span class="pl-c">spread</span><span class="pl-c" data-sel="1">search</span></div><i>(b) spatial memory</i><div><span class="pl-c" data-sel="1">objects</span><span class="pl-c">boxes</span><span class="pl-c">motion</span><span class="pl-c">depth</span><span class="pl-c" data-sel="1">places</span><span class="pl-c">revisit</span><span class="pl-c">map</span></div></div></div></div></div></div></div><div class="mp-zoom rp-pop rflow"><button type="button" class="mf-x" aria-label="Close">×</button><div class="rf-row vis" data-k="2"><span class="rf-lab"><b>2</b> Retrieve</span>
         <div class="rf-two">
           <div class="rf-box"><div class="rf-h">Temporal evidence retrieval <span class="rf-chip">search</span></div>
             <div class="rf-tl"><span>0 s</span><div class="rf-bar"><i class="w1" style="left:27.25%;width:1.29%"></i><i class="w3" style="left:52.83%;width:1.16%"></i><i class="w2" style="left:60.93%;width:1.29%"></i><b style="left:100%"></b></div><span>778 s</span></div>
@@ -942,7 +950,8 @@ function clear(){R.classList.remove("dim");seq.forEach(clearTimeout);seq=[];P.fo
 function rest(){clear();tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML="<p>Figure 2, right. Press <b>Play all</b>, or pick a step, to see each step on the question at t<sub>q</sub> = 778 s.</p>";play.textContent="▶ Play all"}
 function setTab(n){hl.style.opacity=1;tabs.forEach(function(b,i){b.classList.toggle("on",i===n);b.setAttribute("aria-selected",i===n)});note.innerHTML='<span class="nb">'+(n+1)+"</span>";note.appendChild(notes[n].cloneNode(true));hlTo(n)}
 function step(n,auto){clear();setTab(n);later(function(){go(n,auto)},1100)}
-function go(n,auto){fit();var el=P[n],rs=el.querySelectorAll(".rf-row");rs.forEach(function(r){r.classList.remove("cur")});ctr(el,R);el.className+=" in";
+function go(n,auto){var HOLD=n===0?10000:8000;fit();var el=P[n],rs=el.querySelectorAll(".rf-row");rs.forEach(function(r){r.classList.remove("cur")});var ch=el.querySelectorAll(".pl-c");ch.forEach(function(c){c.classList.remove("on","scan")});
+ ch.forEach(function(c,i){later(function(){if(i)ch[i-1].classList.remove("scan");c.classList.add("scan");if(c.dataset.sel)c.classList.add("on")},2900+i*330)});if(ch.length)later(function(){ch[ch.length-1].classList.remove("scan")},2900+ch.length*330);ctr(el,R);el.className+=" in";
  rs.forEach(function(r,i){later(function(){r.classList.add("cur")},300+i*1200)});
  later(function(){R.classList.remove("dim");var a=tg(n).getBoundingClientRect(),b=el.getBoundingClientRect();el.style.transformOrigin="0 0";el.style.transform="translate("+((a.left-b.left)/SC)+"px,"+((a.top-b.top)/SC)+"px) scale("+(a.width/b.width)+","+(a.height/b.height)+")";el.className+=" out"},HOLD);
  later(function(){el.className=el.className.replace(/ in| out/g,"");el.style.transform="";fl(hl)},HOLD+1300);
