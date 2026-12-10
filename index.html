@@ -792,6 +792,9 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 .lv-h { text-align: center; font-family: var(--f-head); font-size: 22px; margin: 34px 0 4px }
 .stats.s3 .stat .v { font-size: clamp(20px, 2.2vw, 26px) }
 .bib-soon { text-align: center; color: var(--muted); font-size: 17px; margin: 0 auto; max-width: none }
+.stats.s3 + .stat-cap { max-width: 1000px !important; margin-left: auto; margin-right: auto }
+.lv-s { text-align: center !important; margin: 0 auto 8px; max-width: none; font-size: 16px }
+.vsum > figcaption, .vsum > figcaption p { max-width: none !important } .vsum > figcaption p { margin: 0 0 8px }
 </style>
 </head>
 <body>
@@ -814,29 +817,30 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
     <a class="btn" href="demo.html">Method examples</a>
   </div>
-  <p class="hook"><span class="hk-m">Remember continuously.</span> <span class="hk-r">Reason on demand.</span></p>
-  <p class="hook-s">Spatial intelligence for wearable and embodied AI requires more than understanding what is currently visible. LiveSpace builds spatial memory as video streams arrive and selectively retrieves temporal and spatial evidence for responsive reasoning, even beyond the current field of view.</p>
-  <h3 class="lv-h">LiveSpace in action</h3>
+  <p class="hook"><span class="hk-m">Remember continuously.</span> <span class="hk-r">Respond rapidly.</span></p>
+  <p class="hook-s">Wearable assistants and embodied agents must keep up with a changing world while remaining responsive to user queries. LiveSpace builds spatial memory at the pace of the incoming stream and selectively retrieves the evidence each question needs, delivering complete answers with low latency.</p>
+  <h3 class="lv-h">LiveSpace on Streaming Video</h3>
+  <p class="lv-s">Watch LiveSpace build spatial memory and answer questions as the video stream unfolds.</p>
   <figure class="teaser vsum" id="live">
     <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs">
-    <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen.mp4" data-poster="assets/live3d_kitchen_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_shop.mp4" data-poster="assets/live3d_shop_poster.jpg"><span>2</span>Workshop · UCS-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_walk.mp4" data-poster="assets/live3d_walk_poster.jpg"><span>3</span>Egocentric walk · OVO-S-Bench</button>
-    <button type="button" role="tab" data-src="assets/live3d_house.mp4" data-poster="assets/live3d_house_poster.jpg"><span>4</span>House tour · OVO-S-Bench</button>
+    <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen_v2.mp4" data-poster="assets/live3d_kitchen_v2_poster.jpg"><span>1</span>Video 1 · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_shop_v2.mp4" data-poster="assets/live3d_shop_v2_poster.jpg"><span>2</span>Video 2 · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_walk_v2.mp4" data-poster="assets/live3d_walk_v2_poster.jpg"><span>3</span>Video 3 · OVO-S-Bench</button>
+    <button type="button" role="tab" data-src="assets/live3d_house.mp4" data-poster="assets/live3d_house_poster.jpg"><span>4</span>Video 4 · OVO-S-Bench</button>
   </div>
-    <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live3d_kitchen.mp4" poster="assets/live3d_kitchen_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory as a 3D point map on the right, and plan, retrieve and answer at each question"></video></div>
-    <figcaption>Recorded live runs: the memory is built on one GPU while Qwen3.5-9B answers on another. The stream is sped up until a question arrives, then plays in real time, and the clock shows the measured time from question to answer. The memory panel shows the accumulated point map with the camera path and current view. Objects of the latest detection are named, and objects in the question are marked red.</figcaption>
+    <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live3d_kitchen_v2.mp4" poster="assets/live3d_kitchen_v2_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory as a 3D point map on the right, and plan, retrieve and answer at each question"></video></div>
+    <figcaption><p>Recorded live runs of LiveSpace. Each video is streamed at its original playback rate, with online memory construction on one GPU and question answering by Qwen3.5-9B on another, running concurrently without pausing the stream. Every answer uses only what was observed up to its question. In the videos, playback is accelerated between questions and shown in real time while a question is answered, and the timer shows the measured latency from question to answer.</p><p>The memory panel shows the accumulated 3D point map, the camera trajectory and the current view. Recently detected objects are labeled, and objects referenced in the question are highlighted in red. Below it, each new object entry adds its crop to the object dictionary and every second adds a caption to the temporal index.</p></figcaption>
   </figure>
   <div class="stats s3">
-    <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">every module processes one second of video in under one second</div></div>
-    <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25 / 0.98 s mean response with the memory ready, UCS / OVO-S</div></div>
-    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 points over 32 uniform frames, UCS / OVO-S</div></div>
+    <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">Each module processes one second of video in under one second.</div></div>
+    <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25&nbsp;/&nbsp;0.98&nbsp;s mean response latency on UCS&nbsp;/&nbsp;OVO-S.</div></div>
+    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 percentage points over 32 uniform frames.</div></div>
   </div>
-  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Response time is the mean complete-response latency on one H200 with the memory ready at the question. In the recorded live runs, where the memory is built at the same time on another GPU, it is 1.7 s on average.</p>
+  <p class="stat-cap">Evaluated with the same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Benchmark latency measures the complete response time on one H200 GPU with memory available at query arrival. In concurrent live runs, the average end-to-end response latency is 1.7 s.</p>
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102107" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102134" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -860,7 +864,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 <section id="method" class="pp soft"><div class="wrap">
   <p class="kicker">Method</p>
   <h2>Build memory continuously, reason selectively.</h2>
-  <p class="sub ctr">LiveSpace separates continuous perception from query-time reasoning. While the stream arrives, it builds a spatial memory of the observed world. When a question arrives, it retrieves the temporal and spatial evidence it needs and answers.</p>
+  <p class="sub ctr">As an egocentric video stream arrives, LiveSpace incrementally maintains a structured memory of objects, their spatial histories, the camera trajectory and scene observations. At query time, it identifies the required visual and spatial evidence and assembles a compact context for a frozen MLLM. Both stages are causal. Memory construction keeps pace with the stream, and complete answers are delivered with low latency.</p>
   <div class="concept">
     <div class="cc-row"><div class="cc-lab">Continuous perception<small>every second, as frames arrive</small></div>
       <div class="cc-flow"><span class="cc-in">Video stream</span><span class="cc-arr">→</span><div class="cc-box"><b>Online spatial memory</b><div class="cc-chips"><span>Objects</span><span>Trajectory &amp; places</span><span>Temporal index</span></div></div></div></div>
@@ -874,8 +878,8 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
   <div class="stp" data-stp="mem" data-own>
     <div class="part-h"><div class="pl">1 · Online spatial memory construction</div><h3>Remembering the world as it unfolds</h3>
-      <p>As new observations arrive, LiveSpace updates a spatial memory of objects, places and past observations. Objects stay in memory after they leave the view, so spatial reasoning works across time and changing viewpoints.</p>
-      <div class="items"><div><b>Persistent objects</b><span>Object identities, 3D locations and movement histories across observations.</span></div><div><b>Trajectory and places</b><span>Where the user has been, and how the viewpoint has changed.</span></div><div><b>Temporal index</b><span>Every past second, indexed so relevant moments can be retrieved.</span></div></div></div>
+      <p>Objects leave the view as the user moves, but a question about them can come at any time. Parallel modules process every incoming second, and their outputs are kept in a shared metric 3D frame. Object instances are retained even when they are out of view, so spatial reasoning works across time and changing viewpoints.</p>
+      <div class="items"><div><b>Object dictionary</b><span>Persistent instances with their 3D locations and observation histories, grouped into stays and location changes.</span></div><div><b>Trajectory and places</b><span>Per-second camera poses and the places visited so far.</span></div><div><b>Temporal index</b><span>Per-second scene captions and their embeddings, along with frame embeddings.</span></div></div></div>
     <div class="mp mf" id="mp">
       <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183c.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
       <i class="mf-r" data-hl="0" style="left:2.22%;top:7.62%;width:94.45%;height:56.1%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:72.87%;width:21.11%;height:22.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:72.87%;width:36.11%;height:22.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:72.87%;width:33.67%;height:22.87%"></i>
@@ -906,7 +910,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
   <div class="stp" data-stp="rsn" data-own>
     <div class="part-h r"><div class="pl">2 · Query-aware reasoning</div><h3>Retrieve what matters, not everything seen.</h3>
-      <p>Different spatial questions need different evidence. Some can be answered from the current view, others need past observations, persistent object locations or the user's movement history. LiveSpace identifies what each question needs and builds a compact context for a frozen MLLM. No task-specific training is required.</p>
+      <p>Different questions require different evidence from the accumulated memory. Where a previously seen object lies relative to the user needs its stored 3D position and the current camera pose, while recalling a past interaction needs the visual observations from that moment. LiveSpace therefore plans, retrieves and answers with a frozen MLLM under a fixed answering-input budget, without task-specific training.</p>
       <div class="items"><div><b>Plan · What do we need to know?</b><span>The reasoning target, the relevant time span, the objects and the evidence sources.</span></div><div><b>Retrieve · Where is the evidence?</b><span>Relevant moments and spatial readouts from the accumulated memory.</span></div><div><b>Answer · Reason with a compact context.</b><span>One answer from the retrieved evidence, without processing the entire video history.</span></div></div></div>
     <div class="mp mf" id="rp">
       <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full_c.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
@@ -983,7 +987,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <div class="mb"><span>Embedding</span><span class="t"><i style="width:23%"></i></span><span>0.23 s</span></div>
     <div class="tw" style="margin-top:22px"><table>
       <thead><tr><th>While the memory is being built</th><th class="r">Stream lag</th><th class="r">Memory export</th><th class="r">QA processing</th><th class="r">Total (s)</th></tr></thead>
-      <tbody><tr><td>Four streams, 190 questions, three runs</td><td class="r">0.30</td><td class="r">0.31</td><td class="r">1.12</td><td class="r">1.73</td></tr></tbody></table></div>
+      <tbody><tr><td>Four streams, three runs, 190 latency measurements</td><td class="r">0.30</td><td class="r">0.31</td><td class="r">1.12</td><td class="r">1.73</td></tr></tbody></table></div>
     <p class="tcap">Mean complete-response latency in live runs, with memory construction and the answering MLLM on separate GPUs. Planning starts when the question arrives and may overlap with memory preparation.</p>
   </div>
 
