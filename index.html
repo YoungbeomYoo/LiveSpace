@@ -776,6 +776,16 @@ tr.grp td { background: var(--bg-soft); font-size: 12px; font-weight: 700; lette
 details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer; font-weight: 600; color: var(--fg); padding: 8px 0 }
 .h4t { margin: 14px 0 6px; font-size: 15px } table.full { font-size: 12px; white-space: nowrap } table.full th, table.full td { padding: 5px 7px } table.full th.c { text-align: center; border-bottom: 1px solid var(--line) } table.full td b { font-weight: 700 }
 .ax.ax-q { margin: 0 0 6px } .rf-ctx > .rf-h { margin-bottom: 4px }
+.mq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 860px; margin: 8px auto 0 }
+@media (max-width: 640px) { .mq { grid-template-columns: minmax(0, 1fr) } }
+.mq-c { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 18px; text-align: center; display: grid; justify-items: center; align-content: start; gap: 4px }
+.mq-c.m { border-top: 4px solid var(--mem) } .mq-c.r { border-top: 4px solid var(--rsnc) }
+.mq-i { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; margin-bottom: 6px }
+.mq-c.m .mq-i { color: var(--mem); background: var(--mem-soft) } .mq-c.r .mq-i { color: var(--rsnc); background: var(--rsn-soft) }
+.mq-c h3 { margin: 0; font-size: 20px; font-family: var(--f-head) } .mq-c .mq-s { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--muted) }
+.mq-c p:last-child { margin: 0; text-align: left; color: var(--fg); font-size: 15px; line-height: 1.55; max-width: none }
+.mq-arr { text-align: center; font-size: 26px; color: var(--muted); margin: 10px 0 2px }
+.mq-ls { text-align: center; display: grid; gap: 4px } .mq-ls b { font-family: var(--f-head); font-size: 30px; font-weight: 900; color: var(--name, var(--fg)) } .mq-ls span { color: var(--fg); font-size: 17px }
 </style>
 </head>
 <body>
@@ -799,7 +809,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <a class="btn" href="demo.html">Memory visualizer</a>
   </div>
   <p class="hook"><span class="hk-m">Remember as you go.</span> <span class="hk-r">Reason when asked.</span></p>
-  <p class="hook-s">For wearable assistants and embodied AI, spatial intelligence must operate as the world unfolds. LiveSpace continuously builds a spatial memory from an incoming video stream and retrieves only the evidence each question needs, answering in about one second on average.</p>
+  <p class="hook-s">A step toward real-time spatial intelligence for wearable and embodied AI. LiveSpace builds a spatial memory while the video streams in, and when a question arrives it retrieves only the evidence that question needs.</p>
   <figure class="teaser vsum" id="live">
     <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs">
     <button type="button" role="tab" class="on" data-src="assets/live3d_kitchen.mp4" data-poster="assets/live3d_kitchen_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
@@ -812,24 +822,26 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   </figure>
   <div class="stats s3">
     <div class="stat"><div class="v m">Every second</div><div class="l">Online memory update</div><div class="d">every module keeps up with the stream</div></div>
-    <div class="stat"><div class="v r">≈ 1 s</div><div class="l">Average response time</div><div class="d">1.25 / 0.98 s, UCS / OVO-S</div></div>
+    <div class="stat"><div class="v r">1.7 s</div><div class="l">Live response, question to answer</div><div class="d">mean over 190 questions while the memory is being built</div></div>
     <div class="stat"><div class="v">+5.5 / +7.9</div><div class="l">Accuracy gain (points)</div><div class="d">UCS / OVO-S, over 32 uniform frames</div></div>
   </div>
-  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Response time on one H200 with the memory ready at the question.</p>
+  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Live response from recorded live runs, with memory construction and the answering MLLM on separate GPUs.</p>
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102048" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102057" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
   <p class="kicker">Motivation</p>
-  <h2>Spatial intelligence cannot wait.</h2>
-  <p class="sub ctr">Wearable assistants and embodied agents operate in a continuously changing world. They must remember what they have seen, reason about objects beyond their current view, and respond while the world keeps moving. This needs a system that builds memory and reasons in real time.</p>
-  <div class="reqs">
-    <div class="req"><div class="rl">Remember</div><h3>Memory must keep up with the stream.</h3><p>Spatial knowledge is accumulated as the video arrives, rather than reconstructed from the entire video whenever a question arrives.</p></div>
-    <div class="req r"><div class="rl">Reason</div><h3>Reasoning must keep up with the user.</h3><p>When a question arrives, the system identifies and retrieves the evidence it needs without reprocessing its entire observation history.</p></div>
+  <h2>What does it take for AI to understand the world as it unfolds?</h2>
+  <p class="sub ctr">Wearable assistants and embodied agents act in a world that keeps changing. They need two abilities at once.</p>
+  <div class="mq">
+    <div class="mq-c m"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Remember continuously</h3><p class="mq-s">Online spatial memory</p><p>Spatial knowledge is accumulated as the video arrives, not rebuilt from the whole video at every question.</p></div>
+    <div class="mq-c r"><span class="mq-i"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><h3>Respond in real time</h3><p class="mq-s">Query-aware reasoning</p><p>A question reads only the evidence it needs, without reprocessing everything seen so far.</p></div>
   </div>
+  <div class="mq-arr" aria-hidden="true">↓</div>
+  <div class="mq-ls"><b>LiveSpace</b><span>A step toward real-time spatial intelligence for wearable and embodied AI.</span></div>
 </div></section>
 
 <section id="abstract" class="pp"><div class="wrap narrow">
@@ -923,7 +935,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   <h2>Better spatial reasoning, with real-time responses</h2>
   <div class="rtabs" role="tablist" aria-label="Results">
     <button type="button" role="tab" class="on" aria-selected="true" data-p="r-main">Main results</button>
-    <button type="button" role="tab" aria-selected="false" data-p="r-mem">Memory keeps up</button>
+    <button type="button" role="tab" aria-selected="false" data-p="r-mem">Online memory construction</button>
     <button type="button" role="tab" aria-selected="false" data-p="r-time">Response time</button>
     <button type="button" role="tab" aria-selected="false" data-p="r-comp">Memory × retrieval</button>
   </div>
@@ -968,7 +980,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   </div>
 
   <div class="rpane" id="r-time" role="tabpanel" hidden>
-    <h3>Can we answer in about one second?</h3>
+    <h3>How fast is an answer?</h3>
     <p class="sub">Reading only what the question needs keeps the answering input small. Lowering the answering-input budget from 12k to 4k tokens keeps accuracy and brings the mean response below one second on both benchmarks.</p>
     <div class="bud" role="group" aria-label="Answering-input budget"><button type="button" data-b="4k">4k</button><button type="button" data-b="6k">6k</button><button type="button" data-b="8k">8k</button><button type="button" class="on" data-b="12k">12k</button></div>
     <div class="budrow"><b>UCS-Bench</b><div><div class="v" data-k="0"></div><div class="l">accuracy (%)</div></div><div><div class="v" data-k="1"></div><div class="l">response time (s)</div><div class="tbar"><i data-k="1"></i></div></div><div><div class="v" data-k="2"></div><div class="l">answering input (tokens)</div></div></div>
