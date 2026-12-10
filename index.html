@@ -694,13 +694,76 @@ main [id="video"] { scroll-margin-top: 64px }
 .stp[data-stp=rsn] { --rsn: #3b4475 } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .stp[data-stp=rsn] { --rsn: #8e9ad8 } } :root[data-theme="dark"] .stp[data-stp=rsn] { --rsn: #8e9ad8 }
 .stp[data-stp=rsn] .stp-hl { border-color: var(--rsn); box-shadow: 0 0 0 4px color-mix(in srgb, var(--rsn) 18%, transparent) } .stp[data-stp=rsn] .mp-zoom { border-color: var(--rsn) }
 .stp[data-stp=rsn] .cd-b i { background: var(--rsn) } .stp[data-stp=rsn] .pl-c.scan { box-shadow: 0 0 0 2px var(--rsn); border-color: var(--rsn) }
+
+/* 12-12 restructure: hook, two requirements, concept diagram, result tabs */
+:root { --mem: #149a8c; --mem-soft: #e3f4f1; --rsnc: #3b4475; --rsn-soft: #e8eaf4 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f } }
+:root[data-theme="dark"] { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f }
+.hook { margin: 40px auto 0; text-align: center; font-family: var(--f-head); font-weight: 800; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance }
+.hook .hk-m { color: var(--mem) } .hook .hk-r { color: var(--rsnc) }
+.hook-s { margin: 14px auto 0; max-width: 68ch; text-align: center; color: var(--muted); font-size: 16px; line-height: 1.6 }
+.lv-tabs { justify-content: center }
+.stats.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin: 22px auto 0 }
+@media (max-width: 680px) { .stats.s3 { grid-template-columns: minmax(0, 1fr) } .stats.s3 .stat { border-left: 0; border-top: 1px solid var(--line) } .stats.s3 .stat:first-child { border-top: 0 } }
+.stats.s3 .stat .v.m { color: var(--mem) } .stats.s3 .stat .v.r { color: var(--rsnc) }
+.stat-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 10px auto 0; max-width: none }
+.reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px }
+@media (max-width: 760px) { .reqs { grid-template-columns: minmax(0, 1fr) } }
+.req { padding: 4px 0 0 18px; border-left: 4px solid var(--mem) } .req.r { border-left-color: var(--rsnc) }
+.req .rl { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mem) } .req.r .rl { color: var(--rsnc) }
+.req h3 { margin: 6px 0 8px; font-size: 19px } .req p { margin: 0; color: var(--muted); line-height: 1.6 }
+.concept { display: grid; gap: 12px; max-width: 960px; margin: 8px auto 0 }
+.cc-row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 18px; border-radius: 14px; background: var(--mem-soft) }
+.cc-row.r { background: var(--rsn-soft) }
+@media (max-width: 720px) { .cc-row { grid-template-columns: minmax(0, 1fr) } }
+.cc-lab { font-weight: 700; color: var(--mem) } .cc-row.r .cc-lab { color: var(--rsnc) } .cc-lab small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 2px }
+.cc-flow { display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; min-width: 0 } .cc-flow > * { flex: 0 0 auto } .cc-flow > .cc-box { flex: 0 1 auto; min-width: 0; flex-wrap: wrap } .cc-box b { flex-basis: 100% } .cc-box span { white-space: nowrap }
+@media (max-width: 720px) { .cc-flow { flex-wrap: wrap } }
+.cc-box, .cc-step, .cc-in { background: var(--card); border: 1.5px solid var(--mem); border-radius: 10px; padding: 8px 14px; font-weight: 600 }
+.cc-row.r .cc-step, .cc-row.r .cc-in { border-color: var(--rsnc) } .cc-in { font-weight: 500; border-style: dashed }
+.cc-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+.cc-box span { font-weight: 500; font-size: 13.5px; padding: 2px 10px; border-radius: 999px; background: var(--mem-soft) }
+.cc-arr { color: var(--muted); font-weight: 700 }
+.cc-note { text-align: center; color: var(--muted); font-size: 14px; margin: 4px 0 0; max-width: none }
+.ovfull { max-width: 960px; margin: 14px auto 0 } .ovfull summary { cursor: pointer; color: var(--muted); font-size: 14px; text-align: center }
+.part-h { margin: 44px 0 0 } .part-h .pl { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mem) }
+.part-h.r .pl { color: var(--rsnc) } .part-h h3 { margin: 4px 0 8px; font-size: 24px; font-family: var(--f-head) } .part-h > p { margin: 0; color: var(--muted); max-width: 78ch; line-height: 1.6 }
+.items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 16px 0 6px }
+@media (max-width: 820px) { .items { grid-template-columns: minmax(0, 1fr) } }
+.items > div { border-top: 2px solid var(--mem); padding-top: 10px } .part-h.r .items > div { border-top-color: var(--rsnc) }
+.items b { display: block; margin-bottom: 4px } .items span { color: var(--muted); font-size: 14.5px; line-height: 1.55 }
+.rtabs { display: flex; flex-wrap: wrap; gap: 4px 22px; border-bottom: 1px solid var(--line); margin: 8px 0 18px }
+.rtabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 10px 2px; margin-bottom: -1px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer }
+.rtabs button.on { color: var(--fg); border-bottom-color: var(--fg) }
+.rpane[hidden] { display: none !important } .rpane > h3 { margin: 0 0 6px; font-size: 20px } .rpane > .sub { margin-bottom: 16px }
+.gain { display: grid; gap: 14px; margin: 0 0 22px; max-width: 760px }
+.gain .g { display: grid; grid-template-columns: 120px minmax(0, 1fr) 56px; gap: 12px; align-items: center }
+.gain .g b { font-size: 14px } .gain .g em { font-style: normal; font-weight: 700; color: var(--good); text-align: right }
+.gain .bars { display: grid; gap: 4px } .gain .bar { height: 18px; border-radius: 4px; background: var(--bar); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 12px; font-weight: 600; min-width: 48px }
+.gain .bar.o { background: var(--rsnc); color: #fff }
+.gain-l { display: flex; gap: 16px; font-size: 13px; color: var(--muted) } .gain-l i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--bar); margin-right: 6px; vertical-align: -1px } .gain-l i.o { background: var(--rsnc) }
+.kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px }
+@media (max-width: 640px) { .kv { grid-template-columns: minmax(0, 1fr) } }
+.kv > div { border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; background: var(--card) }
+.kv .v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums } .kv .l { color: var(--muted); font-size: 13.5px; margin-top: 4px }
+.mb { display: grid; grid-template-columns: 130px minmax(0, 1fr) 56px; gap: 10px; align-items: center; margin: 6px 0; font-size: 14px }
+.mb .t { height: 14px; border-radius: 3px; background: var(--bar); position: relative } .mb .t i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--mem) }
+.mb .t::after { content: ""; position: absolute; left: 100%; top: -4px; bottom: -4px; border-left: 2px dashed var(--muted) }
+.mb span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.bud { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; margin-bottom: 14px }
+.bud button { border: 0; background: none; border-radius: 999px; padding: 6px 16px; font: inherit; font-weight: 600; color: var(--muted); cursor: pointer }
+.bud button.on { background: var(--fg); color: var(--bg) }
+.budrow { display: grid; grid-template-columns: 120px repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; padding: 12px 0; border-top: 1px solid var(--line) }
+@media (max-width: 640px) { .budrow { grid-template-columns: repeat(3, minmax(0, 1fr)) } .budrow > b { grid-column: 1 / -1 } }
+.budrow .v { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums } .budrow .l { color: var(--muted); font-size: 12.5px }
+.tbar { height: 8px; border-radius: 4px; background: var(--bar); margin-top: 6px; position: relative } .tbar i { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--rsnc); transition: width .3s }
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#video">Video</a><a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#results">Results</a><a href="#live">Live demo</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#live">Live demo</a><a href="#video">Video</a><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demo">Demo</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -716,61 +779,65 @@ main [id="video"] { scroll-margin-top: 64px }
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
     <a class="btn" href="demo.html">Interactive demo</a>
   </div>
-  <div class="tldr2"><b class="tag">TL;DR</b><p>Streaming spatial video QA needs a spatial memory, and an answer <b class="hl">the moment a question arrives</b>. LiveSpace <b class="hl">builds its spatial memory online, every second</b>, and answers <b class="hl">in about one second</b>.</p></div>
-  <figure class="teaser vsum" id="video">
-    <div class="vbox"><video src="assets/video_summary.mp4?v=12101955" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div>
+  <p class="hook"><span class="hk-m">Remember as you go.</span> <span class="hk-r">Reason when asked.</span></p>
+  <p class="hook-s">For wearable assistants and embodied AI, spatial intelligence must operate as the world unfolds. LiveSpace continuously builds a spatial memory from an incoming video stream and retrieves only the evidence each question needs, answering in about one second on average.</p>
+  <figure class="teaser vsum" id="live">
+    <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs">
+    <button type="button" role="tab" class="on" data-src="assets/live_run.mp4" data-poster="assets/live_run_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
+    <button type="button" role="tab" data-src="assets/live_run_ovo.mp4" data-poster="assets/live_run_ovo_poster.jpg"><span>2</span>House tour · OVO-S-Bench</button>
+  </div>
+    <div class="vbox" style="margin-top:14px"><video id="lv-video" src="assets/live_run.mp4" poster="assets/live_run_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory on the right, and plan, retrieve and answer at each question"></video></div>
+    <figcaption>Recorded live runs: the memory is built on one GPU while Qwen3.5-9B answers on another. The stream is sped up until a question arrives, then plays in real time, and the clock shows the measured time from question to answer.</figcaption>
   </figure>
+  <div class="stats s3">
+    <div class="stat"><div class="v m">Every second</div><div class="l">Online memory update</div><div class="d">every module keeps up with the stream</div></div>
+    <div class="stat"><div class="v r">≈ 1 s</div><div class="l">Average response time</div><div class="d">1.25 / 0.98 s, UCS / OVO-S</div></div>
+    <div class="stat"><div class="v">+5.5 / +7.9</div><div class="l">Accuracy gain (points)</div><div class="d">UCS / OVO-S, over 32 uniform frames</div></div>
+  </div>
+  <p class="stat-cap">Same frozen Qwen3.5-9B on UCS-Bench and OVO-S-Bench. Response time on one H200 with the memory ready at the question.</p>
 </div></section>
 
-<section class="ov"><div class="wrap">
-  <h2 class="ctr">Contributions</h2>
-  <div class="pillars">
-    <div class="pillar"><span class="pn">1</span><h3>Online spatial memory</h3><p>Five modules run on the RGB stream every second and fill an <b>object dictionary</b>, a <b>trajectory with places</b> and a <b>temporal index</b>. Only frames up to the question time are used.</p></div>
-    <div class="pillar"><span class="pn">2</span><h3>Query-aware reasoning</h3><p>A frozen Qwen3.5-9B <b>plans which components a question needs</b>, retrieves them and answers. Nothing is trained.</p></div>
-    <div class="pillar"><span class="pn">3</span><h3>A small answering input</h3><p>Every answer fits a <b>12k-token budget</b>, and the mean response time stays <b>around one second</b> on one H200. Accuracy holds <b>even at 4k</b>.</p></div>
-  </div>
-  <div class="stats">
-    <div class="stat"><div class="v">46.84</div><div class="l">UCS-Bench accuracy</div><div class="d">8,114 questions</div></div>
-    <div class="stat"><div class="v">53.88</div><div class="l">OVO-S-Bench accuracy</div><div class="d">1,722 questions</div></div>
-    <div class="stat"><div class="v">7.1k / 3.8k</div><div class="l">Answering input tokens</div><div class="d">mean, UCS / OVO-S</div></div>
-    <div class="stat"><div class="v">1.25 / 0.98 s</div><div class="l">Response time</div><div class="d">mean on one H200, UCS / OVO-S</div></div>
-  </div>
+<section id="video" class="pp soft"><div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>LiveSpace in three minutes</h2>
+  <figure class="teaser vsum"><div class="vbox"><video src="assets/video_summary.mp4?v=12102002" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
   <p class="kicker">Motivation</p>
-  <h2>Why a memory built on the stream, and a 12k-token answer</h2>
-  <div class="pillars">
-    <div class="pillar"><span class="pn">1</span><h3>The answer is needed now</h3><p>A wearable assistant or a robot cannot wait while the stream moves on, and response time grows with the input. Flash-VStream answers in about one second with at most 12k tokens, so LiveSpace bounds <b>every answering input to B = 12k tokens</b>, text included. The benchmark default of 64 / 128 uniform frames reaches 16.7k / 27.0k tokens.</p></div>
-    <div class="pillar"><span class="pn">2</span><h3>So the memory is built before the question</h3><p>Object locations, their histories, the camera path and a searchable index are kept as frames arrive, so at question time the memory is only read. Its readouts are short and informative: <b>memory alone, with no frames, scores 43.1</b> on UCS-Bench, above 32 uniform frames (41.3).</p></div>
-    <div class="pillar"><span class="pn">3</span><h3>And each question reads only what it needs</h3><p>A plan picks the sources, so the input stays small. Lowering B from 12k to 4k keeps accuracy within 0.3 points while the response drops to <b>0.93 / 0.86 s</b>. 12k is the real-time bound, not a tuned setting.</p></div>
+  <h2>Spatial intelligence cannot wait.</h2>
+  <p class="sub ctr">Wearable assistants and embodied agents operate in a continuously changing world. They must remember what they have seen, reason about objects beyond their current view, and respond while the world keeps moving. This needs a system that builds memory and reasons in real time.</p>
+  <div class="reqs">
+    <div class="req"><div class="rl">Remember</div><h3>Memory must keep up with the stream.</h3><p>Spatial knowledge is accumulated as the video arrives, rather than reconstructed from the entire video whenever a question arrives.</p></div>
+    <div class="req r"><div class="rl">Reason</div><h3>Reasoning must keep up with the user.</h3><p>When a question arrives, the system identifies and retrieves the evidence it needs without reprocessing its entire observation history.</p></div>
   </div>
-  <div class="tw" style="max-width:760px;margin:22px auto 0"><table>
-    <thead><tr><th>B</th><th class="r">UCS acc.</th><th class="r">Tokens</th><th class="r">Time (s)</th><th class="r">OVO-S acc.</th><th class="r">Tokens</th><th class="r">Time (s)</th></tr></thead>
-    <tbody>
-      <tr class="ours"><td>12k</td><td class="r">46.8</td><td class="r">7.1k</td><td class="r">1.25</td><td class="r">53.88</td><td class="r">3.8k</td><td class="r">0.98</td></tr>
-      <tr><td>8k</td><td class="r">46.7</td><td class="r">6.0k</td><td class="r">1.15</td><td class="r">53.83</td><td class="r">3.8k</td><td class="r">0.96</td></tr>
-      <tr><td>6k</td><td class="r">47.0</td><td class="r">4.7k</td><td class="r">1.05</td><td class="r">54.00</td><td class="r">3.2k</td><td class="r">0.94</td></tr>
-      <tr><td>4k</td><td class="r">47.1</td><td class="r">3.2k</td><td class="r">0.93</td><td class="r">53.84</td><td class="r">2.2k</td><td class="r">0.86</td></tr>
-    </tbody></table></div>
-  <p class="tcap" style="max-width:760px;margin-inline:auto"><b>Sensitivity to the answering-input budget.</b> Plans and selected windows are fixed, and at least four frames are kept per question. Tokens and time are means over 1,199 questions on one H200.</p>
 </div></section>
 
 <section id="abstract" class="pp"><div class="wrap narrow">
   <p class="kicker">Abstract</p>
-  <h2>Spatial questions on a live stream need persistent spatial memory</h2>
+  <h2>Spatial intelligence beyond the current view</h2>
   <p class="abs">Wearable assistants and embodied robots must answer spatial questions from continuous video streams, including questions about objects and places no longer in view. Processing the entire observation history for each query is impractical, while uniform frame sampling may miss relevant observations. Moreover, retrieving visual evidence alone may not provide the persistent spatial information needed to reason across time and changing viewpoints. We present <b>LiveSpace</b>, a training-free framework that combines online spatial memory construction with query-aware reasoning. As video arrives, LiveSpace uses monocular geometry and object detection to incrementally build a spatial memory of persistent 3D object instances, their spatial histories, and camera trajectories, alongside a temporal index of scene observations. At query time, a plan–retrieve–answer procedure identifies the evidence required by each question, retrieves relevant temporal windows and spatial memory readouts, and assembles them into a compact context for a frozen MLLM under a bounded answering-input budget. Experiments on UCS-Bench and OVO-S-Bench show that LiveSpace improves accuracy over uniform frame sampling with the same frozen MLLM, while supporting online memory construction at the incoming stream rate and low-latency responses. Further analyses show that temporal evidence retrieval and persistent spatial memory provide complementary benefits for spatial reasoning.</p>
 </div></section>
 
 <section id="method" class="pp soft"><div class="wrap">
   <p class="kicker">Method</p>
-  <h2>Build the memory online, read only what the question needs</h2>
-  <p class="sub">Two parts run on the same stream. The memory is built every second, before any question. Reasoning runs only when a question arrives at t<sub>q</sub>, on the memory up to t<sub>q</sub>. Press play or pick a step below.</p>
+  <h2>Build memory continuously, reason selectively.</h2>
+  <p class="sub ctr">LiveSpace separates continuous perception from query-time reasoning. While the stream arrives, it builds a spatial memory of the observed world. When a question arrives, it retrieves the temporal and spatial evidence it needs and answers.</p>
+  <div class="concept">
+    <div class="cc-row"><div class="cc-lab">Continuous perception<small>every second, as frames arrive</small></div>
+      <div class="cc-flow"><span class="cc-in">Video stream</span><span class="cc-arr">→</span><div class="cc-box"><b>Online spatial memory</b><span>Objects</span><span>Trajectory &amp; places</span><span>Temporal index</span></div></div></div>
+    <div class="cc-row r"><div class="cc-lab">Query-time reasoning<small>when a question arrives</small></div>
+      <div class="cc-flow"><span class="cc-in">Question at t<sub>q</sub></span><span class="cc-arr">→</span><span class="cc-step">Plan</span><span class="cc-arr">→</span><span class="cc-step">Retrieve</span><span class="cc-arr">→</span><span class="cc-step">Answer</span></div></div>
+    <p class="cc-note">Retrieve reads only the evidence the question needs from the memory.</p>
+  </div>
+  <details class="ovfull"><summary>Full overview figure</summary>
   <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4_site.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
-    <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
+    <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure></details>
 
   <div class="stp" data-stp="mem" data-own>
-    <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
+    <div class="part-h"><div class="pl">1 · Online spatial memory construction</div><h3>Remembering the world as it unfolds</h3>
+      <p>As new observations arrive, LiveSpace updates a spatial memory of objects, places and past observations. Objects stay in memory after they leave the view, so spatial reasoning works across time and changing viewpoints.</p>
+      <div class="items"><div><b>Persistent objects</b><span>Object identities, 3D locations and movement histories across observations.</span></div><div><b>Trajectory and places</b><span>Where the user has been, and how the viewpoint has changed.</span></div><div><b>Temporal index</b><span>Every past second, indexed so relevant moments can be retrieved.</span></div></div></div>
     <div class="mp mf" id="mp">
       <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183b.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
       <i class="mf-r" data-hl="0" style="left:2.22%;top:7.29%;width:94.45%;height:58.02%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:74.05%;width:21.11%;height:21.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:74.05%;width:36.11%;height:21.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:74.05%;width:33.67%;height:21.87%"></i>
@@ -800,7 +867,9 @@ main [id="video"] { scroll-margin-top: 64px }
   </div>
 
   <div class="stp" data-stp="rsn" data-own>
-    <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3></div>
+    <div class="part-h r"><div class="pl">2 · Query-aware reasoning</div><h3>Retrieve what matters, not everything seen.</h3>
+      <p>Different spatial questions need different evidence. Some can be answered from the current view, others need past observations, persistent object locations or the user's movement history. LiveSpace identifies what each question needs and builds a compact context for a frozen MLLM. No task-specific training is required.</p>
+      <div class="items"><div><b>Plan · What do we need to know?</b><span>The reasoning target, the relevant time span, the objects and the evidence sources.</span></div><div><b>Retrieve · Where is the evidence?</b><span>Relevant moments and spatial readouts from the accumulated memory.</span></div><div><b>Answer · Reason with a compact context.</b><span>One answer from the retrieved evidence, without processing the entire video history.</span></div></div></div>
     <div class="mp mf" id="rp">
       <div class="mf-fig"><img class="mf-img" id="rp-img" src="assets/method/rsn_full_b.jpg" alt="Query-aware reasoning panel of Figure 2: plan, retrieve (temporal evidence retrieval and spatial memory readout), and answer with the frozen MLLM.">
       <i class="mf-r" data-hl="0" style="left:1.25%;top:9.5%;width:68.75%;height:30.1%"></i><i class="mf-r" data-hl="1" style="left:1.25%;top:40.6%;width:68.75%;height:56.1%"></i><i class="mf-r" data-hl="2" style="left:73.1%;top:10.3%;width:24.5%;height:86.4%"></i>
@@ -832,7 +901,22 @@ main [id="video"] { scroll-margin-top: 64px }
 
 <section id="results" class="pp"><div class="wrap">
   <p class="kicker">Results</p>
-  <h2>Higher accuracy with the same frozen MLLM, within the token budget</h2>
+  <h2>Better spatial reasoning, with real-time responses</h2>
+  <div class="rtabs" role="tablist" aria-label="Results">
+    <button type="button" role="tab" class="on" aria-selected="true" data-p="r-main">Main results</button>
+    <button type="button" role="tab" aria-selected="false" data-p="r-mem">Memory keeps up</button>
+    <button type="button" role="tab" aria-selected="false" data-p="r-time">Response time</button>
+    <button type="button" role="tab" aria-selected="false" data-p="r-comp">Memory × retrieval</button>
+  </div>
+
+  <div class="rpane" id="r-main" role="tabpanel">
+    <h3>Does remembering more improve reasoning?</h3>
+    <p class="sub">LiveSpace improves spatial reasoning over uniform frame sampling with the same frozen MLLM.</p>
+    <div class="gain">
+      <div class="g"><b>UCS-Bench</b><div class="bars"><div class="bar" style="width:68.8%">41.3</div><div class="bar o" style="width:78.0%">46.8</div></div><em>+5.5</em></div>
+      <div class="g"><b>OVO-S-Bench</b><div class="bars"><div class="bar" style="width:76.7%">46.0</div><div class="bar o" style="width:89.8%">53.9</div></div><em>+7.9</em></div>
+      <div class="gain-l"><span><i></i>Uniform 32 frames</span><span><i class="o"></i>LiveSpace</span><span>Accuracy (%), same frozen Qwen3.5-9B</span></div>
+    </div>
   <div class="rgrid">
     <figure class="pfig"><div class="fig"><img src="assets/paper/teaser_plot_1116p.png" alt="Accuracy against answering-input tokens per query: more uniform frames barely help, LiveSpace is higher within the 12k budget" loading="lazy"></div>
       <figcaption><b>Accuracy vs. input tokens per query.</b> With the same frozen Qwen3.5-9B, more uniform frames barely help and soon exceed the 12k-token budget, while LiveSpace answers from a causally built memory within the budget.</figcaption></figure>
@@ -852,32 +936,64 @@ main [id="video"] { scroll-margin-top: 64px }
       <p class="tcap"><b>Main results (excerpt).</b> Overall accuracy (%) on UCS-Bench (8,114 questions) and OVO-S-Bench (1,722 questions, mean of 12 subtasks). Tokens and time are means over a fixed pool of 1,199 questions, UCS / OVO-S, on one H200. DAAAM and ReMEmbR add their memory to the same 32 uniform frames. Numbers are those of the paper. The released code scores 46.88 and 53.93.</p>
     </div>
   </div>
-  <h3 class="h3x ctr2">Qualitative results</h3>
-  <figure class="pfig"><div class="fig"><img src="assets/paper/qual3.jpg" alt="Three questions from the same kitchen stream with the evidence windows and memory sources LiveSpace selected" loading="lazy"></div>
-    <figcaption><b>Qualitative results on UCS-Bench.</b> Three questions from the same kitchen stream illustrate question-aware temporal and spatial evidence retrieval. Each panel shows the evidence windows selected by LiveSpace and the requested memory sources. LiveSpace answers all three questions correctly, whereas the 32-frame uniform baseline gives incorrect answers.</figcaption></figure>
-</div></section>
-
-<section id="live" class="pp soft"><div class="wrap">
-  <p class="kicker">Live demo</p>
-  <h2 class="ctr">Answered while the stream plays</h2>
-  <p class="sub ctr">Recorded live runs, with the memory modules on one GPU and Qwen3.5-9B on another. The stream is sped up until a question arrives. From then on it plays in real time, so the memory keeps growing while the answer is computed, and the clock shows the measured time from question to answer.</p>
-  <div class="stp-tabs lv-tabs" role="tablist" aria-label="Live runs" style="justify-content:center">
-    <button type="button" role="tab" class="on" data-src="assets/live_run.mp4" data-poster="assets/live_run_poster.jpg"><span>1</span>Kitchen · UCS-Bench</button>
-    <button type="button" role="tab" data-src="assets/live_run_ovo.mp4" data-poster="assets/live_run_ovo_poster.jpg"><span>2</span>House tour · OVO-S-Bench</button>
   </div>
-  <figure class="teaser vsum" style="margin-top:18px">
-    <div class="vbox"><video id="lv-video" src="assets/live_run.mp4" poster="assets/live_run_poster.jpg" controls muted playsinline preload="metadata" aria-label="Live run: the stream on the left, the online spatial memory on the right, and plan, retrieve and answer at each question"></video></div>
-    <figcaption>All shown answers are correct. Kitchen: three questions the 32-uniform-frame baseline gets wrong. House tour: one fast answer the baseline also gets right, and three it gets wrong.</figcaption>
-  </figure>
+
+  <div class="rpane" id="r-mem" role="tabpanel" hidden>
+    <h3>Can memory keep up with the stream?</h3>
+    <p class="sub">All modules run in parallel on one H200 GPU on four streams. Every module processes one second of the stream in less than one second, and the delay does not grow over the streams.</p>
+    <div class="kv"><div><div class="v">5,608 s</div><div class="l">Evaluated streaming duration, four video streams</div></div>
+      <div><div class="v">0.56 s</div><div class="l">Memory up to t<sub>q</sub> ready after the question arrives (median, at most 1.5 s)</div></div></div>
+    <p class="tcap" style="margin:0 0 6px"><b>Computation per second of incoming video.</b> The dashed line is one second. Modules run in parallel, so these are not added up.</p>
+    <div class="mb"><span>Depth &amp; pose</span><span class="t"><i style="width:64%"></i></span><span>0.64 s</span></div>
+    <div class="mb"><span>Detection</span><span class="t"><i style="width:11%"></i></span><span>0.11 s</span></div>
+    <div class="mb"><span>Crop features</span><span class="t"><i style="width:2%"></i></span><span>0.02 s</span></div>
+    <div class="mb"><span>Caption</span><span class="t"><i style="width:17%"></i></span><span>0.17 s</span></div>
+    <div class="mb"><span>Embedding</span><span class="t"><i style="width:23%"></i></span><span>0.23 s</span></div>
+    <div class="tw" style="margin-top:22px"><table>
+      <thead><tr><th>While the memory is being built</th><th class="r">Stream lag</th><th class="r">Memory export</th><th class="r">QA processing</th><th class="r">Total (s)</th></tr></thead>
+      <tbody><tr><td>Four streams, 190 questions, three runs</td><td class="r">0.30</td><td class="r">0.31</td><td class="r">1.12</td><td class="r">1.73</td></tr></tbody></table></div>
+    <p class="tcap">Mean complete-response latency in live runs, with memory construction and the answering MLLM on separate GPUs. Planning starts when the question arrives and may overlap with memory preparation.</p>
+  </div>
+
+  <div class="rpane" id="r-time" role="tabpanel" hidden>
+    <h3>Can we answer in about one second?</h3>
+    <p class="sub">Reading only what the question needs keeps the answering input small. Lowering the answering-input budget from 12k to 4k tokens keeps accuracy and brings the mean response below one second on both benchmarks.</p>
+    <div class="bud" role="group" aria-label="Answering-input budget"><button type="button" data-b="4k">4k</button><button type="button" data-b="6k">6k</button><button type="button" data-b="8k">8k</button><button type="button" class="on" data-b="12k">12k</button></div>
+    <div class="budrow"><b>UCS-Bench</b><div><div class="v" data-k="0"></div><div class="l">accuracy (%)</div></div><div><div class="v" data-k="1"></div><div class="l">response time (s)</div><div class="tbar"><i data-k="1"></i></div></div><div><div class="v" data-k="2"></div><div class="l">answering input (tokens)</div></div></div>
+    <div class="budrow"><b>OVO-S-Bench</b><div><div class="v" data-k="3"></div><div class="l">accuracy (%)</div></div><div><div class="v" data-k="4"></div><div class="l">response time (s)</div><div class="tbar"><i data-k="4"></i></div></div><div><div class="v" data-k="5"></div><div class="l">answering input (tokens)</div></div></div>
+    <p class="tcap">Plans and selected windows are fixed across budgets, and at least four frames are kept per question. Means over 1,199 questions on one H200, with the memory available when the question arrives. Time bars span 0 to 1.5 s.</p>
+  </div>
+
+  <div class="rpane" id="r-comp" role="tabpanel" hidden>
+    <h3>Temporal retrieval and spatial memory help each other</h3>
+    <p class="sub">Spatial memory adds accuracy to every frame setting, including oracle frames from the annotated evidence. Retrieval and memory together give the best result within the 12k budget.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Frames</th><th class="r"># Frames</th><th class="r">UCS w/o memory</th><th class="r">UCS w/ memory</th><th class="r">OVO-S w/o memory</th><th class="r">OVO-S w/ memory</th></tr></thead>
+      <tbody>
+        <tr class="dim"><td>Oracle</td><td class="r">≤64 / ≤128</td><td class="r">48.6</td><td class="r">50.7</td><td class="r">51.66</td><td class="r">55.13</td></tr>
+        <tr><td>None</td><td class="r">0</td><td class="r">–</td><td class="r">43.1</td><td class="r">–</td><td class="r">46.68</td></tr>
+        <tr><td>Recent</td><td class="r">4</td><td class="r">40.7</td><td class="r">43.7</td><td class="r">44.78</td><td class="r">49.15</td></tr>
+        <tr><td>Uniform</td><td class="r">32</td><td class="r">41.3</td><td class="r">44.5</td><td class="r">46.00</td><td class="r">49.05</td></tr>
+        <tr class="ours"><td>Retrieved (LiveSpace)</td><td class="r">≤32</td><td class="r">45.1</td><td class="r">46.8</td><td class="r">47.35</td><td class="r">53.88</td></tr>
+      </tbody></table></div>
+    <p class="tcap">Accuracy (%). Oracle samples the annotated evidence intervals at 1 fps up to the default frame budget and may exceed the 12k-token budget. The other rows stay within it.</p>
+  </div>
+
+  <h3 class="h3x ctr2">Different questions, different evidence</h3>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/qual3.jpg" alt="Three questions from the same kitchen stream with the evidence windows and memory sources LiveSpace selected" loading="lazy"></div>
+    <figcaption><b>Different questions, different evidence.</b> Three questions on the same kitchen stream. Each panel shows the evidence windows and memory sources LiveSpace selected. LiveSpace answers all three correctly, 32 uniform frames answer none.</figcaption></figure>
 </div></section>
 
-<section id="demo" class="pp" style="border-bottom:0"><div class="wrap">
+<section id="demo" class="pp soft" style="border-bottom:0"><div class="wrap">
   <p class="kicker">Interactive demo</p>
-  <h2 class="ctr">Follow the method on five real streams</h2>
-  <p class="sub ctr">Every second of memory construction, and for every question the plan, the retrieved windows, the memory readouts and what reaches the answering MLLM. On its own page, because it loads the streams' data.</p>
+  <h2 class="ctr">Explore LiveSpace in action</h2>
+  <p class="sub ctr">Follow how LiveSpace builds spatial memory over time, identifies the evidence each question needs, and reasons over past observations and persistent spatial knowledge. Explore five video streams and inspect the complete reasoning behind each answer.</p>
   <p class="ctr" style="margin-top:22px"><a class="btn" href="demo.html">Open the interactive demo →</a></p>
 </div></section>
 </main>
+<script>(function(){var bs=document.querySelectorAll(".rtabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);document.getElementById(x.dataset.p).hidden=!on})})});
+var D={"4k":[47.1,0.93,"3.2k",53.84,0.86,"2.2k"],"6k":[47.0,1.05,"4.7k",54.00,0.94,"3.2k"],"8k":[46.7,1.15,"6.0k",53.83,0.96,"3.8k"],"12k":[46.8,1.25,"7.1k",53.88,0.98,"3.8k"]},P=document.getElementById("r-time");if(!P)return;var bb=P.querySelectorAll(".bud button");function set(k){var d=D[k];bb.forEach(function(x){x.classList.toggle("on",x.dataset.b===k)});P.querySelectorAll(".v[data-k]").forEach(function(e){var i=+e.dataset.k,v=d[i];e.textContent=typeof v==="number"?(i===1||i===4?v.toFixed(2)+" s":(i===3?v.toFixed(2):v.toFixed(1))):v});P.querySelectorAll(".tbar i").forEach(function(e){e.style.width=(d[+e.dataset.k]/1.5*100)+"%"})}
+bb.forEach(function(x){x.addEventListener("click",function(){set(x.dataset.b)})});set("12k")})();</script>
 <footer>LiveSpace · <a href="https://github.com/YoungbeomYoo/LiveSpace">github.com/YoungbeomYoo/LiveSpace</a></footer>
 
 <script>(function(){var top=document.querySelector(".top"),h=document.querySelector(".h2o-t");if(top&&h&&"IntersectionObserver"in window){new IntersectionObserver(function(e){top.classList.toggle("show",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)}).observe(h)}else if(top){top.classList.add("show")}
