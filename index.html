@@ -654,6 +654,15 @@ main [id="video"] { scroll-margin-top: 64px }
 .mf .rp-stage .rp-pop { align-content: start; gap: 10px; padding: 14px 18px; max-width: 980px }
 .mf .zl { width: 900px } .mf .zt { width: 1000px }
 .mf-live .mp-m { box-shadow: 0 0 0 2px color-mix(in srgb, var(--teal) 30%, transparent); border-color: var(--teal) }
+/* 12-10 tighter dict / traj / tidx popups */
+.mf .zt { width: auto; grid-template-columns: repeat(2, max-content) } .mf .zr { grid-template-columns: 26px max-content max-content max-content } .mf .zc span { overflow: visible }
+.mf .zr > span:nth-child(2) { max-width: 120px }
+.mf .zst { grid-template-columns: repeat(4, max-content); gap: 6px }
+.mf .zg { grid-template-columns: 400px 390px; gap: 8px; align-items: stretch } .mf .zmap svg { width: 384px; height: 262px } .mf .zpc { align-content: start } .mf .zpc img { max-height: none; width: 100%; height: auto } .mf .zpc .ptag { display: inline; padding: 0 7px; font-size: 11px }
+.mf .zl { width: auto } .mf .zl li { grid-template-columns: 44px max-content max-content; gap: 14px } .mf .zl li span { overflow: visible } .mf .zf { max-width: 760px }
+.mf .zr { grid-template-columns: 26px 118px 262px 70px } .mf .zr em { justify-self: end }
+.mf .zmap svg { height: 228px } .mf .zpc img { height: 228px; width: 100%; object-fit: contain }
+.mf .zl li { grid-template-columns: 44px 580px max-content } .mf .zl li span { overflow: hidden; text-overflow: ellipsis }
 </style>
 </head>
 <body>
@@ -901,8 +910,8 @@ function bigDict(){var m=D.m,t=D.ts,s=D.sec[D.sec.length-1],nn=m.rows.filter(fun
  h+='</div><div class="zst" style="animation-delay:'+(0.4+m.rows.length*0.32).toFixed(2)+'s">'+tile(s.ent,"entries so far")+tile(s.seen,"entries observed this second")+tile(nn,"new entries this second")+tile(s.obs.toLocaleString("en-US"),"linked detections so far")+"</div>";
  zoom(1,h)}
 function bigTraj(){var t=D.ts,s=D.sec[D.sec.length-1];
- var h='<div class="zh"><b class="c-traj">Trajectory &amp; places</b> with the entries on the map <span>t = '+t+' s · built from the DA3 camera pose of every second and the room word of every caption</span></div><div class="zg"><div class="zb zmap"><svg id="zmap" aria-hidden="true"></svg><div class="zk"><i class="k1"></i>camera now <i class="k2"></i>entry (last seen position) <i class="k3"></i>observed this second · path colour = place</div></div>'+
- '<div class="zin"><div class="zb"><b>From depth &amp; pose</b><img src="'+M+"pc/"+pad(t)+'.jpg" alt=""><span>camera pose at '+t+' s added to the path</span></div><div class="zb"><b>From the caption</b><span>“'+esc(s.cap)+'”</span><span class="ptag">place: '+esc(s.room)+'</span></div><div class="zb"><div class="zbar"><i style="width:100%"></i></div><span><i class="pd"></i>kitchen · visits so far: kitchen 0–'+t+" s</span></div></div></div>";
+ var h='<div class="zh"><b class="c-traj">Trajectory &amp; places</b> with the entries on the map <span>t = '+t+' s · camera pose of every second from DA3, place name from the caption</span></div><div class="zg"><div class="zb zmap"><svg id="zmap" aria-hidden="true"></svg><div class="zk"><i class="k1"></i>camera now <i class="k2"></i>entry (last seen position) <i class="k3"></i>observed this second</div></div>'+
+ '<div class="zb zpc"><b>From depth &amp; pose</b><img src="'+M+"pc/"+pad(t)+'.jpg" alt="Points, camera path and the camera at '+t+' s"><span>place: <span class="ptag">'+esc(s.room)+"</span> from the caption, visited 0–"+t+" s</span></div></div>";
  zoom(2,h);map($("zmap"),460,330,true)}
 function bigTidx(){var t=D.ts,rows="";D.tidx.forEach(function(r,i){rows+='<li class="'+(r[0]===t?"nw":"")+'" style="animation-delay:'+(0.2+i*0.12).toFixed(2)+'s"><b>'+r[0]+" s</b><span>"+esc(r[1])+'</span><em>frame + caption embeddings</em></li>'});
  var h='<div class="zh"><b class="c-tidx">Temporal index</b> around this second <span>t = '+t+' s · one entry per second, only seconds up to t</span></div><ol class="zl">'+rows+'</ol><p class="zf">Each second stores its caption and two 1,024-d embeddings (frame and caption, Qwen3-VL-Embedding). At question time, the question and options are embedded and compared with every second up to t<sub>q</sub> to propose candidate windows (step 2 of reasoning).</p>';
