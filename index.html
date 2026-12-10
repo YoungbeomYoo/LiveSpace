@@ -657,7 +657,7 @@ main [id="video"] { scroll-margin-top: 64px }
 /* 12-10 tighter dict / traj / tidx popups */
 .mf .zt { width: auto; grid-template-columns: repeat(2, max-content) } .mf .zr { grid-template-columns: 26px max-content max-content max-content } .mf .zc span { overflow: visible }
 .mf .zr > span:nth-child(2) { max-width: 120px }
-.mf .zst { grid-template-columns: repeat(4, max-content); gap: 6px }
+.mf .zst { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px } .mf .zs { justify-content: center }   /* 12-12 user: the bottom row spans the card, centred */
 .mf .zg { grid-template-columns: 400px 390px; gap: 8px; align-items: stretch } .mf .zmap svg { width: 384px; height: 262px } .mf .zpc { align-content: start } .mf .zpc img { max-height: none; width: 100%; height: auto } .mf .zpc .ptag { display: inline; padding: 0 7px; font-size: 11px }
 .mf .zl { width: auto } .mf .zl li { grid-template-columns: 44px max-content max-content; gap: 14px } .mf .zl li span { overflow: visible } .mf .zf { max-width: 760px }
 .mf .zr { grid-template-columns: 26px 118px 262px 70px } .mf .zr em { justify-self: end }
@@ -802,7 +802,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 </div></section>
 
 <section id="video" class="pp soft" style="padding-block:40px"><div class="wrap">
-  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102014" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:0"><div class="vbox"><video src="assets/video_summary.mp4?v=12102017" poster="assets/video_summary_poster_b.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <section id="motivation" class="pp"><div class="wrap">
@@ -841,8 +841,8 @@ h1, h2, h3, .hook { text-wrap: balance }
       <p>As new observations arrive, LiveSpace updates a spatial memory of objects, places and past observations. Objects stay in memory after they leave the view, so spatial reasoning works across time and changing viewpoints.</p>
       <div class="items"><div><b>Persistent objects</b><span>Object identities, 3D locations and movement histories across observations.</span></div><div><b>Trajectory and places</b><span>Where the user has been, and how the viewpoint has changed.</span></div><div><b>Temporal index</b><span>Every past second, indexed so relevant moments can be retrieved.</span></div></div></div>
     <div class="mp mf" id="mp">
-      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183b.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
-      <i class="mf-r" data-hl="0" style="left:2.22%;top:7.29%;width:94.45%;height:58.02%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:74.05%;width:21.11%;height:21.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:74.05%;width:36.11%;height:21.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:74.05%;width:33.67%;height:21.87%"></i>
+      <div class="mf-fig"><img class="mf-img" id="mf-img" src="assets/method/mem_full_p04_183c.jpg" alt="Supplementary Figure 6 redrawn for this page with the same kitchen stream as the steps (P04_119, t = 183 s): the input stream, the parallel modules, and the memory at t (object dictionary, trajectory and places, temporal index).">
+      <i class="mf-r" data-hl="0" style="left:2.22%;top:7.62%;width:94.45%;height:56.1%"></i><i class="mf-r" data-hl="1" style="left:3.11%;top:72.87%;width:21.11%;height:22.87%"></i><i class="mf-r" data-hl="2" style="left:25.11%;top:72.87%;width:36.11%;height:22.87%"></i><i class="mf-r" data-hl="3" style="left:62.11%;top:72.87%;width:33.67%;height:22.87%"></i>
       <div class="mf-stage" id="mf-stage"><div class="mp-zoom mf-live" id="mp-live"><button type="button" class="mf-x" aria-label="Close">×</button>
         <div class="lv-top"><div class="mp-h">Input stream <span id="mp-t">t = 168 s</span></div><div class="lv-strip" id="lv-strip"></div>
           <div class="mp-ctl"><button type="button" class="btn" id="mp-play" aria-label="Play or pause the stream">❚❚</button><input type="range" id="mp-seek" min="0" max="15" value="0" aria-label="Stream time"></div></div>
@@ -1012,7 +1012,7 @@ show(0);addEventListener("resize",function(){var hl=c.querySelector(".stp-hl");i
 <script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
 <script>function ctr(el,R){var st=el.parentNode;if(!el.classList.contains("mf-live")){el.style.left=Math.max(3,(st.offsetWidth-el.offsetWidth)/2)+"px";el.style.top=Math.max(3,(st.offsetHeight-el.offsetHeight)/2)+"px"}R.classList.add("dim")}
 (function(){var R=document.getElementById("mp");if(!R)return;var C=R.closest(".stp"),D=null,k=0,tm=null,seq=[],M="assets/method/p04w/",NS="http://www.w3.org/2000/svg";
-var L=document.getElementById("mp-live"),IMG=["mem_full_p04_183b","mem_full_p04_183b","mem_full_p04_183b","mem_full_p04_183b"],$=function(i){return document.getElementById(i)},dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),Z=$("mp-zoom");
+var L=document.getElementById("mp-live"),IMG=["mem_full_p04_183c","mem_full_p04_183c","mem_full_p04_183c","mem_full_p04_183c"],$=function(i){return document.getElementById(i)},dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),Z=$("mp-zoom");
 var COL=["#2f6fdb","#e0782a","#8e44ad","#1d9a5b","#d0342c","#0e8a9a","#b8860b","#c2185b","#5d6bd4","#6d8b1f"];function col(id){return COL[id%COL.length]}
 var tabs=C.querySelectorAll(".stp-tabs button"),note=C.querySelector(".stp-note"),notes=C.querySelector("template").content.querySelectorAll("p"),play=C.querySelector(".stp-play"),hl=R.querySelector(".stp-hl");
 function pad(t){return ("0000"+t).slice(-5)}function fr(t){return M+"frames/"+pad(t)+".jpg"}
@@ -1070,7 +1070,7 @@ function runLive(i0,auto){clearInterval(tm);var i=i0;draw(i,false);pb.textConten
 var AUTO=false;function step(n,auto){AUTO=!!auto;clear();setTab(n);later(function(){go(n,auto)},LEAD)}
 function go(n,auto){if(n===0){show(L,0);runLive(0,auto);return}
  draw(D.sec.length-1,true);[null,bigDict,bigTraj,bigTidx][n]();if(auto&&n<3)later(function(){step(n+1,true)},HOLD+1300+GAP);if(auto&&n===3)later(function(){play.textContent="▶ Play all"},HOLD+1300)}
-function rest(){clear();$("mf-img").src="assets/method/mem_full_p04_183b.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p><b>Overview of online spatial memory construction.</b> Every incoming frame goes through parallel perception modules, and their outputs are written into three memory components: an object dictionary, the camera trajectory with the places visited, and a temporal index of every second.</p>';play.textContent="▶ Play all"}
+function rest(){clear();$("mf-img").src="assets/method/mem_full_p04_183c.jpg";tabs.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-selected","false")});hl.style.opacity=0;note.innerHTML='<p><b>Overview of online spatial memory construction.</b> Every incoming frame goes through parallel perception modules, and their outputs are written into three memory components: an object dictionary, the camera trajectory with the places visited, and a temporal index of every second.</p>';play.textContent="▶ Play all"}
 function free(on){clearInterval(tm);tm=null;seq.forEach(clearTimeout);seq=[];pb.textContent="▶";if(on)runLive(k+1>=D.sec.length?0:k+1,false)}
 R.addEventListener("click",function(e){if(e.target.closest(".mf-x"))rest()});
 pb.addEventListener("click",function(){free(!tm)});seek.addEventListener("input",function(){free(false);draw(+seek.value,true)});
