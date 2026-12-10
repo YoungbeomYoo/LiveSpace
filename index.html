@@ -525,6 +525,24 @@ main [id="video"] { scroll-margin-top: 64px }
 .rf-strip { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 3px; margin: 6px 0 } .rf-strip img { width: 100%; display: block; border-radius: 3px }
 .rf-ctx { flex: 1 1 0 } .rf-ans { flex: 0 0 auto !important; color: var(--good) } .rf-ans b { font-size: 16px } .rf-ans small { display: block; color: var(--live); margin-top: 4px }
 @media (max-width: 760px) { .rf-row { grid-template-columns: minmax(0, 1fr) } .rf-line { flex-wrap: wrap } .rf-two { grid-template-columns: minmax(0, 1fr) } .rf-strip { grid-template-columns: repeat(5, minmax(0, 1fr)) } }
+.stp-ctl { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 14px } .stp-ctl .stp-tabs { margin-top: 0 }
+.stp-hl { position: absolute; border: 3px solid #149a8c; border-radius: 12px; box-shadow: 0 0 0 4px color-mix(in srgb, #149a8c 18%, transparent); transition: left .7s cubic-bezier(.6,0,.2,1), top .7s cubic-bezier(.6,0,.2,1), width .7s cubic-bezier(.6,0,.2,1), height .7s cubic-bezier(.6,0,.2,1); pointer-events: none }
+.stp-note { display: flex; gap: 12px; align-items: flex-start } .stp-note .nb { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--fg); color: var(--bg); font-size: 12px; font-weight: 700 }
+.stp-note p { animation: stpIn .45s ease both }
+@keyframes stpIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+/* reasoning flow: rows not reached are hidden, the current row builds up piece by piece */
+.rf-row { opacity: 1 !important }
+.rf-row > *, .rf-line > *, .rf-two > * { transition: opacity .45s ease, transform .45s ease }
+.rf-row:not(.vis) .rf-lab, .rf-row:not(.vis) .rf-box, .rf-row:not(.vis) .rf-mllm, .rf-row:not(.vis) .rf-arr { opacity: 0; transform: translateY(10px) }
+.rf-row.vis:not(.cur) .rf-box, .rf-row.vis:not(.cur) .rf-mllm, .rf-row.vis:not(.cur) .rf-arr, .rf-row.vis:not(.cur) .rf-lab { opacity: .5 }
+.rf-row.cur .rf-line > *:nth-child(1), .rf-row.cur .rf-two > *:nth-child(1) { transition-delay: 0s }
+.rf-row.cur .rf-line > *:nth-child(2), .rf-row.cur .rf-two > *:nth-child(2) { transition-delay: .35s }
+.rf-row.cur .rf-line > *:nth-child(3) { transition-delay: .6s } .rf-row.cur .rf-line > *:nth-child(4) { transition-delay: 1.1s } .rf-row.cur .rf-line > *:nth-child(5) { transition-delay: 1.35s }
+.rf-row.cur .rf-mllm { animation: mllm 1s ease .6s 1 }
+@keyframes mllm { 0%, 100% { box-shadow: 0 0 0 0 transparent } 40% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--navy) 28%, transparent) } }
+.rf-row.cur .rf-bar i { animation: grow .6s ease both } .rf-row.cur .rf-bar i:nth-child(2) { animation-delay: .2s } .rf-row.cur .rf-bar i:nth-child(3) { animation-delay: .4s }
+@keyframes grow { from { transform: scaleY(0) } to { transform: none } }
+@media (prefers-reduced-motion: reduce) { .stp *, .stp-hl { transition: none !important; animation: none !important } }
 </style>
 </head>
 <body>
@@ -597,12 +615,14 @@ main [id="video"] { scroll-margin-top: 64px }
 <section id="method" class="pp soft"><div class="wrap">
   <p class="kicker">Method</p>
   <h2>Build the memory online, read only what the question needs</h2>
-  <p class="sub">Two parts run on the same stream. The memory is built every second, before any question. Reasoning runs only when a question arrives at t<sub>q</sub>, on the memory up to t<sub>q</sub>. Press play or pick a step.</p>
+  <p class="sub">Two parts run on the same stream. The memory is built every second, before any question. Reasoning runs only when a question arrives at t<sub>q</sub>, on the memory up to t<sub>q</sub>. Press play or pick a step below.</p>
+  <figure class="pfig"><div class="fig"><img src="assets/paper/overview_pipeline_v4.jpg" alt="Overview of LiveSpace: parallel modules update the online spatial memory every second, and a plan, retrieve and answer procedure runs at question time" loading="lazy"></div>
+    <figcaption><b>Overview of LiveSpace.</b> Top: an example question asked at t<sub>q</sub> = 778 s of a kitchen stream, with the annotated clue and the selected evidence windows on the timeline. Left: parallel modules update the online spatial memory every second from the frames observed so far. Right: query-aware reasoning at t<sub>q</sub> with a frozen MLLM.</figcaption></figure>
 
   <div class="stp" data-stp="mem">
-    <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3><button type="button" class="btn stp-play" aria-label="Play all steps of online spatial memory construction">▶ Play all</button></div>
-    <div class="stp-fig fig" style="aspect-ratio:2000/679"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"></div>
-    <div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div>
+    <div class="stp-h"><h3><span class="pn">1</span>Online spatial memory construction</h3></div>
+    <div class="stp-fig fig" style="aspect-ratio:2000/679"><img src="assets/method/mem.jpg" alt="" class="on"><img src="assets/method/mem_dict.jpg" alt="" loading="lazy"><img src="assets/method/mem_traj.jpg" alt="" loading="lazy"><img src="assets/method/mem_tidx.jpg" alt="" loading="lazy"><i class="stp-hl" data-r="14.21,9.68,49.43,85.26;65.86,15.58,31.71,19.37;65.86,34.53,31.71,33.68;65.86,67.79,31.71,26.11"></i></div>
+    <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Memory construction steps"><button type="button" role="tab" class="on"><span>1</span>Parallel modules</button><button type="button" role="tab"><span>2</span>Object dictionary</button><button type="button" role="tab"><span>3</span>Trajectory &amp; places</button><button type="button" role="tab"><span>4</span>Temporal index</button></div><button type="button" class="btn stp-play" aria-label="Play all memory construction steps">▶ Play all</button></div>
     <div class="stp-note" aria-live="polite"></div>
     <template><p><b>Parallel modules.</b> Every incoming frame (here at t = 41 s of a kitchen stream) goes to the modules in parallel. DA3 estimates depth and camera pose, YOLOE-26 detects objects and CLIP encodes their crops, Qwen3.5-2B writes a scene caption every second, and Qwen3-VL-Embedding encodes frames and captions. Everything lives in one metric 3D frame anchored at the first camera.</p>
       <p><b class="c-obj">Object dictionary.</b> Detections, with their crop features and 3D points from depth and pose, are linked into persistent object instances, each with a label distribution, timestamped 3D positions, and when it stayed or moved. Entries are kept even when the object is out of view. At t = 143 s: 123 entries.</p>
@@ -611,7 +631,7 @@ main [id="video"] { scroll-margin-top: 64px }
   </div>
 
   <div class="stp" data-stp="rsn">
-    <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3><button type="button" class="btn stp-play" aria-label="Play all steps of query-aware reasoning">▶ Play all</button></div>
+    <div class="stp-h"><h3><span class="pn pn2">2</span>Query-aware reasoning</h3></div>
     <div class="rflow">
       <div class="rf-row rf-q" data-k="0"><span class="rf-lab">Question at t<sub>q</sub> = 778 s</span><div class="rf-box rf-qbox">"How many bottles of milk did I take out from the fridge?"<small>A. One bottle · B. Three bottles · C. Four bottles … · D. Two bottles · E. Five bottles …</small></div></div>
       <div class="rf-row" data-k="1"><span class="rf-lab"><b>1</b> Plan</span>
@@ -632,7 +652,7 @@ main [id="video"] { scroll-margin-top: 64px }
         <div class="rf-line"><div class="rf-box rf-in rf-ctx"><div>question + options + <code>target</code></div><div class="rf-strip"><img src="assets/method/rsn/f_212.jpg" alt="frame at 212 s" loading="lazy"><img src="assets/method/rsn/f_217.jpg" alt="frame at 217 s" loading="lazy"><img src="assets/method/rsn/f_222.jpg" alt="frame at 222 s" loading="lazy"><img src="assets/method/rsn/f_411.jpg" alt="frame at 411 s" loading="lazy"><img src="assets/method/rsn/f_416.jpg" alt="frame at 416 s" loading="lazy"><img src="assets/method/rsn/f_420.jpg" alt="frame at 420 s" loading="lazy"><img src="assets/method/rsn/f_474.jpg" alt="frame at 474 s" loading="lazy"><img src="assets/method/rsn/f_479.jpg" alt="frame at 479 s" loading="lazy"><img src="assets/method/rsn/f_484.jpg" alt="frame at 484 s" loading="lazy"></div><div>32 frames of the kept windows, their captions, the object and place readouts, within the 12k budget</div></div><span class="rf-arr">→</span><div class="rf-mllm">Qwen3.5-9B</div><span class="rf-arr">→</span>
           <div class="rf-box rf-ans"><b>D. Two bottles ✓</b><small>32 uniform frames, same MLLM: A. One bottle ✗</small></div></div></div>
     </div>
-    <div class="stp-tabs" role="tablist" aria-label="Reasoning steps"><button type="button" role="tab" class="on"><span>1</span>Question</button><button type="button" role="tab"><span>2</span>Plan</button><button type="button" role="tab"><span>3</span>Retrieve</button><button type="button" role="tab"><span>4</span>Answer</button></div>
+    <div class="stp-ctl"><div class="stp-tabs" role="tablist" aria-label="Reasoning steps"><button type="button" role="tab" class="on"><span>1</span>Question</button><button type="button" role="tab"><span>2</span>Plan</button><button type="button" role="tab"><span>3</span>Retrieve</button><button type="button" role="tab"><span>4</span>Answer</button></div><button type="button" class="btn stp-play" aria-label="Play all reasoning steps">▶ Play all</button></div>
     <div class="stp-note" aria-live="polite"></div>
     <template><p><b>Question.</b> At t<sub>q</sub> = 778 s of a kitchen stream a question arrives. A frozen Qwen3.5-9B answers it in three steps, on the memory up to t<sub>q</sub>.</p>
       <p><b>Plan.</b> The question and its options go to the MLLM, which writes a plan: <code>target</code>, <code>when</code>, <code>objects</code> and <code>use</code>. <code>use</code> picks up to four of 3 temporal sources and 7 spatial readouts, here <code>search</code>, <code>objects</code> and <code>places</code>.</p>
@@ -696,7 +716,7 @@ var links=[].slice.call(document.querySelectorAll(".nav a[href^='#']")),secs=lin
 <script>(function(){var r=document.documentElement,k="ls-theme";try{var v=localStorage.getItem(k);if(v)r.dataset.theme=v}catch(e){}
 document.getElementById("thm").addEventListener("click",function(){var d=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=d?"light":"dark";try{localStorage.setItem(k,r.dataset.theme)}catch(e){}})})();</script>
 <script>(function(){document.querySelectorAll(".stp").forEach(function(c){var imgs=c.querySelectorAll(".stp-fig img"),tabs=c.querySelectorAll(".stp-tabs button"),note=c.querySelector(".stp-note"),notes=c.querySelector("template").content.querySelectorAll("p"),play=c.querySelector(".stp-play"),cur=0,timer=null;
-var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="";note.appendChild(notes[k].cloneNode(true))}
+var rows=c.querySelectorAll(".rf-row");function show(k){cur=k;imgs.forEach(function(im,i){im.classList.toggle("on",i===k)});rows.forEach(function(r,i){r.classList.toggle("vis",i<=k);r.classList.toggle("cur",i===k)});var hl=c.querySelector(".stp-hl");if(hl){var r=hl.dataset.r.split(";")[k].split(",");hl.style.left=r[0]+"%";hl.style.top=r[1]+"%";hl.style.width=r[2]+"%";hl.style.height=r[3]+"%"}tabs.forEach(function(b,i){b.classList.toggle("on",i===k);b.setAttribute("aria-selected",i===k)});note.innerHTML="<span class=\"nb\">"+(k+1)+"</span>";note.appendChild(notes[k].cloneNode(true))}
 function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25B6 Play all"}
 tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
 play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=tabs.length-1){stop();return}show(cur+1)},4200)});
