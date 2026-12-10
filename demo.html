@@ -506,7 +506,7 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
 <div class="wrap" id="demo" style="padding-top:72px">
   <p class="kicker">Method detailed examples</p>
   <h2 class="ctr">The method, step by step, on five real streams</h2>
-  <p class="sub ctr">These examples were prepared for the supplementary material. They replay the recorded logs second by second. Part 1 shows what the parallel modules produce every second and how their outputs are combined into the <span class="c-obj">object dictionary</span>, the <span class="c-traj">trajectory and places</span> and the <span class="c-tidx">temporal index</span>. Part 2 shows, for every question, how each source in the plan's <code>use</code> reads one of these components and what reaches the answering MLLM.</p>
+  <p class="sub ctr">These examples replay our recorded logs second by second. Part 1 shows what the parallel modules produce every second and how their outputs are combined into the <span class="c-obj">object dictionary</span>, the <span class="c-traj">trajectory and places</span> and the <span class="c-tidx">temporal index</span>. Part 2 shows, for every question, how each source in the plan's <code>use</code> reads one of these components and what reaches the answering MLLM.</p>
 </div>
 <section id="streams" style="padding-block:24px 30px"><div class="wrap">
   <div class="streams" role="tablist" aria-label="Streams" id="stabs"></div>
@@ -525,7 +525,7 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
       <div class="mod"><b>Embedding</b><span>Qwen3-VL-Embedding-2B, frame and caption, 1 fps</span><i class="to c-tidx-bg">index</i></div>
     </div>
     <div class="comps">
-      <div class="comp2 c-obj-bd"><b class="c-obj">Object dictionary</b><span>one entry per object instance: label distribution, 3D positions over time, stays and moves, crop prototype</span></div>
+      <div class="comp2 c-obj-bd"><b class="c-obj">Object dictionary</b><span>one entry per object instance: label distribution, 3D positions over time, stays and moves, appearance anchor</span></div>
       <div class="comp2 c-traj-bd"><b class="c-traj">Trajectory &amp; places</b><span>camera pose every second, places named from the captions and their visit intervals</span></div>
       <div class="comp2 c-tidx-bd"><b class="c-tidx">Temporal index</b><span>per-second caption, frame embedding and caption embedding</span></div>
     </div>
@@ -546,11 +546,11 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
     </div>
 
     <h3 class="h4x"><span class="c-obj">1.2 Object dictionary</span>: matching this second's detections to entries</h3>
-    <p class="sub" style="margin:0 0 10px">For every detection, the closest entries are scored by horizontal 3D distance D, CLIP cosine X to the entry prototype, and the share of the detection's label in the entry's label distribution. Pairs that pass the gate get the score S = X (+0.1 for continuity), and Hungarian assignment picks one entry per detection. A detection that overlaps an already matched box (IoU ≥ 0.5) joins that entry, and any other detection starts a new entry.</p>
+    <p class="sub" style="margin:0 0 10px">For every detection, the closest entries are scored by horizontal 3D distance D, CLIP cosine X to the appearance anchor, and the share of the detection's label in the entry's label distribution. Pairs that pass the gate get the score S = X (+0.1 for continuity), and Hungarian assignment picks one entry per detection. A detection that overlaps an already matched box (IoU ≥ 0.5) joins that entry, and any other detection starts a new entry.</p>
     <div class="assoc assoc1">
       <div class="rule">
         <div class="rule-row"><span class="rk">Position</span><span>D = horizontal distance between the detection's 3D point and the entry position (median of its last 10 views)</span></div>
-        <div class="rule-row"><span class="rk">Appearance</span><span>X = cosine between the detection's CLIP crop feature and the entry prototype (mean of its last 10 crop features)</span></div>
+        <div class="rule-row"><span class="rk">Appearance</span><span>X = cosine between the detection's CLIP crop feature and the appearance anchor (mean of its last 10 crop features)</span></div>
         <div class="rule-row"><span class="rk">Class</span><span>the detection's label holds at least 15% of the entry's label distribution</span></div>
         <div class="rule-row eq"><span class="rk">Gate</span><span>D ≤ 1.0 m and (X ≥ 0.85 with class, or X ≥ 0.95, or X ≥ 0.80 with D ≤ 0.3 m and class). Without a 3D point, X ≥ 0.90. Seen within 2 s and 0.15 m with X ≥ 0.83: continuity, +0.1.</span></div>
       </div>
@@ -598,7 +598,7 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
   <div class="usemap">
     <div><b>search</b> / <b>spread</b> → <span class="c-tidx">temporal index</span>: embedding scores over [0, t<sub>q</sub>], candidate windows, MLLM window selection (call 2), frames and captions of the selected windows</div>
     <div><b>recent</b> → frames just before t<sub>q</sub></div>
-    <div><b>objects</b> → <span class="c-obj">object dictionary</span>: entries related to the plan's objects, positions relative to the camera now</div>
+    <div><b>objects</b> → <span class="c-obj">object dictionary</span>: entries matched to the object phrases in the question, positions relative to the camera now</div>
     <div><b>boxes</b> → detections in the shown frames</div>
     <div><b>depth</b> → depth of the current frame for the detections in view</div>
     <div><b>motion</b>, <b>revisit</b>, <b>places</b> → <span class="c-traj">trajectory &amp; places</span></div>
@@ -873,8 +873,8 @@ main p, main figcaption { max-width: none } .qs .big { max-width: 46ch }
   var QS = [], qi = 0, step = 0, qtimer = null;
   var STEPS = ["Question", "Plan", "Retrieve: time", "Retrieve: memory", "Answer"];
   var COMP = { search: ["c-tidx", "temporal index"], recent: ["c-frm", "stream frames"], spread: ["c-tidx", "temporal index"], objects: ["c-obj", "object dictionary"], boxes: ["c-obj", "detections"],
-               depth: ["c-traj", "depth & pose"], motion: ["c-traj", "trajectory"], revisit: ["c-traj", "trajectory"], places: ["c-traj", "places"], map: ["c-traj", "trajectory + dictionary"] };
-  var BK = { objects: ["objects", "c-obj", "object dictionary + trajectory → entries related to the plan's objects and earlier camera positions, relative to the camera now"], boxes: ["boxes", "c-obj", "detections in the shown frames"],
+               depth: ["c-traj", "depth & pose"], motion: ["c-traj", "trajectory"], revisit: ["c-traj", "trajectory"], places: ["c-traj", "places"], map: ["c-traj", "trajectory, places, depth points, objects or on-screen labels"] };
+  var BK = { objects: ["objects", "c-obj", "object dictionary + trajectory → entries matched to the object phrases in the question, relative to the camera now"], boxes: ["boxes", "c-obj", "detections in the shown frames"],
              depth: ["depth", "c-traj", "depth of the current frame for the detections in view"], motion: ["motion", "c-traj", "trajectory → camera motion just before t_q"],
              places: ["places", "c-traj", "trajectory & places → visits named from captions"], map: ["map", "c-traj", "trajectory + object dictionary → bird's-eye map legend"],
              memory: ["memory", "c-traj", "trajectory → revisit / labels"], target: ["target", "c-frm", "plan → one line"], captions: ["search / spread / recent", "c-tidx", "temporal index → captions of the shown seconds"], frames: ["frames", "c-frm", "times of the shown frames"] };
