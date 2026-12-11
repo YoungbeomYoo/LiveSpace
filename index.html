@@ -710,15 +710,16 @@ h1, h2, h3, .hook { text-wrap: balance }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f } }
 :root[data-theme="dark"] { --mem: #5fd0bc; --mem-soft: #15302d; --rsnc: #8e9ad8; --rsn-soft: #22263f }
 .hook { margin: 40px auto 0; text-align: center; font-family: var(--f-head); font-weight: 800; font-size: clamp(26px, 4.2vw, 40px); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance }
-.hook .hk-m { color: var(--mem) } .hook .hk-r { color: var(--rsnc) }
+/* 12-11 user: hero accents = blue (online memory) / orange (low-latency reasoning) / green (better accuracy); hero only, Method colors unchanged */
+:root { --hk-m: #2b6cc4; --hk-r: #d0601a; --hk-a: #1a8a5c }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hk-m: #7fb3ec; --hk-r: #f5a25e; --hk-a: #6fd6a8 } }
+:root[data-theme="dark"] { --hk-m: #7fb3ec; --hk-r: #f5a25e; --hk-a: #6fd6a8 }
+.hook .hk-m { color: var(--hk-m) } .hook .hk-r { color: var(--hk-r) }
 .hook-s { margin: 14px auto 0; max-width: 68ch; text-align: center; color: var(--muted); font-size: 16px; line-height: 1.6 }
 .lv-tabs { justify-content: center }
 .stats.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin: 22px auto 0 }
 @media (max-width: 680px) { .stats.s3 { grid-template-columns: minmax(0, 1fr) } .stats.s3 .stat { border-left: 0; border-top: 1px solid var(--line) } .stats.s3 .stat:first-child { border-top: 0 } }
-.stats.s3 .stat .v.m { color: var(--mem) } .stats.s3 .stat .v.r { color: var(--rsnc) }
-/* 12-11 user: "rapidly" and the latency card title were too close to the black text; a brighter indigo of the same hue in light mode */
-:root:not([data-theme="dark"]) .hook .hk-r, :root:not([data-theme="dark"]) .stats.s3 .stat .v.r { color: #4a5bd6 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hook .hk-r, :root:not([data-theme="light"]) .stats.s3 .stat .v.r { color: var(--rsnc) } }
+.stats.s3 .stat .v.m { color: var(--hk-m) } .stats.s3 .stat .v.r { color: var(--hk-r) } .stats.s3 .stat .v.a { color: var(--hk-a) }
 .stat-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 10px auto 0; max-width: none }
 .reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px }
 @media (max-width: 760px) { .reqs { grid-template-columns: minmax(0, 1fr) } }
@@ -845,7 +846,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   <div class="stats s3">
     <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">Each module processes one second of video in under one second.</div></div>
     <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25&nbsp;/&nbsp;0.98&nbsp;s mean complete-response latency on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
-    <div class="stat"><div class="v">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 percentage points over 32 uniform frames on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
+    <div class="stat"><div class="v a">Better accuracy</div><div class="l">With the same frozen MLLM</div><div class="d">+5.5 / +7.9 percentage points over 32 uniform frames on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
   </div>
 </div></section>
 
