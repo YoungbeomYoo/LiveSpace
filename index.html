@@ -716,6 +716,9 @@ h1, h2, h3, .hook { text-wrap: balance }
 .stats.s3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1000px; margin: 22px auto 0 }
 @media (max-width: 680px) { .stats.s3 { grid-template-columns: minmax(0, 1fr) } .stats.s3 .stat { border-left: 0; border-top: 1px solid var(--line) } .stats.s3 .stat:first-child { border-top: 0 } }
 .stats.s3 .stat .v.m { color: var(--mem) } .stats.s3 .stat .v.r { color: var(--rsnc) }
+/* 12-11 user: "rapidly" and the latency card title were too close to the black text; a brighter indigo of the same hue in light mode */
+:root:not([data-theme="dark"]) .hook .hk-r, :root:not([data-theme="dark"]) .stats.s3 .stat .v.r { color: #4a5bd6 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hook .hk-r, :root:not([data-theme="light"]) .stats.s3 .stat .v.r { color: var(--rsnc) } }
 .stat-cap { text-align: center; color: var(--muted); font-size: 13px; margin: 10px auto 0; max-width: none }
 .reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 8px }
 @media (max-width: 760px) { .reqs { grid-template-columns: minmax(0, 1fr) } }
