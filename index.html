@@ -756,6 +756,7 @@ h1, h2, h3, .hook { text-wrap: balance }
 .gain .g b { font-size: 14px } .gain .g em { font-style: normal; font-weight: 700; color: var(--good); text-align: right }
 .gain .bars { display: grid; gap: 4px } .gain .bar { height: 18px; border-radius: 4px; background: var(--bar); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 12px; font-weight: 600; min-width: 48px }
 .gain .bar.o { background: var(--rsnc); color: #fff }
+.lsn { font-weight: 700 }
 @keyframes ls-flash { 0% { background: var(--teal-soft) } 35% { background: color-mix(in srgb, var(--teal) 32%, var(--teal-soft)) } 100% { background: var(--teal-soft) } }
 tr.ours.flash td { animation: ls-flash 1.1s ease }
 @keyframes ls-pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.18); opacity: 1 } 100% { transform: scale(1) } }
@@ -841,7 +842,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
     <a class="btn" href="#bibtex">BibTeX</a>
   </div>
   <p class="hook"><span class="hk-m">Remember continuously.</span> <span class="hk-r">Respond rapidly.</span></p>
-  <div class="tldr"><span class="tl-chip">TL;DR</span><p class="hook-s">Wearable assistants and embodied agents must keep up with a changing world while remaining responsive to user queries. LiveSpace builds spatial memory at the pace of the incoming stream and selectively retrieves the evidence each question needs, delivering complete answers with low latency.</p></div>
+  <div class="tldr"><span class="tl-chip">TL;DR</span><p class="hook-s">Wearable assistants and embodied agents must keep up with a changing world while remaining responsive to user queries. <b class="lsn">LiveSpace</b> builds spatial memory at the pace of the incoming stream and selectively retrieves the evidence each question needs, delivering complete answers with low latency.</p></div>
   <div class="stats s3">
     <div class="stat"><div class="v m">Online memory</div><div class="l">Keeps pace with the stream</div><div class="d">Each module processes one second of video in under one second.</div></div>
     <div class="stat"><div class="v r">Low-latency reasoning</div><div class="l">Selective evidence retrieval</div><div class="d">1.25&nbsp;/&nbsp;0.98&nbsp;s mean complete-response latency on <span class="nw">UCS-Bench / OVO-S-Bench.</span></div></div>
