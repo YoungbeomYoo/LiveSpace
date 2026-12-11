@@ -480,6 +480,11 @@ tr.ours td { background: var(--teal-soft); color: var(--fg) }
 .ctr2 { text-align: center; margin-top: 56px }
 .thm { margin-left: 4px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--fg); display: inline-grid; place-items: center; cursor: pointer; padding: 0 }
 .vsum .vbox { border-radius: 14px; overflow: hidden; background: #000; box-shadow: var(--shadow); aspect-ratio: 16 / 9; max-width: 100% }
+/* 12-11 user: a faint border around the videos (their white frames otherwise melt into the page) */
+:root { --vb-line: #d9dee6 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --vb-line: #3a3e46 } }
+:root[data-theme="dark"] { --vb-line: #3a3e46 }
+.vsum .vbox { border: 1px solid var(--vb-line) }
 .vsum video { display: block; width: 100%; height: 100%; object-fit: contain }
 .vsum > figcaption { text-align: center; color: var(--muted); font-size: 14px; margin: 12px auto 0; max-width: none }
 .mteaser { margin: 36px auto 8px }
