@@ -15,7 +15,6 @@
 
 Wearable assistants and embodied agents must keep up with a changing world while remaining responsive to user queries.
 **LiveSpace** builds spatial memory at the pace of the incoming stream and selectively retrieves the evidence each question needs, delivering complete answers with low latency.
-A video summary and live runs are on the [project page](https://youngbeomyoo.github.io/LiveSpace/).
 
 ## TODO
 
