@@ -881,7 +881,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
 <section id="video" class="pp"><div class="wrap">
   <p class="kicker">Video summary</p>
-  <figure class="teaser vsum" style="margin-top:16px"><div class="vbox"><video src="assets/video_summary.mp4?v=12120039" poster="assets/video_summary_poster_12120039.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
+  <figure class="teaser vsum" style="margin-top:16px"><div class="vbox"><video src="assets/video_summary.mp4?v=12120039" poster="assets/video_summary_poster_12120056.jpg" controls muted playsinline preload="metadata" aria-label="LiveSpace video summary: the online spatial memory, query-aware reasoning and the results"></video></div></figure>
 </div></section>
 
 <!-- Motivation (hidden 12-11, user; restore by removing this comment wrapper)
@@ -1109,7 +1109,15 @@ function stop(){if(timer){clearInterval(timer);timer=null}play.textContent="\u25
 tabs.forEach(function(b,i){b.addEventListener("click",function(){stop();show(i)})});
 play.addEventListener("click",function(){if(timer){stop();return}show(0);play.textContent="\u275A\u275A Pause";timer=setInterval(function(){if(cur>=tabs.length-1){stop();return}show(cur+1)},4200)});
 show(0);addEventListener("resize",function(){var hl=c.querySelector(".stp-hl");if(hl&&!hl.dataset.r)show(cur)})})})();</script>
-<script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});v.pause();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load()})})})();</script>
+<script>(function(){var v=document.getElementById("lv-video"),bs=document.querySelectorAll(".lv-tabs button");
+/* 12-12 user: the live demo starts by itself once scrolled into view (muted, so browsers allow it); pauses when scrolled away; a pause by the viewer is respected */
+var inView=false,auto=false,userPaused=false,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function go(){if(rm||userPaused||!inView)return;v.muted=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+v.addEventListener("pause",function(){if(auto){auto=false;return}if(inView&&!v.ended)userPaused=true});
+v.addEventListener("play",function(){userPaused=false});
+function stop(){if(!v.paused){auto=true;v.pause()}}
+if("IntersectionObserver"in window){new IntersectionObserver(function(es){es.forEach(function(e){inView=e.isIntersecting&&e.intersectionRatio>=0.5;if(inView)go();else stop()})},{threshold:[0,0.5,1]}).observe(v)}
+bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){x.classList.toggle("on",x===b)});stop();v.poster=b.dataset.poster;v.src=b.dataset.src;v.load();userPaused=false;go()})})})();</script>
 <script>function ctr(el,R){var st=el.parentNode;if(!el.classList.contains("mf-live")){el.style.left=Math.max(3,(st.offsetWidth-el.offsetWidth)/2)+"px";el.style.top=Math.max(3,(st.offsetHeight-el.offsetHeight)/2)+"px"}R.classList.add("dim")}
 (function(){var R=document.getElementById("mp");if(!R)return;var C=R.closest(".stp"),D=null,k=0,tm=null,seq=[],M="assets/method/p04w/",NS="http://www.w3.org/2000/svg";
 var L=document.getElementById("mp-live"),IMG=["mem_full_p04_183c","mem_full_p04_183c","mem_full_p04_183c","mem_full_p04_183c"],$=function(i){return document.getElementById(i)},dimg=$("mp-dimg"),box=$("mp-box"),seek=$("mp-seek"),pb=$("mp-play"),Z=$("mp-zoom");
