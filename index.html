@@ -839,7 +839,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 <header class="top"><div class="in">
   <a class="brand" href="#top">LiveSpace</a>
   <nav class="nav" aria-label="Sections">
-    <a href="#live">Live demo</a><a href="#video">Video</a><a href="#results">Results</a><a href="#method">Method</a><a href="demo.html">Method details</a><a href="#bibtex">BibTeX</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
+    <a href="#live">Live demo</a><a href="#video">Video</a><a href="#results">Results</a><a href="#method">Method</a><a href="demo.html">Method details</a><a href="https://arxiv.org/abs/2612.18693">Paper</a><a href="#bibtex">BibTeX</a><a href="https://github.com/YoungbeomYoo/LiveSpace">Code</a>
   </nav>
   <button type="button" class="thm" id="thm" aria-label="Toggle dark mode"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6 .5a7.5 7.5 0 1 0 9.5 9.5A6 6 0 0 1 6 .5Z"/></svg></button>
 </div></header>
@@ -851,7 +851,7 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
   <p class="h2o-af"><span><sup>1</sup>Yonsei University</span><span><sup>2</sup>Adobe Research</span></p>
   <div class="buttons">
     <a class="btn" href="#video"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path fill="currentColor" d="M6.3 5v6l4.9-3z"/></svg>Video</a>
-    <span class="btn" aria-disabled="true"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper <small>soon</small></span>
+    <a class="btn" href="https://arxiv.org/abs/2612.18693"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M3 1h7l3 3v11H3zM9.5 1.5V4.5h3"/></svg>Paper</a>
     <a class="btn" href="https://github.com/YoungbeomYoo/LiveSpace"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Code</a>
     <a class="btn" href="#bibtex">BibTeX</a>
   </div>
@@ -1073,7 +1073,12 @@ details.fulltab { margin-top: 18px } details.fulltab > summary { cursor: pointer
 
 <section id="bibtex" class="pp soft" style="border-bottom:0"><div class="wrap">
   <h2 class="ctr">BibTeX</h2>
-  <p class="bib-soon">Coming soon.</p>
+  <div class="bib"><button class="copy" id="bib-copy" type="button">Copy</button><pre id="bib-t">@article{yoo2026livespace,
+  title   = {LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence},
+  author  = {Yoo, Youngbeom and Oh, Seoung Wug and Kim, Seon Joo},
+  journal = {arXiv preprint arXiv:2612.18693},
+  year    = {2026}
+}</pre></div>
 </div></section>
 </main>
 <script>(function(){var bs=document.querySelectorAll(".rtabs button");bs.forEach(function(b){b.addEventListener("click",function(){bs.forEach(function(x){var on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on);document.getElementById(x.dataset.p).hidden=!on})})});
