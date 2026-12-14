@@ -6,7 +6,7 @@
 
 <sup>1</sup>Yonsei University &nbsp; <sup>2</sup>Adobe Research
 
-[![arXiv](https://img.shields.io/badge/arXiv-coming%20soon-b31b1b)](#)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.18693-b31b1b)](https://arxiv.org/abs/2612.18693)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f72b8)](https://youngbeomyoo.github.io/LiveSpace/)
 
 </div>
@@ -19,3 +19,14 @@ Wearable assistants and embodied agents must keep up with a changing world while
 ## TODO
 
 - [ ] Code release
+
+## Citation
+
+```bibtex
+@article{yoo2026livespace,
+  title   = {LiveSpace: Online Spatial Memory and Real-Time Reasoning for Streaming Spatial Intelligence},
+  author  = {Yoo, Youngbeom and Oh, Seoung Wug and Kim, Seon Joo},
+  journal = {arXiv preprint arXiv:2612.18693},
+  year    = {2026}
+}
+```
